@@ -8,6 +8,7 @@ import DisplaySettings from "@/components/settings/DisplaySettings";
 import McpAccessSettings from "@/components/settings/McpAccessSettings";
 import RegionSettings from "@/components/settings/RegionSettings";
 import LanguageSettings from "@/components/settings/LanguageSettings";
+import CampaignSettings from "@/components/settings/CampaignSettings";
 import SettingsSidebar, { type SettingsSection } from "@/components/settings/SettingsSidebar";
 import { useTranslations } from "next-intl";
 
@@ -26,6 +27,7 @@ function Settings() {
           onSectionChange={setActiveSection}
         />
         <div className="flex-1 min-w-0">
+          {activeSection === "campaign" && <CampaignSettings />}
           {activeSection === "ai-provider" && <AiSettings />}
           {activeSection === "api-keys" && <ApiKeySettings />}
           {activeSection === "appearance" && (

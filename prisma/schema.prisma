@@ -42,6 +42,7 @@ model User {
   ChatConversation ChatConversation?
   defaultResumeId String?
   defaultResume   Resume?          @relation("UserDefaultResume", fields: [defaultResumeId], references: [id], onDelete: SetNull)
+  campaignAlerts CampaignAlert[]
 }
 
 model ApiKey {
@@ -633,6 +634,24 @@ model Notification {
   @@index([userId, occurredAt])
   @@index([userId, readAt])
   @@index([automationId, kind, boardToken])
+}
+
+// One row per alert sent to the user's messaging app during a campaign.
+// (userId, kind, refId) is unique so an alert is never sent twice.
+model CampaignAlert {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         String // "new_job" | "follow_up" | "interview"
+  refId        String // job id, or stage id for "interview"
+  messageId    Int? // Telegram message id, to edit it after a button press
+  sentAt       DateTime  @default(now())
+  snoozedUntil DateTime? // follow-ups: send again after this date
+  handledAt    DateTime? // a button was pressed; no more reminders
+  action       String? // last button pressed
+
+  @@unique([userId, kind, refId])
+  @@index([userId, kind])
 }
 
 model AiCall {

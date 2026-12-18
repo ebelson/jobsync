@@ -1,4 +1,5 @@
-export type CredentialType = "api-key" | "base-url";
+// "oauth": signed in from Settings, not typed in (Sign in with ChatGPT).
+export type CredentialType = "api-key" | "base-url" | "oauth";
 export type ProviderCategory = "cloud" | "local";
 
 export interface ProviderRegistryEntry {
@@ -75,6 +76,26 @@ export const PROVIDER_REGISTRY: Record<string, ProviderRegistryEntry> = {
       placeholder: "sk-...",
       inputType: "password",
       description: "Used for DeepSeek models in resume review and job matching",
+      sensitive: true,
+    },
+  },
+  chatgpt: {
+    id: "chatgpt",
+    displayName: "ChatGPT (your plan)",
+    credentialType: "oauth",
+    category: "cloud",
+    modelsEndpoint: "chatgpt/models",
+    // Display-ready models only, in the server's order.
+    parseModelsResponse: (data) =>
+      (data.models ?? [])
+        .filter((m: any) => m.visibility === "list" && m.slug)
+        .map((m: any) => m.slug),
+    requiresRunningCheck: false,
+    supportsKeepAlive: false,
+    keyConfig: {
+      placeholder: "",
+      inputType: "text",
+      description: "Uses your ChatGPT plan through Sign in with ChatGPT, no API key",
       sensitive: true,
     },
   },
@@ -156,7 +177,7 @@ export const PROVIDER_REGISTRY: Record<string, ProviderRegistryEntry> = {
   },
 };
 
-export const AI_PROVIDERS = ["ollama", "openai", "anthropic", "deepseek", "openrouter", "gemini", "openai-compatible"] as const;
+export const AI_PROVIDERS = ["ollama", "openai", "chatgpt", "anthropic", "deepseek", "openrouter", "gemini", "openai-compatible"] as const;
 export type AiProviderId = (typeof AI_PROVIDERS)[number];
 
 export function isLocalProvider(id: string): boolean {

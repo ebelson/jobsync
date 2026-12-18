@@ -5,8 +5,8 @@ describe("AI_PROVIDERS", () => {
     expect(AI_PROVIDERS).toContain("openrouter");
   });
 
-  it("contains exactly 7 providers", () => {
-    expect(AI_PROVIDERS).toHaveLength(7);
+  it("contains exactly 8 providers", () => {
+    expect(AI_PROVIDERS).toHaveLength(8);
   });
 
   it("contains ollama, openai, deepseek, openrouter, gemini, openai-compatible", () => {

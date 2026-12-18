@@ -17,6 +17,7 @@ export interface AiModel {
 export enum AiProvider {
   OLLAMA = "ollama",
   OPENAI = "openai",
+  CHATGPT = "chatgpt",
   ANTHROPIC = "anthropic",
   DEEPSEEK = "deepseek",
   GEMINI = "gemini",

@@ -2,6 +2,7 @@
 
 import { randomBytes } from "node:crypto";
 import { requireUser } from "./shared";
+import { getTranslations } from "next-intl/server";
 import { handleError } from "@/lib/utils";
 import { getMe, sendMessage, TelegramError } from "@/lib/campaign/telegram";
 import {
@@ -57,14 +58,15 @@ export async function connectTelegramBot(token: string) {
     const user = await requireUser();
     const trimmed = token.trim();
     if (!/^\d+:[A-Za-z0-9_-]{30,}$/.test(trimmed)) {
-      return { success: false, message: "This does not look like a bot token from @BotFather." };
+      return { success: false, message: (await getTranslations("CampaignErrors"))("badToken") };
     }
     let bot;
     try {
       bot = await getMe(trimmed);
     } catch (error) {
-      const message = error instanceof TelegramError ? error.message : "Telegram did not answer.";
-      return { success: false, message: `Telegram refused the token: ${message}` };
+      const t = await getTranslations("CampaignErrors");
+      const reason = error instanceof TelegramError ? error.message : t("noAnswer");
+      return { success: false, message: t("refused", { reason }) };
     }
     stopTelegramBot(user.id);
     await saveBotToken(user.id, trimmed, bot.username ?? "bot");
@@ -118,7 +120,7 @@ export async function setFollowUpDays(days: number) {
     const user = await requireUser();
     const n = Math.round(days);
     if (!Number.isFinite(n) || n < 2 || n > 30) {
-      return { success: false, message: "Pick between 2 and 30 days." };
+      return { success: false, message: (await getTranslations("CampaignErrors"))("days") };
     }
     await saveCampaign(user.id, { followUpDays: n });
     return { success: true, data: await status(user.id) };
@@ -133,7 +135,7 @@ export async function sendTelegramTest() {
     const campaign = await getCampaign(user.id);
     const token = await loadBotToken(user.id);
     if (!token || !campaign.telegram?.chatId) {
-      return { success: false, message: "Telegram is not linked yet." };
+      return { success: false, message: (await getTranslations("CampaignErrors"))("notLinked") };
     }
     await sendMessage(token, campaign.telegram.chatId, "👋 Message d'essai de JobSync. Tout fonctionne.");
     return { success: true };

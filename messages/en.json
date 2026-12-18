@@ -2203,5 +2203,12 @@
   "WeeklyBarChartToggle": {
     "weekly": "Weekly {label}",
     "hrs": "hrs"
+  },
+  "CampaignErrors": {
+    "badToken": "This does not look like a bot token from @BotFather.",
+    "noAnswer": "Telegram did not answer.",
+    "refused": "Telegram refused the token: {reason}",
+    "days": "Pick between 2 and 30 days.",
+    "notLinked": "Telegram is not linked yet."
   }
 }

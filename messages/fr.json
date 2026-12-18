@@ -2155,5 +2155,12 @@
   "WeeklyBarChartToggle": {
     "weekly": "{label} par semaine",
     "hrs": "h"
+  },
+  "CampaignErrors": {
+    "badToken": "Ce n'est pas un jeton de bot donné par @BotFather.",
+    "noAnswer": "Telegram n'a pas répondu.",
+    "refused": "Telegram a refusé le jeton : {reason}",
+    "days": "Choisissez entre 2 et 30 jours.",
+    "notLinked": "Telegram n'est pas encore relié."
   }
 }

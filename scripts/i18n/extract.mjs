@@ -5,6 +5,25 @@ import path from "node:path";
 import ts from "typescript";
 
 const WRITE = process.argv.includes("--write");
+const EXPR = process.argv.includes("--expr");
+const UI_TEXT = (s) => /^[A-Z][a-z']*(\s|$|[,.!?:])/.test(s) && /[a-z]/.test(s) && !/[{}<>=\\/]|^[A-Z][a-z]+[A-Z]/.test(s) && !/^(GET|POST|PUT|DELETE)$/.test(s);
+const UI_PROPS = new Set(["title", "label", "description", "placeholder", "header", "message", "emptyText", "heading", "subtitle", "text", "tooltip"]);
+function exprCandidate(node) {
+  if (!UI_TEXT(node.text)) return false;
+  let child = node, p = node.parent;
+  while (p && (ts.isParenthesizedExpression(p) || ts.isConditionalExpression(p) && child !== p.condition || ts.isBinaryExpression(p) && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(p.operatorToken.kind) && child === p.right)) { child = p; p = p.parent; }
+  if (!p || child === node && !ts.isPropertyAssignment(p) && !ts.isJsxExpression(p) && !ts.isVariableDeclaration(p) && !ts.isReturnStatement(p)) {
+    if (!(p && (ts.isPropertyAssignment(p) || ts.isJsxExpression(p) || ts.isVariableDeclaration(p)))) return false;
+  }
+  if (ts.isJsxExpression(p)) {
+    const gp = p.parent;
+    if (ts.isJsxAttribute(gp)) return ATTRS.has(gp.name.getText()) || UI_PROPS.has(gp.name.getText());
+    return ts.isJsxElement(gp) || ts.isJsxFragment(gp);
+  }
+  if (ts.isPropertyAssignment(p)) return UI_PROPS.has(p.name.getText());
+  if (ts.isVariableDeclaration(p)) return /title|label|description|message|heading|text|placeholder|subtitle|noun|word/i.test(p.name.getText());
+  return false;
+}
 const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const messagesPath = "messages/en.json";
 const messages = JSON.parse(fs.readFileSync(messagesPath, "utf8"));
@@ -69,13 +88,15 @@ function placeholderName(e, sf, taken) {
 for (const file of files) {
   const src = fs.readFileSync(file, "utf8");
   const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const ns = namespaceFor(file);
+  const existing = src.match(/const (\w+) = (?:await getTranslations|useTranslations)\("(\w+)"\)/);
+  const ns = existing ? existing[2] : namespaceFor(file);
   const bucket = (messages[ns] ??= {});
   const edits = []; // {start,end,text}
   const components = new Map(); // fn -> true
   let tName = "t";
   const declaresT = (n) => { let found = false; const v = (x) => { if (found) return; if ((ts.isParameter(x) || ts.isVariableDeclaration(x) || ts.isBindingElement(x)) && ts.isIdentifier(x.name) && x.name.text === "t") found = true; ts.forEachChild(x, v); }; v(n); return found; };
-  if (declaresT(sf)) tName = "tr";
+  if (existing) tName = existing[1];
+  else if (declaresT(sf)) tName = "tr";
 
   const claim = (node) => {
     const fn = componentOf(node);
@@ -122,6 +143,14 @@ for (const file of files) {
       }
     }
     if (ts.isJsxAttribute(node)) visitAttr(node);
+    if (EXPR && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && exprCandidate(node)) {
+      if (claim(node)) {
+        const inJsxChild = ts.isJsxExpression(node.parent) && (ts.isJsxElement(node.parent.parent) || ts.isJsxFragment(node.parent.parent));
+        const call = `${tName}("${keyFor(node.text, bucket)}")`;
+        edits.push({ start: node.getStart(sf), end: node.end, text: call });
+        report.strings++;
+      }
+    }
     if (ts.isCallExpression(node)) {
       const callee = node.expression.getText(sf);
       if (/^toast(Success|Error|Info|Warning)?$|^toast\.(success|error|info|warning|message)$/.test(callee)) {
@@ -159,6 +188,7 @@ for (const file of files) {
     const decl = isAsync ? `const ${tName} = await getTranslations("${ns}");` : `const ${tName} = useTranslations("${ns}");`;
     if (isAsync) usesServer = true; else usesClient = true;
     const body = fn.body;
+    if (existing && ts.isBlock(body) && body.getText(sf).includes(existing[0])) { if (isAsync) usesServer = false; else usesClient = false; continue; }
     if (ts.isBlock(body)) {
       edits.push({ start: body.getStart(sf) + 1, end: body.getStart(sf) + 1, text: `\n  ${decl}` });
     } else {

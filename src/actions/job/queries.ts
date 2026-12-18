@@ -1,5 +1,6 @@
 "use server";
 import { UNANALYZED_MATCH_FILTER } from "@/lib/ai/jobMatch/matchResult";
+import { getHomeCountry } from "@/lib/jobs/homeCountry";
 import prisma from "@/lib/db";
 import { handleError } from "@/lib/utils";
 import {
@@ -94,7 +95,10 @@ type JobsListFilters = JobListScope & {
   search?: string;
 };
 
-const buildJobsWhereClause = (userId: string, filters: JobsListFilters) => {
+const buildJobsWhereClause = (
+  userId: string,
+  filters: JobsListFilters & { homeCountry?: string | null },
+) => {
   const {
     search,
     companyValue,
@@ -129,6 +133,13 @@ const buildJobsWhereClause = (userId: string, filters: JobsListFilters) => {
   }
   if (facets.workplaces.length) {
     and.push({ workplaceType: { in: facets.workplaces } });
+  }
+
+  // Both regions picked means everything, as does no home country to compare to.
+  const home = filters.homeCountry;
+  if (home && facets.regions.length === 1) {
+    const abroad = { Location: { country: { not: null, notIn: [home] } } };
+    and.push(facets.regions[0] === "abroad" ? abroad : { NOT: abroad });
   }
 
   const whereClause: any = { userId, AND: and };
@@ -241,7 +252,9 @@ export const getJobsList = async (
     const user = await requireUser();
     const skip = (page - 1) * limit;
 
+    const homeCountry = await getHomeCountry(user.id);
     const whereClause = buildJobsWhereClause(user.id, {
+      homeCountry,
       facets,
       search,
       companyValue,
@@ -274,9 +287,16 @@ export const getJobFilterCounts = async (
     // Status counts ignore the Status section itself, so ticking one status
     // never zeroes the others.
     const statusFree = { ...applied, statuses: [], acceptedDiscovered: false };
-    const where = buildJobsWhereClause(user.id, { ...scope, search, facets: applied });
+    const homeCountry = await getHomeCountry(user.id);
+    const where = buildJobsWhereClause(user.id, {
+      ...scope,
+      homeCountry,
+      search,
+      facets: applied,
+    });
     const statusFreeWhere = buildJobsWhereClause(user.id, {
       ...scope,
+      homeCountry,
       search,
       facets: statusFree,
     });

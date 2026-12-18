@@ -13,6 +13,7 @@ import {
 import { JobStatusBadge } from "./JobStatusBadge";
 import { JobStatusMenuItems } from "./JobStatusMenuItems";
 import { JobResponse, JobStatus } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 type JobStatusBadgeMenuProps = {
   job: JobResponse;
@@ -27,6 +28,7 @@ export function JobStatusBadgeMenu({
   onChangeJobStatus,
   className,
 }: JobStatusBadgeMenuProps) {
+  const t = useTranslations("JobStatusBadgeMenu");
   return (
     <DropdownMenu>
       <Tooltip>
@@ -43,7 +45,7 @@ export function JobStatusBadgeMenu({
             </button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>Click to change status</TooltipContent>
+        <TooltipContent>{t("clickToChangeStatus")}</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="start" className="p-0">
         <JobStatusMenuItems

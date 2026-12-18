@@ -32,6 +32,7 @@ import { isLocalProvider } from "@/lib/ai/provider-registry";
 import { checkLocalProviderConnection } from "@/utils/ai.utils";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 type CreateResumeProps = {
   resumeDialogOpen: boolean;
@@ -54,6 +55,7 @@ function CreateResume({
   reloadResumes,
   setNewResumeId,
 }: CreateResumeProps) {
+  const t = useTranslations("CreateResume");
   const [isPending, startTransition] = useTransition();
   const [autoFill, setAutoFill] = useState(true);
   const [aiAvailable, setAiAvailable] = useState(false);
@@ -207,11 +209,11 @@ function CreateResume({
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Resume Title</FormLabel>
+                    <FormLabel>{t("resumeTitle")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="Ex: Full Stack Developer Angular, Java"
+                        placeholder={t("exFullStackDeveloperAngular")}
                         data-testid="resume-title-input"
                       />
                     </FormControl>
@@ -234,7 +236,7 @@ function CreateResume({
                 name="file"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Upload Resume (Optional)</FormLabel>
+                    <FormLabel>{t("uploadResumeOptional")}</FormLabel>
                     <FormControl>
                       <Input
                         type="file"
@@ -271,17 +273,17 @@ function CreateResume({
                 >
                   <span className="flex items-center gap-1">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Auto-fill with AI
+                    {t("autoFillWithAi")}
                   </span>
                   {!aiAvailable && (
                     <span className="text-muted-foreground text-xs block mt-0.5">
-                      AI unavailable —{" "}
+                      {t("aiUnavailable")}{" "}
                       <Link
                         href="/dashboard/settings"
                         className="underline hover:text-foreground"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        Configure AI under Settings
+                        {t("configureAiUnderSettings")}
                       </Link>
                     </span>
                   )}
@@ -297,10 +299,10 @@ function CreateResume({
                   className="mt-2 md:mt-0"
                   onClick={closeDialog}
                 >
-                  Cancel
+                  {t("cancel")}
                 </Button>
                 <Button type="submit" disabled={!isValid || isPending}>
-                  Save
+                  {t("save")}
                   {isPending && (
                     <Loader className="h-4 w-4 shrink-0 animate-spin" />
                   )}

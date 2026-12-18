@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 type RecordsCountProps = {
   count: number;
@@ -11,13 +12,14 @@ export function RecordsCount({
   total,
   label = "records",
 }: RecordsCountProps) {
+  const t = useTranslations("RecordsCount");
   return (
     <div className="text-xs text-muted-foreground whitespace-nowrap">
-      Showing <strong>1 to {count}</strong>
+      {t("showing")} <strong>{t("n1To", { count: count })}</strong>
       {total !== undefined && (
         <>
           {" "}
-          of<strong> {total}</strong>
+          {t("of")}<strong> {total}</strong>
         </>
       )}{" "}
       {label}

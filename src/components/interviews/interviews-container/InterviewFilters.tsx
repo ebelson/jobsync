@@ -8,6 +8,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { InterviewFilterOption } from "@/models/interview.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 // Select cannot hold an empty-string value, so all-of-them gets a sentinel
 const ALL = "all";
@@ -29,20 +31,21 @@ export function InterviewFilters({
   onRoundChange,
   onCompanyChange,
 }: Props) {
+  const t = useTranslations("InterviewFilters");
   return (
     <>
       <Select
         value={stageTypeId ?? ALL}
         onValueChange={(v) => onRoundChange(v === ALL ? undefined : v)}
       >
-        <SelectTrigger aria-label="Filter by round" className="h-8 w-[180px]">
+        <SelectTrigger aria-label={t("filterByRound")} className="h-8 w-[180px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value={ALL}>All rounds</SelectItem>
+          <SelectItem value={ALL}>{t("allRounds")}</SelectItem>
           {rounds.map((round) => (
             <SelectItem key={round.id} value={round.id}>
-              {round.label}
+              <TL>{round.label}</TL>
             </SelectItem>
           ))}
         </SelectContent>
@@ -51,14 +54,14 @@ export function InterviewFilters({
         value={companyId ?? ALL}
         onValueChange={(v) => onCompanyChange(v === ALL ? undefined : v)}
       >
-        <SelectTrigger aria-label="Filter by company" className="h-8 w-[180px]">
+        <SelectTrigger aria-label={t("filterByCompany")} className="h-8 w-[180px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value={ALL}>All companies</SelectItem>
+          <SelectItem value={ALL}>{t("allCompanies")}</SelectItem>
           {companies.map((company) => (
             <SelectItem key={company.id} value={company.id}>
-              {company.label}
+              <TL>{company.label}</TL>
             </SelectItem>
           ))}
         </SelectContent>

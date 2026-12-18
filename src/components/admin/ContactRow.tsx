@@ -19,6 +19,8 @@ import {
 } from "../ui/dropdown-menu";
 import { TableCell, TableRow } from "../ui/table";
 import type { Contact } from "@/models/contact.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type ContactRowProps = {
   contact: Contact;
@@ -43,6 +45,7 @@ function ContactRow({
   onDelete,
   hideCompanyColumn,
 }: ContactRowProps) {
+  const t = useTranslations("ContactRow");
   const links = contact.jobLinks ?? [];
   // The standing role first, then any per-job role it does not already cover
   const roles = Array.from(
@@ -108,21 +111,21 @@ function ContactRow({
             <DropdownMenuTrigger asChild>
               <Button aria-haspopup="true" size="icon" variant="ghost">
                 <MoreVertical className="h-4 w-4" />
-                <span className="sr-only">Toggle menu</span>
+                <span className="sr-only">{t("toggleMenu")}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
               <DropdownMenuItem className="cursor-pointer" onClick={onEdit}>
                 <Pencil className="mr-2 h-4 w-4" />
-                Edit Contact
+                {t("editContact")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="text-red-600 cursor-pointer"
                 onClick={onDelete}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t("delete")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -153,21 +156,21 @@ function ContactRow({
                         rel="noopener noreferrer"
                         className="text-primary underline-offset-4 hover:underline"
                       >
-                        LinkedIn
+                        {t("linkedin")}
                       </a>
                     </div>
                   )}
-                  {contact.Location && <div>{contact.Location.label}</div>}
+                  {contact.Location && <div><TL>{contact.Location.label}</TL></div>}
                 </div>
               )}
               {hasHistoryBlock && (
                 <div className="space-y-1">
                   <div className="font-medium text-muted-foreground">
-                    How you know them
+                    {t("howYouKnowThem")}
                   </div>
                   {contact.relationship && <div>{contact.relationship}</div>}
                   {contact.WorkedAtCompany && (
-                    <div>{contact.WorkedAtCompany.label}</div>
+                    <div><TL>{contact.WorkedAtCompany.label}</TL></div>
                   )}
                   {overlap && (
                     <div className="text-muted-foreground">{overlap}</div>
@@ -187,10 +190,9 @@ function ContactRow({
                         href={`/dashboard/myjobs/${link.Job?.id}`}
                         className="text-primary underline-offset-4 hover:underline"
                       >
-                        {link.Job?.JobTitle.label} at {link.Job?.Company.label}
-                      </Link>
+                        {t("at", { label: link.Job?.JobTitle.label ?? "", label2: link.Job?.Company.label ?? "" })}</Link>
                       {" — "}
-                      {link.Role.label}
+                      <TL>{link.Role.label}</TL>
                     </li>
                   ))}
                 </ul>

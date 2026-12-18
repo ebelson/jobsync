@@ -17,6 +17,7 @@ import type {
   CoverLetterExportSettings,
   CoverLetterNumericSetting,
 } from "@/models/coverLetterExport.model";
+import { useTranslations } from "next-intl";
 
 type CoverLetterSettingsPanelProps = {
   settings: CoverLetterExportSettings;
@@ -40,6 +41,7 @@ export function CoverLetterSettingsPanel({
   headline,
   onHeadlineChange,
 }: CoverLetterSettingsPanelProps) {
+  const t = useTranslations("CoverLetterSettingsPanel");
   const setNumber = (field: CoverLetterNumericSetting) => (value: number) =>
     onChange({ ...settings, [field]: value });
 
@@ -58,7 +60,7 @@ export function CoverLetterSettingsPanel({
     <div className="flex flex-col gap-4">
       {hasLetterhead && (
         <DisclosureGroup
-          title="Letterhead"
+          title={t("letterhead")}
           summary={headline.trim() || "No headline"}
         >
           <div className={ROW}>
@@ -66,13 +68,13 @@ export function CoverLetterSettingsPanel({
               htmlFor={`${ID_PREFIX}-headline`}
               className="cursor-pointer font-normal"
             >
-              Headline
+              {t("headline")}
             </Label>
             <Input
               id={`${ID_PREFIX}-headline`}
               value={headline}
               onChange={(event) => onHeadlineChange(event.target.value)}
-              placeholder="Leave blank to omit"
+              placeholder={t("leaveBlankToOmit")}
               className="h-8 w-full text-sm"
             />
           </div>
@@ -80,10 +82,10 @@ export function CoverLetterSettingsPanel({
       )}
 
       {/* No Template row: a cover letter has exactly one style. */}
-      <DisclosureGroup title="Typography" summary={typographySummary}>
+      <DisclosureGroup title={t("typography")} summary={typographySummary}>
         <SelectRow
           id={`${ID_PREFIX}-font`}
-          label="Font"
+          label={t("font")}
           value={settings.font}
           labels={PDF_FONT_LABELS}
           onSelect={(font) => onChange({ ...settings, font })}
@@ -102,7 +104,7 @@ export function CoverLetterSettingsPanel({
         />
       </DisclosureGroup>
 
-      <DisclosureGroup title="Layout" summary={layoutSummary}>
+      <DisclosureGroup title={t("layout")} summary={layoutSummary}>
         <StepperRow
           idPrefix={ID_PREFIX}
           field="marginVertical"
@@ -127,8 +129,7 @@ export function CoverLetterSettingsPanel({
           not discoverable from this dialog. */}
       {!hasLetterhead && (
         <p className="text-xs text-muted-foreground">
-          No letterhead — set a default resume with contact info to add your
-          name and contact line.
+          {t("noLetterheadSetADefault")}
         </p>
       )}
 
@@ -141,7 +142,7 @@ export function CoverLetterSettingsPanel({
             onClick={onReset}
             disabled={isDefault}
           >
-            Reset to defaults
+            {t("resetToDefaults")}
           </Button>
         </div>
       )}

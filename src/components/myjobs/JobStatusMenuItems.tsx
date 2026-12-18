@@ -2,6 +2,7 @@
 import { Check } from "lucide-react";
 import { DropdownMenuItem } from "../ui/dropdown-menu";
 import { JobStatus } from "@/models/job.model";
+import { TL } from "@/components/TL";
 
 type JobStatusMenuItemsProps = {
   jobStatuses: JobStatus[];
@@ -30,7 +31,7 @@ export function JobStatusMenuItems({
               <Check className="h-4 w-4" />
             </span>
           )}
-          <span>{status.label}</span>
+          <span><TL>{status.label}</TL></span>
         </DropdownMenuItem>
       ))}
     </>

@@ -26,6 +26,7 @@ import { useEffect, useState, useTransition } from "react";
 import { toastActionResult } from "@/lib/toast";
 import { ContactInfo } from "@/models/profile.model";
 import { addContactInfo, updateContactInfo } from "@/actions/profile.actions";
+import { useTranslations } from "next-intl";
 
 interface AddContactInfoProps {
   dialogOpen: boolean;
@@ -40,6 +41,7 @@ function AddContactInfo({
   contactInfoToEdit,
   resumeId,
 }: AddContactInfoProps) {
+  const t = useTranslations("AddContactInfo");
   const [isPending, startTransition] = useTransition();
   const [showLink2, setShowLink2] = useState(false);
 
@@ -139,7 +141,7 @@ function AddContactInfo({
                 name="firstName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>First Name</FormLabel>
+                    <FormLabel>{t("firstName")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -156,7 +158,7 @@ function AddContactInfo({
                 name="lastName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Last Name</FormLabel>
+                    <FormLabel>{t("lastName")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -173,7 +175,7 @@ function AddContactInfo({
                 name="headline"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Headline</FormLabel>
+                    <FormLabel>{t("headline")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -190,7 +192,7 @@ function AddContactInfo({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("email")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -207,7 +209,7 @@ function AddContactInfo({
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone</FormLabel>
+                    <FormLabel>{t("phone")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -224,7 +226,7 @@ function AddContactInfo({
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Address</FormLabel>
+                    <FormLabel>{t("address")}</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -237,9 +239,9 @@ function AddContactInfo({
             {/* LINK 1 */}
             <div className="md:col-span-2">
               <p className="text-sm font-medium mb-2">
-                Link 1{" "}
+                {t("link1")}{" "}
                 <span className="text-muted-foreground font-normal">
-                  (optional — portfolio, LinkedIn, GitHub, etc.)
+                  {t("optionalPortfolioLinkedinGithubEtc")}
                 </span>
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -248,9 +250,9 @@ function AddContactInfo({
                   name="url1Label"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs text-muted-foreground">Label</FormLabel>
+                      <FormLabel className="text-xs text-muted-foreground">{t("label")}</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. LinkedIn" {...field} />
+                        <Input placeholder={t("eGLinkedin")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -261,9 +263,9 @@ function AddContactInfo({
                   name="url1"
                   render={({ field }) => (
                     <FormItem className="col-span-2">
-                      <FormLabel className="text-xs text-muted-foreground">URL</FormLabel>
+                      <FormLabel className="text-xs text-muted-foreground">{t("url")}</FormLabel>
                       <FormControl>
-                        <Input placeholder="https://" {...field} />
+                        <Input placeholder={t("https")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -276,12 +278,12 @@ function AddContactInfo({
             {showLink2 ? (
               <div className="md:col-span-2">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium">Link 2</p>
+                  <p className="text-sm font-medium">{t("link2")}</p>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label="Remove link 2"
+                    aria-label={t("removeLink2")}
                     className="h-6 w-6 text-muted-foreground"
                     onClick={() => {
                       form.setValue("url2", "", { shouldDirty: true });
@@ -298,9 +300,9 @@ function AddContactInfo({
                     name="url2Label"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs text-muted-foreground">Label</FormLabel>
+                        <FormLabel className="text-xs text-muted-foreground">{t("label")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g. GitHub" {...field} />
+                          <Input placeholder={t("eGGithub")} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -311,9 +313,9 @@ function AddContactInfo({
                     name="url2"
                     render={({ field }) => (
                       <FormItem className="col-span-2">
-                        <FormLabel className="text-xs text-muted-foreground">URL</FormLabel>
+                        <FormLabel className="text-xs text-muted-foreground">{t("url")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="https://" {...field} />
+                          <Input placeholder={t("https")} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -330,7 +332,7 @@ function AddContactInfo({
                   className="text-muted-foreground px-0 h-auto"
                   onClick={() => setShowLink2(true)}
                 >
-                  + Add another link
+                  {t("addAnotherLink")}
                 </Button>
               </div>
             )}

@@ -20,6 +20,8 @@ import { getAllTags } from "@/actions/tag.actions";
 import type { Tag } from "@/models/job.model";
 import type { JobStage } from "@/models/jobStage.model";
 import { stageHeading } from "./stageDisplay";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type BankQuestion = { id: string; question: string; tags: Tag[] };
 
@@ -44,6 +46,7 @@ export function AddPrepQuestionsDialog({
   onOpenChange,
   onAdded,
 }: AddPrepQuestionsDialogProps) {
+  const t = useTranslations("AddPrepQuestionsDialog");
   const [bank, setBank] = useState<BankQuestion[]>([]);
   const [tags, setTags] = useState<Tag[]>([]);
   const [search, setSearch] = useState("");
@@ -142,21 +145,20 @@ export function AddPrepQuestionsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[760px] max-h-[800px] overflow-hidden">
         <DialogHeader>
-          <DialogTitle>Add Questions to Prep List</DialogTitle>
+          <DialogTitle>{t("addQuestionsToPrepList")}</DialogTitle>
           <DialogDescription>{stageHeading(stage)}</DialogDescription>
         </DialogHeader>
 
         <div className="max-h-[60vh] space-y-4 overflow-y-auto p-1">
           <p className="text-[13px] text-muted-foreground">
-            Select questions you expect to be asked. After the interview, check
-            them off as &quot;asked&quot; from the Timeline tab.
+            {t("selectQuestionsYouExpectTo")}
           </p>
 
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="pl-9"
-              placeholder="Search question bank…"
+              placeholder={t("searchQuestionBank")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -190,7 +192,7 @@ export function AddPrepQuestionsDialog({
           <ul className="overflow-hidden rounded-lg border">
             {visible.length === 0 && (
               <li className="px-3.5 py-4 text-[13px] text-muted-foreground">
-                No questions match that search.
+                {t("noQuestionsMatchThatSearch")}
               </li>
             )}
             {visible.map((q, index) => {
@@ -225,7 +227,7 @@ export function AddPrepQuestionsDialog({
                             variant="secondary"
                             className="text-[11px]"
                           >
-                            {tag.label}
+                            <TL>{tag.label}</TL>
                           </Badge>
                         ))}
                       </div>
@@ -233,7 +235,7 @@ export function AddPrepQuestionsDialog({
                   </div>
                   {isLinked && (
                     <span className="shrink-0 text-[11px] text-muted-foreground">
-                      On prep list
+                      {t("onPrepList")}
                     </span>
                   )}
                 </li>
@@ -242,15 +244,15 @@ export function AddPrepQuestionsDialog({
           </ul>
 
           <div className="space-y-3 rounded-lg border border-dashed p-3.5">
-            <p className="text-[13px] font-semibold">Add a new question</p>
+            <p className="text-[13px] font-semibold">{t("addANewQuestion")}</p>
             <Input
-              placeholder="Type a new interview question…"
-              aria-label="New question"
+              placeholder={t("typeANewInterviewQuestion")}
+              aria-label={t("newQuestion")}
               value={newQuestion}
               onChange={(e) => setNewQuestion(e.target.value)}
             />
             <div className="space-y-1.5">
-              <p className="text-[13px] font-medium">Skill Tags</p>
+              <p className="text-[13px] font-medium">{t("skillTags")}</p>
               <TagInput
                 availableTags={tags}
                 selectedTagIds={newTagIds}
@@ -264,14 +266,14 @@ export function AddPrepQuestionsDialog({
               disabled={isPending || !newQuestion.trim()}
               onClick={addQuestion}
             >
-              Add Question
+              {t("addQuestion")}
             </Button>
           </div>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("cancel")}
           </Button>
           <Button onClick={submit} disabled={isPending}>
             {doneLabel}

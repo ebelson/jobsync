@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import type { AutomationLog, LogLevel } from "@/lib/automation-logger";
+import { useTranslations } from "next-intl";
 
 export interface LogData {
   logs: AutomationLog[];
@@ -39,6 +40,7 @@ interface LogsTabProps {
 }
 
 export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
+  const t = useTranslations("LogsTab");
   const [filter, setFilter] = useState<LogLevel | "all">("all");
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
@@ -90,7 +92,7 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
     <Card>
       <CardHeader>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <CardTitle>Automation Logs</CardTitle>
+          <CardTitle>{t("automationLogs")}</CardTitle>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap gap-1">
               <Button
@@ -98,35 +100,35 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
                 variant={filter === "all" ? "default" : "outline"}
                 onClick={() => setFilter("all")}
               >
-                All
+                {t("all")}
               </Button>
               <Button
                 size="sm"
                 variant={filter === "info" ? "default" : "outline"}
                 onClick={() => setFilter("info")}
               >
-                Info
+                {t("info")}
               </Button>
               <Button
                 size="sm"
                 variant={filter === "success" ? "default" : "outline"}
                 onClick={() => setFilter("success")}
               >
-                Success
+                {t("success")}
               </Button>
               <Button
                 size="sm"
                 variant={filter === "warning" ? "default" : "outline"}
                 onClick={() => setFilter("warning")}
               >
-                Warning
+                {t("warning")}
               </Button>
               <Button
                 size="sm"
                 variant={filter === "error" ? "default" : "outline"}
                 onClick={() => setFilter("error")}
               >
-                Error
+                {t("error")}
               </Button>
             </div>
             <Button
@@ -141,11 +143,11 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
         </div>
         {logData.startedAt && (
           <p className="text-sm text-muted-foreground">
-            Started: {format(new Date(logData.startedAt), "MMM d, h:mm:ss a")}
+            {t("started")} {format(new Date(logData.startedAt), "MMM d, h:mm:ss a")}
             {logData.completedAt && (
               <>
                 {" "}
-                • Completed:{" "}
+                {t("completed")}{" "}
                 {format(new Date(logData.completedAt), "MMM d, h:mm:ss a")}
               </>
             )}
@@ -203,14 +205,13 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
       <AlertDialog open={clearConfirmOpen} onOpenChange={setClearConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear logs?</AlertDialogTitle>
+            <AlertDialogTitle>{t("clearLogs")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently remove all current logs. This action cannot
-              be undone.
+              {t("thisWillPermanentlyRemoveAll")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               className={buttonVariants({ variant: "destructive" })}
               onClick={(e) => {
@@ -219,7 +220,7 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
                 onClearLogs();
               }}
             >
-              Clear logs
+              {t("clearLogs2")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

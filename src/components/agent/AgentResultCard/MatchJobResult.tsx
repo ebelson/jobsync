@@ -5,16 +5,17 @@ import { JobResumeFooter } from "@/components/agent/AgentResultCard/JobResumeFoo
 import { NoResumesNotice } from "@/components/agent/AgentResultCard/NoResumesNotice";
 import { ResumeSelectionPrompt } from "@/components/agent/AgentResultCard/ResumeSelectionPrompt";
 import type { AgentMatchJobResult } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 // The score and body come from the tool output, not from parsed prose — the
 // match is a server-side generation, so the card cannot disagree with what
 // was saved.
 export function MatchJobResult({ output }: { output: AgentMatchJobResult }) {
+  const t = useTranslations("MatchJobResult");
   if (output.status === "no_job") {
     return (
       <p className="text-sm">
-        Open the job you want to match first — I score the job you&apos;re
-        looking at.
+        {t("openTheJobYouWant")}
       </p>
     );
   }
@@ -37,7 +38,7 @@ export function MatchJobResult({ output }: { output: AgentMatchJobResult }) {
   if (output.status === "unreadable") {
     return (
       <p className="text-sm">
-        Couldn&apos;t read <strong>{output.title}</strong> — {output.reason}
+        {t("couldnTRead")} <strong>{output.title}</strong> — {output.reason}
       </p>
     );
   }
@@ -45,7 +46,7 @@ export function MatchJobResult({ output }: { output: AgentMatchJobResult }) {
   if (output.status === "generation_failed") {
     return (
       <p className="text-sm">
-        Couldn&apos;t match <strong>{output.jobTitle}</strong> — {output.reason}
+        {t("couldnTMatch")} <strong>{output.jobTitle}</strong> — {output.reason}
       </p>
     );
   }
@@ -56,8 +57,7 @@ export function MatchJobResult({ output }: { output: AgentMatchJobResult }) {
       <JobResumeFooter output={output} relation="matched against" />
       {!output.saved && (
         <p className="mt-1 text-xs text-muted-foreground">
-          Match not saved — {output.saveError}
-        </p>
+          {t("matchNotSaved", { saveError: output.saveError ?? "" })}</p>
       )}
     </div>
   );

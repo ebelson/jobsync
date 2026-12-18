@@ -5,6 +5,7 @@ import { useAgentChat } from "@/components/agent/AgentChatProvider";
 import { AGENT_ADD_JOB_INTRO, AGENT_ADD_QUESTION_INTRO } from "@/lib/agent/prompt";
 import type { DirectInvokeToolName } from "@/lib/agent/registry";
 import { directInvokeParts } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 // None need editing first, so they act on click. The three tool chips run as
 // direct invokes, skipping the model's thinking turn; off a job's page the job
@@ -21,6 +22,7 @@ const TOOL_EXAMPLES: Record<string, DirectInvokeToolName> = {
 const EXAMPLES = [ADD_JOB, ADD_QUESTION, ...Object.keys(TOOL_EXAMPLES)];
 
 export function AgentChatEmptyState() {
+  const t = useTranslations("AgentChatEmptyState");
   const { sendMessage, seedExchange, preflight } = useAgentChat();
 
   const handleClick = (example: string) => {
@@ -43,12 +45,7 @@ export function AgentChatEmptyState() {
       {/* Stated up front rather than left to the model to confess: a local 8B
           asked what it can do will happily invent capabilities. */}
       <p className="text-sm text-muted-foreground">
-        I can add a job to your tracker — paste a posting or type the details,
-        and I&apos;ll show you what I extracted before anything is saved. I can
-        also read and review your resumes, and while you&apos;re looking at a
-        job I can score how well one of them matches it or write you a cover
-        letter. I can also save interview questions, and your answers, to your
-        question bank. I can&apos;t search your existing jobs or read your tasks yet.
+        {t("iCanAddAJob")}
       </p>
 
       <Suggestions>

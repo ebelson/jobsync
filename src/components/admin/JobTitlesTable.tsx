@@ -24,6 +24,8 @@ import { AlertDialog } from "@/models/alertDialog.model";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { deleteJobTitleById } from "@/actions/jobtitle.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobTitlesTableProps = {
   jobTitles: JobTitle[];
@@ -31,6 +33,7 @@ type JobTitlesTableProps = {
 };
 
 function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
+  const t = useTranslations("JobTitlesTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -59,7 +62,7 @@ function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
     if (titleId) {
       const { success, message } = await deleteJobTitleById(titleId);
       if (success) {
-        toastSuccess(`Job title has been deleted successfully`);
+        toastSuccess(t("jobTitleHasBeenDeleted"));
         reloadJobTitles();
       } else {
         toastError(message);
@@ -72,13 +75,13 @@ function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Job Title</TableHead>
-            <TableHead className="hidden sm:table-cell">Value</TableHead>
-            <TableHead>Total Jobs</TableHead>
-            <TableHead>Jobs Applied</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("jobTitle")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+            <TableHead>{t("totalJobs")}</TableHead>
+            <TableHead>{t("jobsApplied")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -86,7 +89,7 @@ function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
           {jobTitles.map((title: JobTitle) => {
             return (
               <TableRow key={title.id}>
-                <TableCell className="font-medium">{title.label}</TableCell>
+                <TableCell className="font-medium"><TL>{title.label}</TL></TableCell>
                 <TableCell className="font-medium hidden sm:table-cell">
                   {title.value}
                 </TableCell>
@@ -119,18 +122,18 @@ function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       {title._count?.jobs ? (
                         <DropdownMenuItem className="cursor-pointer" asChild>
                           <Link
                             href={`/dashboard/myjobs?title=${encodeURIComponent(title.value)}&applied=true`}
                           >
                             <Briefcase className="mr-2 h-4 w-4" />
-                            View Jobs
+                            {t("viewJobs")}
                           </Link>
                         </DropdownMenuItem>
                       ) : null}
@@ -139,7 +142,7 @@ function JobTitlesTable({ jobTitles, reloadJobTitles }: JobTitlesTableProps) {
                         onClick={() => onDeleteJobTitle(title)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

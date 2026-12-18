@@ -15,11 +15,13 @@ import {
   startChatGptSignIn,
   type ChatGptStatus,
 } from "@/actions/chatgpt.actions";
+import { useTranslations } from "next-intl";
 
 // The OAuth callback is a 127.0.0.1 address on the computer running the
 // browser, where JobSync is not listening: the user copies that address
 // back here and the server finishes the exchange with its PKCE verifier.
 export default function ChatGptConnection() {
+  const t = useTranslations("ChatGptConnection");
   const [status, setStatus] = useState<ChatGptStatus | null>(null);
   const [waitingForCallback, setWaitingForCallback] = useState(false);
   const [callbackUrl, setCallbackUrl] = useState("");
@@ -58,7 +60,7 @@ export default function ChatGptConnection() {
       setStatus(res.data);
       setWaitingForCallback(false);
       setCallbackUrl("");
-      toastSuccess("ChatGPT connected. Pick it in Settings > AI Provider.");
+      toastSuccess(t("chatgptConnectedPickItIn"));
     } finally {
       setBusy(false);
     }
@@ -70,7 +72,7 @@ export default function ChatGptConnection() {
       const res = await disconnectChatGpt();
       if (res.success) {
         setStatus({ connected: false });
-        toastSuccess("ChatGPT disconnected.");
+        toastSuccess(t("chatgptDisconnected"));
       } else {
         toastError(res.message || "Could not disconnect ChatGPT.");
       }
@@ -83,17 +85,16 @@ export default function ChatGptConnection() {
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2">
-          <CardTitle className="text-base">ChatGPT (your plan)</CardTitle>
+          <CardTitle className="text-base">{t("chatgptYourPlan")}</CardTitle>
           {status?.connected && (
             <Badge variant="secondary" className="gap-1">
               <CheckCircle className="h-3 w-3" />
-              Connected
+              {t("connected")}
             </Badge>
           )}
         </div>
         <CardDescription>
-          Sign in with ChatGPT to use your ChatGPT plan instead of an API key.
-          Requests are not stored by OpenAI.
+          {t("signInWithChatgptTo")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -106,46 +107,44 @@ export default function ChatGptConnection() {
             </span>
             <div className="flex gap-2">
               <Button size="sm" variant="outline" onClick={start} disabled={busy}>
-                Reconnect
+                {t("reconnect")}
               </Button>
               <Button size="sm" variant="outline" onClick={disconnect} disabled={busy}>
-                Disconnect
+                {t("disconnect")}
               </Button>
             </div>
           </div>
         ) : !waitingForCallback ? (
           <Button size="sm" onClick={start} disabled={busy}>
             {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ExternalLink className="mr-2 h-4 w-4" />}
-            Sign in with ChatGPT
+            {t("signInWithChatgpt")}
           </Button>
         ) : (
           <div className="space-y-2">
             <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
-              <li>Approve JobSync in the ChatGPT tab that just opened.</li>
+              <li>{t("approveJobsyncInTheChatgpt")}</li>
               <li>
-                Your browser then lands on a page that does not load, at an
-                address starting with <code>http://127.0.0.1:1455/auth/callback</code>.
-                That is expected.
+                {t("yourBrowserThenLandsOn")} <code>http://127.0.0.1:1455/auth/callback</code>{t("thatIsExpected")}
               </li>
-              <li>Copy that whole address and paste it below within 10 minutes.</li>
+              <li>{t("copyThatWholeAddressAnd")}</li>
             </ol>
             <Label htmlFor="chatgpt-callback" className="sr-only">
-              Callback address
+              {t("callbackAddress")}
             </Label>
             <Textarea
               id="chatgpt-callback"
               value={callbackUrl}
               onChange={(e) => setCallbackUrl(e.target.value)}
-              placeholder="http://127.0.0.1:1455/auth/callback?code=…"
+              placeholder={t("http127001")}
               rows={3}
             />
             <div className="flex gap-2">
               <Button size="sm" onClick={finish} disabled={busy || !callbackUrl.trim()}>
                 {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Finish sign-in
+                {t("finishSignIn")}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setWaitingForCallback(false)} disabled={busy}>
-                Cancel
+                {t("cancel")}
               </Button>
             </div>
           </div>

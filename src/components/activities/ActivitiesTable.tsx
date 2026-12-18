@@ -23,6 +23,7 @@ import { deleteActivityById } from "@/actions/activity.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { useMemo, useState } from "react";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
+import { useTranslations } from "next-intl";
 
 interface ActivitiesTableProps {
   activities: Activity[];
@@ -35,6 +36,7 @@ function ActivitiesTable({
   reloadActivities,
   onStartActivity,
 }: ActivitiesTableProps) {
+  const t = useTranslations("ActivitiesTable");
   const [alertOpen, setAlertOpen] = useState(false);
   const [activityIdToDelete, setActivityIdToDelete] = useState<string>();
   const calculateDuration = (totalMinutes: number) => {
@@ -54,7 +56,7 @@ function ActivitiesTable({
   const deleteActivity = async () => {
     const { success, message } = await deleteActivityById(activityIdToDelete!);
     if (success) {
-      toastSuccess(`Activity has been deleted successfully`);
+      toastSuccess(t("activityHasBeenDeletedSuccessfully"));
       reloadActivities();
     } else {
       toastError(message);
@@ -65,20 +67,20 @@ function ActivitiesTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="hidden md:table-cell">Date</TableHead>
-            <TableHead>Activity</TableHead>
+            <TableHead className="hidden md:table-cell">{t("date")}</TableHead>
+            <TableHead>{t("activity")}</TableHead>
             <TableHead className="whitespace-nowrap">
-              Type (Project)
+              {t("typeProject")}
             </TableHead>
             <TableHead className="hidden md:table-cell whitespace-nowrap">
-              Start Time
+              {t("startTime")}
             </TableHead>
             <TableHead className="hidden md:table-cell whitespace-nowrap">
-              End Time
+              {t("endTime")}
             </TableHead>
-            <TableHead>Duration</TableHead>
+            <TableHead>{t("duration")}</TableHead>
             <TableHead>
-              <span>Actions</span>
+              <span>{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -121,31 +123,31 @@ function ActivitiesTable({
                           variant="ghost"
                         >
                           <MoreVertical className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
+                          <span className="sr-only">{t("toggleMenu")}</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-[200px]">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                         <DropdownMenuGroup>
                           <DropdownMenuItem
                             className="cursor-pointer text-green-600"
                             onClick={() => onStartActivity(activity.id!)}
                           >
                             <CirclePlay className="mr-2 h-4 w-4" />
-                            Start Activity
+                            {t("startActivity")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="text-red-600 cursor-pointer"
                             onClick={() => onDeleteActivity(activity.id!)}
                           >
                             <Trash className="mr-2 h-4 w-4" />
-                            Delete
+                            {t("delete")}
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
                       </DropdownMenuContent>
                     </DropdownMenu>
                     <Button
-                      title="Start Activity"
+                      title={t("startActivity")}
                       aria-haspopup="true"
                       size="icon"
                       variant="ghost"

@@ -32,6 +32,7 @@ import {
 import Tiptap from "../TiptapEditor";
 import { CoverLetterExportDialog } from "./CoverLetterExportDialog";
 import { canExportCoverLetter } from "./cover-letter-export-dialog/canExportCoverLetter";
+import { useTranslations } from "next-intl";
 
 type CreateCoverLetterProps = {
   dialogOpen: boolean;
@@ -48,6 +49,7 @@ function CreateCoverLetter({
   reloadDocuments,
   contactInfo,
 }: CreateCoverLetterProps) {
+  const t = useTranslations("CreateCoverLetter");
   const [isPending, startTransition] = useTransition();
   const [exportOpen, setExportOpen] = useState(false);
 
@@ -133,11 +135,11 @@ function CreateCoverLetter({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Cover Letter Title</FormLabel>
+                  <FormLabel>{t("coverLetterTitle")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Ex: Software Engineer - Google"
+                      placeholder={t("exSoftwareEngineerGoogle")}
                     />
                   </FormControl>
                   <FormMessage>
@@ -157,7 +159,7 @@ function CreateCoverLetter({
               key={coverLetterToEdit?.id ?? "new"}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Content</FormLabel>
+                  <FormLabel>{t("content")}</FormLabel>
                   <FormControl>
                     <Tiptap field={field} />
                   </FormControl>
@@ -182,7 +184,7 @@ function CreateCoverLetter({
                   onClick={() => setExportOpen(true)}
                 >
                   <FileDown className="h-4 w-4" />
-                  Export to PDF
+                  {t("exportToPdf")}
                 </Button>
                 <div>
                   <Button
@@ -191,11 +193,11 @@ function CreateCoverLetter({
                     className="mt-2 md:mt-0 w-full"
                     onClick={closeDialog}
                   >
-                    Cancel
+                    {t("cancel")}
                   </Button>
                 </div>
                 <Button type="submit" disabled={!isValid}>
-                  Save
+                  {t("save")}
                   {isPending && (
                     <Loader className="h-4 w-4 shrink-0 spinner" />
                   )}

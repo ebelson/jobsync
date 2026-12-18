@@ -17,6 +17,7 @@ import {
   generateMockJobsAction,
   clearMockJobsAction,
 } from "@/actions/mock.actions";
+import { useTranslations } from "next-intl";
 
 type StatusMessage = { type: "success" | "error"; text: string };
 
@@ -45,6 +46,7 @@ function StatusBanner({ message }: { message: StatusMessage }) {
 }
 
 export function MockActivitiesCard() {
+  const t = useTranslations("DeveloperContainer");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const [message, setMessage] = useState<StatusMessage | null>(null);
@@ -91,18 +93,16 @@ export function MockActivitiesCard() {
       {message && <StatusBanner message={message} />}
       <Card>
         <CardHeader>
-          <CardTitle>Mock Data Management</CardTitle>
+          <CardTitle>{t("mockDataManagement")}</CardTitle>
           <CardDescription>
-            Generate or clear mock activities for testing
+            {t("generateOrClearMockActivities")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <h3 className="font-semibold mb-2">Generate Mock Activities</h3>
+            <h3 className="font-semibold mb-2">{t("generateMockActivities")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Creates 25+ mock activities for the last 10 days with types:
-              Learning, Side Project 1, Side Project 2, Job Search, and
-              Interview Preparation. Duration is between 20-120 minutes.
+              {t("creates25MockActivitiesFor")}
             </p>
             <Button
               onClick={handleGenerate}
@@ -117,10 +117,9 @@ export function MockActivitiesCard() {
           </div>
 
           <div className="border-t pt-4">
-            <h3 className="font-semibold mb-2">Clear Mock Activities</h3>
+            <h3 className="font-semibold mb-2">{t("clearMockActivities")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Deletes only mock activities (marked with [MOCK_DATA] identifier).
-              Regular activities are not affected.
+              {t("deletesOnlyMockActivitiesMarked")}
             </p>
             <Button
               onClick={handleClear}
@@ -139,6 +138,7 @@ export function MockActivitiesCard() {
 }
 
 export function MockProfileCard() {
+  const t = useTranslations("DeveloperContainer");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const [message, setMessage] = useState<StatusMessage | null>(null);
@@ -185,21 +185,16 @@ export function MockProfileCard() {
       {message && <StatusBanner message={message} />}
       <Card>
         <CardHeader>
-          <CardTitle>Mock Profile Data</CardTitle>
+          <CardTitle>{t("mockProfileData")}</CardTitle>
           <CardDescription>
-            Generate or clear mock companies, locations, job titles, and resumes
-            for testing
+            {t("generateOrClearMockCompanies")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <h3 className="font-semibold mb-2">Generate Mock Profile Data</h3>
+            <h3 className="font-semibold mb-2">{t("generateMockProfileData")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Creates 12 FAANG companies, 12 IT-hub locations (US &amp; Canada),
-              15 IT job titles (junior → principal), and 8 resumes covering
-              junior, intermediate, and senior career levels — each with a
-              detailed summary, multi-role work history, and education section.
-              Uses <code>[MOCK_DATA]</code> prefix to tag records.
+              {t("creates12FaangCompanies12")} <code>[MOCK_DATA]</code> {t("prefixToTagRecords")}
             </p>
             <Button
               onClick={handleGenerate}
@@ -214,11 +209,9 @@ export function MockProfileCard() {
           </div>
 
           <div className="border-t pt-4">
-            <h3 className="font-semibold mb-2">Clear Mock Profile Data</h3>
+            <h3 className="font-semibold mb-2">{t("clearMockProfileData")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Deletes all mock resumes (titled with <code>[MOCK_DATA]</code>)
-              and their associated sections, then removes mock companies,
-              locations, and job titles. Real data is not affected.
+              {t("deletesAllMockResumesTitled")} <code>[MOCK_DATA]</code>{t("andTheirAssociatedSectionsThen")}
             </p>
             <Button
               onClick={handleClear}
@@ -237,6 +230,7 @@ export function MockProfileCard() {
 }
 
 export function MockJobsCard() {
+  const t = useTranslations("DeveloperContainer");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const [message, setMessage] = useState<StatusMessage | null>(null);
@@ -283,20 +277,16 @@ export function MockJobsCard() {
       {message && <StatusBanner message={message} />}
       <Card>
         <CardHeader>
-          <CardTitle>Mock Jobs Data</CardTitle>
+          <CardTitle>{t("mockJobsData")}</CardTitle>
           <CardDescription>
-            Generate or clear mock jobs for testing
+            {t("generateOrClearMockJobs")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <h3 className="font-semibold mb-2">Generate Mock Jobs</h3>
+            <h3 className="font-semibold mb-2">{t("generateMockJobs")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Creates 30-40 mock jobs spread across the last 30 days using mock
-              profile data (companies, locations, job titles, resumes). Status
-              distribution is realistic: mostly Applied/Rejected, some
-              Interviews, few Offers. Requires mock profile data to be generated
-              first.
+              {t("creates3040MockJobs")}
             </p>
             <Button
               onClick={handleGenerate}
@@ -311,10 +301,9 @@ export function MockJobsCard() {
           </div>
 
           <div className="border-t pt-4">
-            <h3 className="font-semibold mb-2">Clear Mock Jobs</h3>
+            <h3 className="font-semibold mb-2">{t("clearMockJobs")}</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Deletes only mock jobs (marked with [MOCK_DATA] identifier).
-              Regular jobs are not affected.
+              {t("deletesOnlyMockJobsMarked")}
             </p>
             <Button
               onClick={handleClear}

@@ -14,6 +14,8 @@ import {
 import { DISCOVERY_STATUSES } from "@/lib/constants";
 import { RecordsCount } from "@/components/RecordsCount";
 import type { DiscoveryStatus } from "@/models/automation.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface DiscoveredJobsHeaderProps {
   loadedCount: number;
@@ -32,6 +34,7 @@ export function DiscoveredJobsHeader({
   statusFilter,
   onStatusFilterChange,
 }: DiscoveredJobsHeaderProps) {
+  const t = useTranslations("DiscoveredJobsHeader");
   const toggleStatusFilter = (status: DiscoveryStatus, checked: boolean) => {
     onStatusFilterChange(
       checked
@@ -44,27 +47,27 @@ export function DiscoveredJobsHeader({
     <CardHeader>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
-          <CardTitle>Discovered Jobs</CardTitle>
+          <CardTitle>{t("discoveredJobs")}</CardTitle>
           {totalJobs > 0 && (
-            <RecordsCount count={loadedCount} total={totalJobs} label="jobs" />
+            <RecordsCount count={loadedCount} total={totalJobs} label={t("jobs")} />
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {showClear && (
             <Button variant="outline" size="sm" onClick={onClear}>
               <Trash2 className="h-4 w-4 mr-1.5" />
-              Clear
+              {t("clear")}
             </Button>
           )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <ListFilter className="h-4 w-4 mr-1.5" />
-                Status
+                {t("status")}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("filterByStatus")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {DISCOVERY_STATUSES.map((status) => (
                 <DropdownMenuCheckboxItem
@@ -75,7 +78,7 @@ export function DiscoveredJobsHeader({
                     toggleStatusFilter(status.value, checked)
                   }
                 >
-                  {status.label}
+                  <TL>{status.label}</TL>
                 </DropdownMenuCheckboxItem>
               ))}
             </DropdownMenuContent>

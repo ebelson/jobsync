@@ -27,6 +27,7 @@ import {
   type AgentPastePart,
   type AgentPastePartData,
 } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 type ComposerPart = TextUIPart | AgentPastePart;
 
@@ -68,6 +69,7 @@ function queuedText(parts: UIMessage["parts"]): string {
 }
 
 export function AgentChatInput() {
+  const t = useTranslations("AgentChatInput");
   const {
     sendMessage,
     stop,
@@ -151,7 +153,7 @@ export function AgentChatInput() {
             {error.message}
           </AlertDescription>
           <Button
-            aria-label="Dismiss error"
+            aria-label={t("dismissError")}
             className="size-6 shrink-0"
             onClick={clearError}
             size="icon"
@@ -174,7 +176,7 @@ export function AgentChatInput() {
             <p className="truncate">{queuedText(queued.parts)}</p>
           </div>
           <Button
-            aria-label="Remove from queue"
+            aria-label={t("removeFromQueue")}
             className="size-6 shrink-0"
             onClick={clearQueued}
             size="icon"
@@ -204,7 +206,7 @@ export function AgentChatInput() {
                 {/* Not AttachmentRemove: it repeats its label in an sr-only
                     span, so the chip's wording would appear twice. */}
                 <Button
-                  aria-label="Remove pasted content"
+                  aria-label={t("removePastedContent")}
                   className="size-5 shrink-0 rounded p-0 [&_svg]:size-2.5"
                   onClick={() => setChip(undefined)}
                   type="button"
@@ -223,7 +225,7 @@ export function AgentChatInput() {
           key={composerNonce}
           onChange={(event) => setText(event.currentTarget.value)}
           onPaste={onPaste}
-          placeholder="Ask or paste a job posting…"
+          placeholder={t("askOrPasteAJob")}
         />
         <PromptInputFooter>
           <span className="text-xs text-muted-foreground">

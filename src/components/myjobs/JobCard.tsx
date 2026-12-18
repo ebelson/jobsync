@@ -23,6 +23,8 @@ import { JobStatusBadge } from "./JobStatusBadge";
 import { JobActionsMenu } from "./JobActionsMenu";
 import { MatchJobButton } from "./MatchJobButton";
 import { CompanyLogo } from "./CompanyLogo";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobCardProps = {
   job: JobResponse;
@@ -41,6 +43,7 @@ export function JobCard({
   onAddNote,
   onDeleteJob,
 }: JobCardProps) {
+  const t = useTranslations("JobCard");
   const notesCount = job._count?.Notes ?? 0;
 
   return (
@@ -56,7 +59,7 @@ export function JobCard({
               href={`/dashboard/myjobs/${job?.id}`}
               className="truncate font-semibold text-primary underline-offset-4 hover:underline"
             >
-              {job.JobTitle?.label}
+              <TL>{job.JobTitle?.label}</TL>
             </Link>
             {notesCount > 0 && (
               <Badge
@@ -73,11 +76,11 @@ export function JobCard({
               href={`/dashboard/admin/companies/${job.Company.id}`}
               className="block truncate text-sm text-teal-600 underline-offset-4 hover:underline"
             >
-              {job.Company.label}
+              <TL>{job.Company.label}</TL>
             </Link>
           ) : (
             <p className="truncate text-sm text-muted-foreground">
-              {job.Company?.label}
+              <TL>{job.Company?.label}</TL>
             </p>
           )}
         </div>
@@ -92,7 +95,7 @@ export function JobCard({
         {job.Location?.label && (
           <span className="flex min-w-0 items-center gap-1">
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{job.Location.label}</span>
+            <span className="truncate"><TL>{job.Location.label}</TL></span>
           </span>
         )}
         <span className="flex items-center gap-1 whitespace-nowrap">
@@ -106,7 +109,7 @@ export function JobCard({
         {job.JobSource?.label && (
           <span className="flex min-w-0 items-center gap-1">
             <PlusCircle className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{job.JobSource.label}</span>
+            <span className="truncate"><TL>{job.JobSource.label}</TL></span>
           </span>
         )}
         {job.salaryRange && (
@@ -133,8 +136,8 @@ export function JobCard({
           <Button
             variant="ghost"
             size="icon"
-            title="Edit Job"
-            aria-label="Edit Job"
+            title={t("editJob")}
+            aria-label={t("editJob")}
             onClick={() => editJob(job.id)}
           >
             <Pencil className="h-4 w-4" />
@@ -142,8 +145,8 @@ export function JobCard({
           <Button
             variant="ghost"
             size="icon"
-            title="Delete Job"
-            aria-label="Delete Job"
+            title={t("deleteJob")}
+            aria-label={t("deleteJob")}
             className="text-destructive hover:text-destructive"
             onClick={() => onDeleteJob(job.id)}
           >

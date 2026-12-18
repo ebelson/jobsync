@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { BADGE_COLORS, BadgeColor } from "@/lib/badge-colors";
+import { TL } from "@/components/TL";
 
 interface StatusBadgeProps {
   label: string;
@@ -19,7 +20,7 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   return (
     <Badge variant="outline" className={cn(BADGE_COLORS[color], className)}>
-      {label}
+      <TL>{label}</TL>
       {children}
     </Badge>
   );

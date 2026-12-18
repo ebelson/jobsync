@@ -5,12 +5,14 @@ import { AlertTriangle, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AiUsageSummary } from "@/models/aiUsage.model";
 import { formatSeconds, formatTokens, providerLabel } from "./format";
+import { useTranslations } from "next-intl";
 
 const NUM = "text-right tabular-nums";
 
 export default function ProviderModelTable({
   providers,
 }: Pick<AiUsageSummary, "providers">) {
+  const t = useTranslations("ProviderModelTable");
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const maxTokens = Math.max(1, ...providers.map((p) => p.tokens));
   const toggle = (provider: string) =>
@@ -24,21 +26,21 @@ export default function ProviderModelTable({
   return (
     <section className="overflow-hidden rounded-lg border">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
-        <h2 className="text-[15px] font-semibold">By provider and model</h2>
+        <h2 className="text-[15px] font-semibold">{t("byProviderAndModel")}</h2>
         <span className="text-xs text-muted-foreground">
-          Per call · chat excludes the review, match or letter it started
+          {t("perCallChatExcludesThe")}
         </span>
       </div>
       <div className="overflow-x-auto">
         <div className="min-w-[720px]">
           <div className="flex items-center gap-2.5 border-b px-5 py-2.5 text-xs font-medium text-muted-foreground">
-            <span className="w-[204px]">Provider / model</span>
-            <span className="grow">Share of tokens</span>
-            <span className={cn("w-16", NUM)}>Tokens</span>
-            <span className={cn("w-12", NUM)}>Calls</span>
-            <span className={cn("w-16", NUM)}>Median</span>
+            <span className="w-[204px]">{t("providerModel")}</span>
+            <span className="grow">{t("shareOfTokens")}</span>
+            <span className={cn("w-16", NUM)}>{t("tokens")}</span>
+            <span className={cn("w-12", NUM)}>{t("calls")}</span>
+            <span className={cn("w-16", NUM)}>{t("median")}</span>
             <span className={cn("w-16", NUM)}>p95</span>
-            <span className={cn("w-20", NUM)}>First token</span>
+            <span className={cn("w-20", NUM)}>{t("firstToken")}</span>
           </div>
           {providers.map((p) => {
             const open = !collapsed.has(p.provider);

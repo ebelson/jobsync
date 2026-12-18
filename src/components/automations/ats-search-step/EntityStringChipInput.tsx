@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/popover";
 import { toastError } from "@/lib/toast";
 import type { EntityOption } from "./types";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 // Generic chip input that searches existing DB entities and can create new ones.
 // `values` is a string[] of labels (not IDs) stored in the source config.
@@ -42,6 +44,7 @@ export function EntityStringChipInput({
   loadOptions: () => Promise<EntityOption[]>;
   createOption: (label: string) => Promise<EntityOption | null>;
 }) {
+  const t = useTranslations("EntityStringChipInput");
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [options, setOptions] = useState<EntityOption[]>([]);
@@ -128,14 +131,14 @@ export function EntityStringChipInput({
               {isLoading && (
                 <div className="flex items-center gap-2 p-3 text-sm text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Loading...
+                  {t("loading")}
                 </div>
               )}
               {!isLoading && !input.trim() && filtered.length === 0 && (
-                <CommandEmpty>No {noun}s found. Type to create one.</CommandEmpty>
+                <CommandEmpty>{t("noSFoundTypeTo", { noun: noun })}</CommandEmpty>
               )}
               {input.trim() && alreadyAdded && (
-                <CommandEmpty>Already added.</CommandEmpty>
+                <CommandEmpty>{t("alreadyAdded")}</CommandEmpty>
               )}
               {filtered.length > 0 && (
                 <CommandGroup>
@@ -145,7 +148,7 @@ export function EntityStringChipInput({
                       value={o.value}
                       onSelect={() => addLabel(o.label)}
                     >
-                      {o.label}
+                      <TL>{o.label}</TL>
                     </CommandItem>
                   ))}
                 </CommandGroup>
@@ -162,7 +165,7 @@ export function EntityStringChipInput({
                     ) : (
                       <CirclePlus className="h-4 w-4 mr-2" />
                     )}
-                    Create &quot;{input.trim()}&quot;
+                    {t("create")}{input.trim()}{t("text")}
                   </CommandItem>
                 </CommandGroup>
               )}

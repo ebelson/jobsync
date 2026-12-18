@@ -10,6 +10,7 @@ import {
   AlertDialogTitle,
 } from "./ui/alert-dialog";
 import { buttonVariants } from "./ui/button";
+import { useTranslations } from "next-intl";
 
 interface DeleteAlertDialogProps {
   pageTitle: string;
@@ -34,6 +35,7 @@ export function DeleteAlertDialog({
   actionLabel = "Delete",
   actionVariant = "destructive",
 }: DeleteAlertDialogProps) {
+  const t = useTranslations("DeleteAlertDialog");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
@@ -47,7 +49,7 @@ export function DeleteAlertDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           {deleteAction && (
             <AlertDialogAction
               className={buttonVariants({ variant: actionVariant })}

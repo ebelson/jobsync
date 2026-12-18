@@ -16,10 +16,12 @@ import {
   updateRegionSettings,
 } from "@/actions/userSettings.actions";
 import { COUNTRY_CODES, countryName } from "@/lib/jobs/country";
+import { useTranslations } from "next-intl";
 
 const NONE = "none";
 
 function RegionSettings() {
+  const t = useTranslations("RegionSettings");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [homeCountry, setHomeCountry] = useState<string>(NONE);
@@ -64,29 +66,26 @@ function RegionSettings() {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-lg font-medium">Region</h3>
+        <h3 className="text-lg font-medium">{t("region")}</h3>
         <p className="text-sm text-muted-foreground">
-          Your home country splits the jobs list into home and international
-          jobs (Filter &gt; Region). A job counts as international when its
-          location names another country, for example &quot;Montréal,
-          Canada&quot;. A city on its own counts as home.
+          {t("yourHomeCountrySplitsThe")}
         </p>
       </div>
       {isLoading ? (
         <div className="flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span>Loading settings...</span>
+          <span>{t("loadingSettings")}</span>
         </div>
       ) : (
         <div className="max-w-sm space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="home-country">Home country</Label>
+            <Label htmlFor="home-country">{t("homeCountry")}</Label>
             <Select value={homeCountry} onValueChange={setHomeCountry}>
-              <SelectTrigger id="home-country" aria-label="Home country">
-                <SelectValue placeholder="Not set" />
+              <SelectTrigger id="home-country" aria-label={t("homeCountry")}>
+                <SelectValue placeholder={t("notSet")} />
               </SelectTrigger>
               <SelectContent className="max-h-72">
-                <SelectItem value={NONE}>Not set</SelectItem>
+                <SelectItem value={NONE}>{t("notSet")}</SelectItem>
                 {countries.map((c) => (
                   <SelectItem key={c.code} value={c.code}>
                     {c.name}
@@ -97,7 +96,7 @@ function RegionSettings() {
           </div>
           <Button onClick={save} disabled={isSaving}>
             {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Save
+            {t("save")}
           </Button>
         </div>
       )}

@@ -16,6 +16,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { TipTapContentViewer } from "@/components/TipTapContentViewer";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type QuestionCardProps = {
   question: QuestionListItem;
@@ -33,6 +35,7 @@ export function QuestionCard({
   onEdit,
   onDelete,
 }: QuestionCardProps) {
+  const t = useTranslations("QuestionCard");
   const [expanded, setExpanded] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
@@ -58,7 +61,7 @@ export function QuestionCard({
                 onEdit(question);
               }}
               data-testid="question-edit-btn"
-              aria-label="Edit question"
+              aria-label={t("editQuestion")}
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -71,7 +74,7 @@ export function QuestionCard({
                 setShowDeleteDialog(true);
               }}
               data-testid="question-delete-btn"
-              aria-label="Delete question"
+              aria-label={t("deleteQuestion")}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
@@ -93,7 +96,7 @@ export function QuestionCard({
         {question.tags && question.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-3">
             {question.tags.map((tag) => (
-              <QuestionTagBadge key={tag.id}>{tag.label}</QuestionTagBadge>
+              <QuestionTagBadge key={tag.id}><TL>{tag.label}</TL></QuestionTagBadge>
             ))}
           </div>
         )}
@@ -102,15 +105,14 @@ export function QuestionCard({
           <div className="mt-2 flex flex-wrap gap-1.5">
             {question.createdVia && (
               <Badge variant="outline" className="text-xs text-muted-foreground">
-                via {question.createdVia}
-              </Badge>
+                {t("via", { createdVia: question.createdVia })}</Badge>
             )}
             {question.askedCount > 0 && (
               <Badge
                 variant="outline"
                 className="border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
               >
-                Asked {question.askedCount} {question.askedCount === 1 ? "time" : "times"}
+                {t("asked")} {question.askedCount} {question.askedCount === 1 ? "time" : "times"}
               </Badge>
             )}
           </div>
@@ -132,19 +134,18 @@ export function QuestionCard({
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Question</AlertDialogTitle>
+            <AlertDialogTitle>{t("deleteQuestion2")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this question? This action cannot
-              be undone.
+              {t("areYouSureYouWant")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => onDelete(question.id)}
               className="bg-destructive-bg text-destructive-foreground hover:bg-destructive-bg/90"
             >
-              Delete
+              {t("delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

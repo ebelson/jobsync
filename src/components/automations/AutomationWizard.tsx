@@ -26,6 +26,7 @@ import { StepResume } from "./automation-wizard/StepResume";
 import { StepMatching } from "./automation-wizard/StepMatching";
 import { StepSchedule } from "./automation-wizard/StepSchedule";
 import { StepReview } from "./automation-wizard/StepReview";
+import { useTranslations } from "next-intl";
 
 interface AutomationWizardProps {
   open: boolean;
@@ -44,6 +45,7 @@ export function AutomationWizard({
   onSuccess,
   editAutomation,
 }: AutomationWizardProps) {
+  const t = useTranslations("AutomationWizard");
   const {
     form,
     formValues,
@@ -75,7 +77,7 @@ export function AutomationWizard({
             {editAutomation ? "Edit Automation" : "Create Automation"}
           </DialogTitle>
           <DialogDescription>
-            Step {step + 1} of {STEPS.length}: {STEPS[step].description}
+            {t("step")} {step + 1} {t("of")} {STEPS.length}: {STEPS[step].description}
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +106,7 @@ export function AutomationWizard({
             }, (errors) => {
               const firstError = Object.values(errors)[0];
               if (firstError?.message) {
-                toastError(firstError.message as string, "Validation Error");
+                toastError(firstError.message as string, t("validationError"));
               }
             })}
           >
@@ -154,7 +156,7 @@ export function AutomationWizard({
               {step > 0 && (
                 <Button type="button" variant="outline" onClick={prevStep}>
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Back
+                  {t("back")}
                 </Button>
               )}
               {step < STEPS.length - 1 ? (
@@ -163,7 +165,7 @@ export function AutomationWizard({
                   onClick={nextStep}
                   disabled={!canGoNext()}
                 >
-                  Next
+                  {t("next")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               ) : (
@@ -171,7 +173,7 @@ export function AutomationWizard({
                   {isSubmitting && (
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                   )}
-                  {editAutomation ? "Update" : "Create"} Automation
+                  {editAutomation ? "Update" : "Create"} {t("automation")}
                 </Button>
               )}
             </DialogFooter>

@@ -9,8 +9,10 @@ import { Button } from "../ui/button";
 import { RecordsCount } from "../RecordsCount";
 import ActivityTypesTable from "./ActivityTypesTable";
 import AddActivityType from "./AddActivityType";
+import { useTranslations } from "next-intl";
 
 function ActivityTypesContainer() {
+  const t = useTranslations("ActivityTypesContainer");
   const [activityTypes, setActivityTypes] = useState<any[]>([]);
   const [totalActivityTypes, setTotalActivityTypes] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
@@ -46,9 +48,9 @@ function ActivityTypesContainer() {
         <Card>
           <ResponsiveCardHeader>
             <div className="flex items-baseline gap-2">
-              <CardTitle>Activity Types / Projects</CardTitle>
+              <CardTitle>{t("activityTypesProjects")}</CardTitle>
               {!loading && totalActivityTypes > 0 && (
-                <RecordsCount count={activityTypes.length} total={totalActivityTypes} label="activity types" />
+                <RecordsCount count={activityTypes.length} total={totalActivityTypes} label={t("activityTypes")} />
               )}
             </div>
             <div className="flex flex-wrap items-center justify-end gap-2 sm:ml-auto">

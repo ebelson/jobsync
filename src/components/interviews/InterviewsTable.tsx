@@ -8,6 +8,7 @@ import {
 } from "../ui/table";
 import InterviewRow from "./InterviewRow";
 import type { InterviewRow as InterviewRowType } from "@/models/interview.model";
+import { useTranslations } from "next-intl";
 
 type InterviewsTableProps = {
   interviews: InterviewRowType[];
@@ -24,22 +25,23 @@ function InterviewsTable({
   onEdit,
   onChanged,
 }: InterviewsTableProps) {
+  const t = useTranslations("InterviewsTable");
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead className="w-8">
-            <span className="sr-only">Expand</span>
+            <span className="sr-only">{t("expand")}</span>
           </TableHead>
-          <TableHead>When</TableHead>
-          <TableHead>Job</TableHead>
-          <TableHead>Round</TableHead>
-          <TableHead className="hidden md:table-cell">Format</TableHead>
-          <TableHead className="hidden lg:table-cell">Interviewers</TableHead>
-          <TableHead className="hidden sm:table-cell">Prep</TableHead>
-          <TableHead>Outcome</TableHead>
+          <TableHead>{t("when")}</TableHead>
+          <TableHead>{t("job")}</TableHead>
+          <TableHead>{t("round")}</TableHead>
+          <TableHead className="hidden md:table-cell">{t("format")}</TableHead>
+          <TableHead className="hidden lg:table-cell">{t("interviewers")}</TableHead>
+          <TableHead className="hidden sm:table-cell">{t("prep")}</TableHead>
+          <TableHead>{t("outcome")}</TableHead>
           <TableHead>
-            <span className="sr-only">Actions</span>
+            <span className="sr-only">{t("actions")}</span>
           </TableHead>
         </TableRow>
       </TableHeader>

@@ -25,6 +25,7 @@ import { SupportDialog } from "./SupportDialog";
 import { useAppVersion } from "@/hooks/useAppVersion";
 import { useNotifications } from "@/context/NotificationContext";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface ProfileDropdownProps {
   user: any;
@@ -37,6 +38,7 @@ export function ProfileDropdown({
   expanded,
   signOutAction,
 }: ProfileDropdownProps) {
+  const t = useTranslations("ProfileDropdown");
   const [supportDialogOpen, setSupportDialogOpen] = useState(false);
   const version = useAppVersion();
   const { summary } = useNotifications();
@@ -52,7 +54,7 @@ export function ProfileDropdown({
                 type="button"
                 className="navlink h-10 w-full text-muted-foreground hover:text-foreground"
               >
-                <span className="sr-only">User menu, </span>
+                <span className="sr-only">{t("userMenu")} </span>
                 <span className="relative flex h-full w-14 shrink-0 items-center justify-center">
                   <UserAvatar user={user} />
                   {summary.unread > 0 ? (
@@ -65,7 +67,7 @@ export function ProfileDropdown({
                           summary.unreadErrors > 0 ? "bg-destructive" : "bg-primary"
                         )}
                       />
-                      <span className="sr-only">Unread notifications</span>
+                      <span className="sr-only">{t("unreadNotifications")}</span>
                     </>
                   ) : (
                     version?.updateAvailable && (
@@ -75,7 +77,7 @@ export function ProfileDropdown({
                           data-testid="avatar-dot"
                           className="absolute right-3 top-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-background"
                         />
-                        <span className="sr-only">Update available</span>
+                        <span className="sr-only">{t("updateAvailable")}</span>
                       </>
                     )
                   )}
@@ -99,13 +101,13 @@ export function ProfileDropdown({
           <DropdownMenuItem asChild>
             <Link href="/dashboard/settings" className="cursor-pointer">
               <Settings className="w-5 mr-2" />
-              Settings
+              {t("settings")}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/dashboard/notifications" className="cursor-pointer">
               <Bell className="w-5 mr-2" />
-              <span className="flex-1">Notifications</span>
+              <span className="flex-1">{t("notifications")}</span>
               {summary.unread > 0 && (
                 <span
                   className={cn(
@@ -121,7 +123,7 @@ export function ProfileDropdown({
           <DropdownMenuItem asChild>
             <Link href="/dashboard/ai-usage" className="cursor-pointer">
               <BarChart3 className="w-5 mr-2" />
-              AI Usage
+              {t("aiUsage")}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -129,7 +131,7 @@ export function ProfileDropdown({
             className="cursor-pointer"
           >
             <Info className="w-5 mr-2" />
-            Support
+            {t("support")}
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
@@ -139,7 +141,7 @@ export function ProfileDropdown({
               className="cursor-pointer"
             >
               <ExternalLink className="w-5 mr-2" />
-              Wiki
+              {t("wiki")}
             </a>
           </DropdownMenuItem>
           {version?.updateAvailable && (
@@ -148,7 +150,7 @@ export function ProfileDropdown({
               className="cursor-pointer text-primary focus:text-primary"
             >
               <ArrowUpCircle className="w-5 mr-2" />
-              Update available
+              {t("updateAvailable")}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
@@ -156,7 +158,7 @@ export function ProfileDropdown({
             <form action={signOutAction}>
               <button type="submit" className="flex w-full items-center">
                 <PowerIcon className="w-5 mr-2" />
-                <div className="hidden md:block">Logout</div>
+                <div className="hidden md:block">{t("logout")}</div>
               </button>
             </form>
           </DropdownMenuItem>

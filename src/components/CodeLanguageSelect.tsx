@@ -8,6 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 // "auto" stands for no language: Radix Select rejects "" as an item value
 export const CODE_LANGUAGES: { value: string; label: string }[] = [
@@ -40,6 +42,7 @@ const selectValue = (language: string | null) => {
 };
 
 export function CodeLanguageSelect({ editor }: { editor: Editor }) {
+  const t = useTranslations("CodeLanguageSelect");
   const language: string | null =
     editor.getAttributes("codeBlock").language ?? null;
 
@@ -57,10 +60,10 @@ export function CodeLanguageSelect({ editor }: { editor: Editor }) {
       }
     >
       <SelectTrigger
-        aria-label="Code language"
+        aria-label={t("codeLanguage")}
         className="inline-flex h-8 w-36 align-middle"
       >
-        <SelectValue placeholder="Language" />
+        <SelectValue placeholder={t("language")} />
       </SelectTrigger>
       <SelectContent
         // Radix refocuses its trigger after the editor, so typing hits typeahead
@@ -71,7 +74,7 @@ export function CodeLanguageSelect({ editor }: { editor: Editor }) {
       >
         {CODE_LANGUAGES.map((l) => (
           <SelectItem key={l.value} value={l.value}>
-            {l.label}
+            <TL>{l.label}</TL>
           </SelectItem>
         ))}
       </SelectContent>

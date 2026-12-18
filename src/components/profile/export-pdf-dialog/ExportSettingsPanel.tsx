@@ -18,6 +18,7 @@ import {
   type ResumeExportSettings,
   type ResumeNumericSetting,
 } from "@/models/resumeExport.model";
+import { useTranslations } from "next-intl";
 
 type ExportSettingsPanelProps = {
   settings: ResumeExportSettings;
@@ -37,6 +38,7 @@ export function ExportSettingsPanel({
   isDefault,
   singlePage,
 }: ExportSettingsPanelProps) {
+  const t = useTranslations("ExportSettingsPanel");
   const setNumber = (field: ResumeNumericSetting) => (value: number) =>
     onChange({ ...settings, [field]: value });
 
@@ -57,17 +59,17 @@ export function ExportSettingsPanel({
       <div className="rounded-lg border bg-muted/40">
         <SelectRow
           id={`${ID_PREFIX}-template`}
-          label="Template"
+          label={t("template")}
           value={settings.template}
           labels={RESUME_LAYOUT_LABELS}
           onSelect={(template) => onChange({ ...settings, template })}
         />
       </div>
 
-      <DisclosureGroup title="Typography" summary={typographySummary}>
+      <DisclosureGroup title={t("typography")} summary={typographySummary}>
         <SelectRow
           id={`${ID_PREFIX}-font`}
-          label="Font"
+          label={t("font")}
           value={settings.font}
           labels={PDF_FONT_LABELS}
           onSelect={(font) => onChange({ ...settings, font })}
@@ -86,7 +88,7 @@ export function ExportSettingsPanel({
         />
       </DisclosureGroup>
 
-      <DisclosureGroup title="Layout" summary={layoutSummary}>
+      <DisclosureGroup title={t("layout")} summary={layoutSummary}>
         <StepperRow
           idPrefix={ID_PREFIX}
           field="marginVertical"
@@ -116,7 +118,7 @@ export function ExportSettingsPanel({
       {/* Its only option does nothing on a one-page resume. */}
       {!singlePage && (
         <DisclosureGroup
-          title="Footer"
+          title={t("footer")}
           summary={`Page numbers ${settings.showPageNumbers ? "on" : "off"}`}
         >
           <div className={ROW}>
@@ -124,7 +126,7 @@ export function ExportSettingsPanel({
               htmlFor={`${ID_PREFIX}-showPageNumbers`}
               className="cursor-pointer font-normal"
             >
-              Show page numbers
+              {t("showPageNumbers")}
             </Label>
             <Switch
               id={`${ID_PREFIX}-showPageNumbers`}
@@ -147,7 +149,7 @@ export function ExportSettingsPanel({
             onClick={onReset}
             disabled={isDefault}
           >
-            Reset to defaults
+            {t("resetToDefaults")}
           </Button>
         </div>
       )}

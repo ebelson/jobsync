@@ -15,6 +15,7 @@ import {
   SquareCode,
 } from "lucide-react";
 import { CodeLanguageSelect } from "./CodeLanguageSelect";
+import { useTranslations } from "next-intl";
 
 const Tiptap = ({
   field,
@@ -23,6 +24,7 @@ const Tiptap = ({
   field: ControllerRenderProps<any, any>;
   codeBlocks?: boolean;
 }) => {
+  const t = useTranslations("TiptapEditor");
   const editor = useEditor({
     extensions: richTextExtensions,
     editorProps: {
@@ -86,7 +88,7 @@ const Tiptap = ({
           </Toggle>
           {codeBlocks && (
             <Toggle
-              aria-label="Code block"
+              aria-label={t("codeBlock")}
               pressed={editor.isActive("codeBlock")}
               onPressedChange={() =>
                 editor.chain().focus().toggleCodeBlock().run()
@@ -103,7 +105,7 @@ const Tiptap = ({
       )}
       <EditorContent
         aria-labelledby="job-description-label"
-        placeholder="enter here..."
+        placeholder={t("enterHere")}
         editor={editor}
       />
     </div>

@@ -17,6 +17,8 @@ import {
   getJobTypeLabel,
   getWorkplaceTypeLabel,
 } from "@/models/job.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobSummaryCardProps = {
   job: JobResponse;
@@ -29,6 +31,7 @@ export function JobSummaryCard({
   currentStatus,
   matchData,
 }: JobSummaryCardProps) {
+  const t = useTranslations("JobSummaryCard");
   const expired =
     job.dueDate &&
     new Date() > new Date(job.dueDate) &&
@@ -39,10 +42,10 @@ export function JobSummaryCard({
       <CardContent className="pt-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <p className="text-sm text-muted-foreground">Status</p>
+            <p className="text-sm text-muted-foreground">{t("status")}</p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               {expired ? (
-                <StatusBadge label="Expired" color="amber" />
+                <StatusBadge label={t("expired")} color="amber" />
               ) : (
                 <StatusBadge
                   label={currentStatus?.label ?? ""}
@@ -52,7 +55,7 @@ export function JobSummaryCard({
             </div>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Job Type</p>
+            <p className="text-sm text-muted-foreground">{t("jobType")}</p>
             <p className="mt-1 text-sm font-medium">
               {getJobTypeLabel(job.jobType)}
               {job.workplaceType &&
@@ -60,15 +63,15 @@ export function JobSummaryCard({
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Salary Range</p>
+            <p className="text-sm text-muted-foreground">{t("salaryRange")}</p>
             <p className="mt-1 text-sm font-medium">{job.salaryRange || "-"}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Source</p>
+            <p className="text-sm text-muted-foreground">{t("source")}</p>
             <p className="mt-1 text-sm font-medium">{job.JobSource?.label ?? "-"}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Applied</p>
+            <p className="text-sm text-muted-foreground">{t("applied")}</p>
             <p className="mt-1 text-sm font-medium">
               {job.appliedDate
                 ? format(new Date(job.appliedDate), "PP")
@@ -78,7 +81,7 @@ export function JobSummaryCard({
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">AI Match</p>
+            <p className="text-sm text-muted-foreground">{t("aiMatch")}</p>
             {job.matchScore != null && matchData?.analyzed !== false ? (
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <CircularScore score={job.matchScore} size="sm" />
@@ -89,11 +92,11 @@ export function JobSummaryCard({
                 )}
               </div>
             ) : (
-              <p className="mt-1 text-sm font-medium">Not matched</p>
+              <p className="mt-1 text-sm font-medium">{t("notMatched")}</p>
             )}
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Resume</p>
+            <p className="text-sm text-muted-foreground">{t("resume")}</p>
             <div className="mt-1 text-sm font-medium">
               {job.Resume?.File?.filePath ? (
                 DownloadFileButton(
@@ -116,7 +119,7 @@ export function JobSummaryCard({
             </div>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Added</p>
+            <p className="text-sm text-muted-foreground">{t("added")}</p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <span className="text-sm font-medium">
                 {job.createdAt ? format(new Date(job.createdAt), "PP") : "-"}
@@ -127,7 +130,7 @@ export function JobSummaryCard({
                   className={cn("gap-1", BADGE_COLORS.violet)}
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  via {job.createdVia}
+                  {t("via")} {job.createdVia}
                 </Badge>
               )}
             </div>
@@ -151,7 +154,7 @@ export function JobSummaryCard({
               <div className="ml-auto flex flex-wrap gap-1">
                 {job.tags.map((tag) => (
                   <Badge key={tag.id} variant="secondary">
-                    {tag.label}
+                    <TL>{tag.label}</TL>
                   </Badge>
                 ))}
               </div>

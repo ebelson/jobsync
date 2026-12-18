@@ -11,6 +11,8 @@ import {
   formatShortAge,
   isErrorNotification,
 } from "./notificationDisplay";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface NotificationRowProps {
   item: NotificationItem;
@@ -22,6 +24,7 @@ interface NotificationRowProps {
 const ICONS = { run: CheckCircle2, warn: AlertTriangle, fail: XCircle };
 
 export function NotificationRow({ item, variant, onRemove, onOpenLink }: NotificationRowProps) {
+  const t = useTranslations("NotificationRow");
   const d = describeNotification(item);
   const isError = isErrorNotification(item);
   const unread = item.readAt === null;
@@ -57,7 +60,7 @@ export function NotificationRow({ item, variant, onRemove, onOpenLink }: Notific
         <div className="flex items-center gap-1.5">
           {unread && (
             <span
-              aria-label="Unread"
+              aria-label={t("unread")}
               className="h-[7px] w-[7px] shrink-0 rounded-full bg-primary"
             />
           )}
@@ -105,7 +108,7 @@ export function NotificationRow({ item, variant, onRemove, onOpenLink }: Notific
             onClick={() => onOpenLink(item.id)}
             className="self-start pt-1 text-[13px] font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 hover:underline"
           >
-            {d.link.label}
+            <TL>{d.link.label}</TL>
           </Link>
         )}
       </div>

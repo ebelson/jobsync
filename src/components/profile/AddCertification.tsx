@@ -29,6 +29,7 @@ import {
   addCertification,
   updateCertification,
 } from "@/actions/profile.actions";
+import { useTranslations } from "next-intl";
 
 type AddCertificationProps = {
   resumeId: string | undefined;
@@ -45,6 +46,7 @@ function AddCertification({
   setDialogOpen,
   certificationToEdit,
 }: AddCertificationProps) {
+  const t = useTranslations("AddCertification");
   const pageTitle = certificationToEdit
     ? "Edit Certification / License"
     : "Add Certification / License";
@@ -143,12 +145,12 @@ function AddCertification({
                     name="sectionTitle"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Section Title</FormLabel>
+                        <FormLabel>{t("sectionTitle")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder="Ex: Certifications"
+                            placeholder={t("exCertifications")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -167,12 +169,12 @@ function AddCertification({
                 name="title"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Certification / License Name</FormLabel>
+                    <FormLabel>{t("certificationLicenseName")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         value={field.value ?? ""}
-                        placeholder="Ex: AWS Certified Solutions Architect"
+                        placeholder={t("exAwsCertifiedSolutionsArchitect")}
                       />
                     </FormControl>
                     <FormMessage />
@@ -188,12 +190,12 @@ function AddCertification({
                 name="organization"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Issuing Organization</FormLabel>
+                    <FormLabel>{t("issuingOrganization")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         value={field.value ?? ""}
-                        placeholder="Ex: Amazon Web Services"
+                        placeholder={t("exAmazonWebServices")}
                       />
                     </FormControl>
                     <FormMessage />
@@ -209,7 +211,7 @@ function AddCertification({
                 name="issueDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Issue Date</FormLabel>
+                    <FormLabel>{t("issueDate")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -229,7 +231,7 @@ function AddCertification({
                 name="expirationDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Expiration Date</FormLabel>
+                    <FormLabel>{t("expirationDate")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -273,12 +275,12 @@ function AddCertification({
                 name="credentialUrl"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Credential URL (optional)</FormLabel>
+                    <FormLabel>{t("credentialUrlOptional")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         value={field.value ?? ""}
-                        placeholder="https://www.credly.com/badges/..."
+                        placeholder={t("httpsWwwCredlyComBadges")}
                       />
                     </FormControl>
                     <FormMessage />

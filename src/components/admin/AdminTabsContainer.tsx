@@ -11,8 +11,10 @@ import TagsContainer from "@/components/admin/TagsContainer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { useTranslations } from "next-intl";
 
 function AdminTabsContainer() {
+  const t = useTranslations("AdminTabsContainer");
   const router = useRouter();
   const pathname = usePathname();
   const queryParams = useSearchParams();
@@ -36,15 +38,15 @@ function AdminTabsContainer() {
       onValueChange={(e) => onTabChange(e)}
     >
       <TabsList className="w-full justify-start overflow-x-auto">
-        <TabsTrigger value="companies">Companies</TabsTrigger>
-        <TabsTrigger value="job-titles">Job Titles</TabsTrigger>
-        <TabsTrigger value="locations">Locations</TabsTrigger>
-        <TabsTrigger value="sources">Sources</TabsTrigger>
-        <TabsTrigger value="skills">Skills</TabsTrigger>
-        <TabsTrigger value="activity-types">Activity Types</TabsTrigger>
-        <TabsTrigger value="contacts">Contacts</TabsTrigger>
-        <TabsTrigger value="roles">Roles</TabsTrigger>
-        <TabsTrigger value="stages">Stages</TabsTrigger>
+        <TabsTrigger value="companies">{t("companies")}</TabsTrigger>
+        <TabsTrigger value="job-titles">{t("jobTitles")}</TabsTrigger>
+        <TabsTrigger value="locations">{t("locations")}</TabsTrigger>
+        <TabsTrigger value="sources">{t("sources")}</TabsTrigger>
+        <TabsTrigger value="skills">{t("skills")}</TabsTrigger>
+        <TabsTrigger value="activity-types">{t("activityTypes")}</TabsTrigger>
+        <TabsTrigger value="contacts">{t("contacts")}</TabsTrigger>
+        <TabsTrigger value="roles">{t("roles")}</TabsTrigger>
+        <TabsTrigger value="stages">{t("stages")}</TabsTrigger>
       </TabsList>
       <TabsContent value="companies">
         <CompaniesContainer />

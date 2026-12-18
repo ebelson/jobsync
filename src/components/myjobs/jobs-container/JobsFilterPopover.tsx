@@ -20,6 +20,7 @@ import {
   WORKPLACE_TYPES,
 } from "@/models/job.model";
 import { useJobFilterCounts } from "./useJobFilterCounts";
+import { useTranslations } from "next-intl";
 
 const STATUS_ORDER: string[] = JOB_STATUSES.map((s) => s.value);
 const ACCEPTED_LABEL = "Accepted (discovered)";
@@ -43,6 +44,7 @@ export function JobsFilterPopover({
   scope: JobListScope;
   onApply: (facets: JobFacets) => void;
 }) {
+  const t = useTranslations("JobsFilterPopover");
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<JobFacets>(facets);
   const normalized = normalizeJobFacets(draft);
@@ -156,13 +158,13 @@ export function JobsFilterPopover({
       <PopoverContent
         align="end"
         collisionPadding={16}
-        aria-label="Filter jobs"
+        aria-label={t("filterJobs")}
         className="flex w-[min(380px,calc(100vw-32px))] flex-col p-0"
       >
         <div className="max-h-[min(70vh,560px)] overflow-y-auto">
           <div className="flex flex-col gap-2.5 border-b p-4 pb-3">
             <div className="flex items-center justify-between">
-              <span className={SECTION_LABEL}>Status</span>
+              <span className={SECTION_LABEL}>{t("status")}</span>
               <button
                 type="button"
                 className="text-xs text-muted-foreground hover:text-foreground"
@@ -199,13 +201,13 @@ export function JobsFilterPopover({
             </div>
           </div>
           <div className="flex flex-col gap-2.5 border-b px-4 py-3">
-            <span className={SECTION_LABEL}>Job type</span>
+            <span className={SECTION_LABEL}>{t("jobType")}</span>
             {segmented(JOB_TYPES, draft.jobTypes, (code) =>
               setDraft((d) => ({ ...d, jobTypes: toggleIn(d.jobTypes, code) })),
             )}
           </div>
           <div className="flex flex-col gap-2.5 border-b px-4 py-3">
-            <span className={SECTION_LABEL}>Workplace</span>
+            <span className={SECTION_LABEL}>{t("workplace")}</span>
             {segmented(WORKPLACE_TYPES, draft.workplaces, (code) =>
               setDraft((d) => ({
                 ...d,
@@ -214,25 +216,25 @@ export function JobsFilterPopover({
             )}
           </div>
           <div className="flex flex-col gap-2.5 border-b px-4 py-3">
-            <span className={SECTION_LABEL}>Region</span>
+            <span className={SECTION_LABEL}>{t("region")}</span>
             {segmented(JOB_REGIONS, draft.regions, (code) =>
               setDraft((d) => ({ ...d, regions: toggleIn(d.regions, code) })),
             )}
             <span className="text-xs text-muted-foreground">
-              Uses the home country set in Settings &gt; Region.
+              {t("usesTheHomeCountrySet")}
             </span>
           </div>
           <label className="flex cursor-pointer items-center gap-2 border-b px-4 py-3 text-[13px]">
             <input
               type="checkbox"
               className="h-4 w-4 shrink-0"
-              aria-label="Include dismissed discovered jobs"
+              aria-label={t("includeDismissedDiscoveredJobs")}
               checked={draft.includeDismissed}
               onChange={() =>
                 setDraft((d) => ({ ...d, includeDismissed: !d.includeDismissed }))
               }
             />
-            <span>Include dismissed discovered jobs</span>
+            <span>{t("includeDismissedDiscoveredJobs")}</span>
           </label>
         </div>
         <div className="flex items-center justify-between px-4 py-3">
@@ -242,7 +244,7 @@ export function JobsFilterPopover({
             className="text-muted-foreground"
             onClick={() => setDraft(EMPTY_JOB_FACETS)}
           >
-            Clear all
+            {t("clearAll")}
           </Button>
           <Button size="sm" onClick={apply}>
             {applyLabel}

@@ -42,8 +42,10 @@ import {
 } from "@/actions/mcpToken.actions";
 import { APP_CONSTANTS } from "@/lib/constants";
 import { format } from "date-fns";
+import { useTranslations } from "next-intl";
 
 function CopyButton({ text }: { text: string }) {
+  const tr = useTranslations("McpAccessSettings");
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -51,7 +53,7 @@ function CopyButton({ text }: { text: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toastError("Couldn't copy to clipboard. Please copy the text manually.", "Copy failed");
+      toastError(tr("couldnTCopyToClipboard"), tr("copyFailed"));
     }
   };
   return (
@@ -84,6 +86,7 @@ function TokenRevealDialog({
   mcpUrl: string;
   onClose: () => void;
 }) {
+  const tr = useTranslations("McpAccessSettings");
   const ocSnippet = JSON.stringify(
     {
       mcpServers: {
@@ -115,27 +118,27 @@ function TokenRevealDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Token Created — Save It Now</DialogTitle>
+          <DialogTitle>{tr("tokenCreatedSaveItNow")}</DialogTitle>
           <DialogDescription>
-            This is the only time you can see the full token. Copy it before closing.
+            {tr("thisIsTheOnlyTime")}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-1">
-            <Label className="text-xs">Your token</Label>
+            <Label className="text-xs">{tr("yourToken")}</Label>
             <div className="flex gap-2 items-center">
               <Input readOnly value={token} className="font-mono text-xs" />
               <CopyButton text={token} />
             </div>
           </div>
           <div className="space-y-3">
-            <p className="text-xs font-medium text-muted-foreground">Client config snippets</p>
-            <CodeSnippet label="OpenClaw / Hermes (streamable-http)" code={ocSnippet} />
-            <CodeSnippet label="Claude Desktop (via mcp-remote)" code={claudeSnippet} />
+            <p className="text-xs font-medium text-muted-foreground">{tr("clientConfigSnippets")}</p>
+            <CodeSnippet label={tr("openclawHermesStreamableHttp")} code={ocSnippet} />
+            <CodeSnippet label={tr("claudeDesktopViaMcpRemote")} code={claudeSnippet} />
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={onClose}>I saved my token</Button>
+          <Button onClick={onClose}>{tr("iSavedMyToken")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -143,6 +146,7 @@ function TokenRevealDialog({
 }
 
 export default function McpAccessSettings() {
+  const tr = useTranslations("McpAccessSettings");
   const [tokens, setTokens] = useState<PublicTokenMeta[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -201,7 +205,7 @@ export default function McpAccessSettings() {
       return;
     }
     setTokens((prev) => prev.filter((t) => t.id !== id));
-    toastSuccess("Token revoked");
+    toastSuccess(tr("tokenRevoked"));
   };
 
   return (
@@ -217,12 +221,12 @@ export default function McpAccessSettings() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-medium">MCP Endpoint</CardTitle>
-          <CardDescription>Connect AI agents to JobSync via the Model Context Protocol.</CardDescription>
+          <CardTitle className="text-lg font-medium">{tr("mcpEndpoint")}</CardTitle>
+          <CardDescription>{tr("connectAiAgentsToJobsync")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-1">
-            <Label className="text-xs text-muted-foreground">Endpoint URL</Label>
+            <Label className="text-xs text-muted-foreground">{tr("endpointUrl")}</Label>
             <div className="flex gap-2 items-center">
               <Input readOnly value={mcpUrl} className="font-mono text-sm" />
               <CopyButton text={mcpUrl} />
@@ -234,21 +238,21 @@ export default function McpAccessSettings() {
       <Card>
         <CardHeader className="flex-row flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <CardTitle className="text-lg font-medium">Personal Access Tokens</CardTitle>
-            <CardDescription>Tokens connect MCP clients, the browser extension and other integrations to JobSync.</CardDescription>
+            <CardTitle className="text-lg font-medium">{tr("personalAccessTokens")}</CardTitle>
+            <CardDescription>{tr("tokensConnectMcpClientsThe")}</CardDescription>
           </div>
           <Button size="sm" className="shrink-0" onClick={() => setShowGenerateDialog(true)} disabled={isLoading}>
             <Plus className="h-4 w-4 mr-1" />
-            Generate
+            {tr("generate")}
           </Button>
         </CardHeader>
         <CardContent>
           {isLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground text-sm">
-              <Loader2 className="h-4 w-4 animate-spin" /> Loading tokens...
+              <Loader2 className="h-4 w-4 animate-spin" /> {tr("loadingTokens")}
             </div>
           ) : tokens.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No access tokens yet. Generate one to get started.</p>
+            <p className="text-sm text-muted-foreground">{tr("noAccessTokensYetGenerate")}</p>
           ) : (
             <div className="space-y-3">
               {tokens.map((t) => (
@@ -257,9 +261,9 @@ export default function McpAccessSettings() {
                     <p className="font-medium text-sm truncate">{t.name}</p>
                     <p className="text-xs text-muted-foreground font-mono">{t.tokenPrefix}…</p>
                     <div className="flex flex-wrap gap-2 mt-1 text-xs text-muted-foreground">
-                      <span>Created {format(new Date(t.createdAt), "PP")}</span>
-                      <span>Expires {format(new Date(t.expiresAt), "PP")}</span>
-                      {t.lastUsedAt && <span>Last used {format(new Date(t.lastUsedAt), "PP")}</span>}
+                      <span>{tr("created")} {format(new Date(t.createdAt), "PP")}</span>
+                      <span>{tr("expires")} {format(new Date(t.expiresAt), "PP")}</span>
+                      {t.lastUsedAt && <span>{tr("lastUsed")} {format(new Date(t.lastUsedAt), "PP")}</span>}
                     </div>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {t.scopes.map((s) => (
@@ -269,20 +273,20 @@ export default function McpAccessSettings() {
                   </div>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" disabled={revoking === t.id} title="Revoke token">
+                      <Button variant="ghost" size="icon" disabled={revoking === t.id} title={tr("revokeToken")}>
                         {revoking === t.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4 text-destructive" />}
                       </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Revoke &ldquo;{t.name}&rdquo;?</AlertDialogTitle>
+                        <AlertDialogTitle>{tr("revoke", { name: t.name })}</AlertDialogTitle>
                         <AlertDialogDescription>
-                          Any agent using this token will immediately lose access. This cannot be undone.
+                          {tr("anyAgentUsingThisToken")}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleRevoke(t.id)}>Revoke</AlertDialogAction>
+                        <AlertDialogCancel>{tr("cancel")}</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleRevoke(t.id)}>{tr("revoke2")}</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -296,23 +300,23 @@ export default function McpAccessSettings() {
       <Dialog open={showGenerateDialog} onOpenChange={setShowGenerateDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Generate Access Token</DialogTitle>
+            <DialogTitle>{tr("generateAccessToken")}</DialogTitle>
             <DialogDescription>
-              Name this token after what will use it (e.g. Claude Desktop, Browser extension) &mdash; jobs it adds show this name unless the integration sends its own.
+              {tr("nameThisTokenAfterWhat")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Token name</Label>
+              <Label>{tr("tokenName")}</Label>
               <Input
-                placeholder="e.g. Claude Desktop"
+                placeholder={tr("eGClaudeDesktop")}
                 value={tokenName}
                 onChange={(e) => setTokenName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
               />
             </div>
             <div className="space-y-2">
-              <Label>Expires in</Label>
+              <Label>{tr("expiresIn")}</Label>
               <Select
                 value={String(expiryDays)}
                 onValueChange={(v) => setExpiryDays(Number(v) as 30 | 90 | 365)}
@@ -322,17 +326,17 @@ export default function McpAccessSettings() {
                 </SelectTrigger>
                 <SelectContent>
                   {APP_CONSTANTS.MCP_TOKEN_EXPIRY_PRESETS.map((d) => (
-                    <SelectItem key={d} value={String(d)}>{d} days</SelectItem>
+                    <SelectItem key={d} value={String(d)}>{tr("days", { d: d })}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowGenerateDialog(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setShowGenerateDialog(false)}>{tr("cancel")}</Button>
             <Button onClick={handleGenerate} disabled={generating || !tokenName.trim()}>
               {generating && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Generate
+              {tr("generate")}
             </Button>
           </DialogFooter>
         </DialogContent>

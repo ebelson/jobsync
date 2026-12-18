@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { TipTapContentViewer } from "@/components/TipTapContentViewer";
 import type { JobMatchData } from "@/models/ai.schemas";
+import { useTranslations } from "next-intl";
 
 // html:false escapes any raw HTML in the model output; TipTapContentViewer
 // further strips unrecognized tags, so the rendered analysis is safe.
@@ -24,6 +25,7 @@ interface MatchDetailsProps {
 }
 
 export function MatchDetails({ matchData, discoveredAt }: MatchDetailsProps) {
+  const t = useTranslations("MatchDetails");
   const body = matchData?.body;
   const html = useMemo(() => (body ? md.render(body) : ""), [body]);
 
@@ -41,9 +43,9 @@ export function MatchDetails({ matchData, discoveredAt }: MatchDetailsProps) {
           matchData.descriptionCompleteness !== "full" && (
             <Badge
               variant="secondary"
-              title="Scored from an incomplete job description — re-run the match after adding the full posting."
+              title={t("scoredFromAnIncompleteJob")}
             >
-              Provisional score
+              {t("provisionalScore")}
             </Badge>
           )}
       </div>
@@ -56,8 +58,7 @@ export function MatchDetails({ matchData, discoveredAt }: MatchDetailsProps) {
         <div className="space-y-2">
           <p className="text-sm">{matchData.summary}</p>
           <p className="text-xs text-muted-foreground italic">
-            This match was saved before the latest update. Re-run the match for
-            the full breakdown.
+            {t("thisMatchWasSavedBefore")}
           </p>
         </div>
       ) : null}
@@ -65,7 +66,7 @@ export function MatchDetails({ matchData, discoveredAt }: MatchDetailsProps) {
       <div className="text-xs text-muted-foreground space-y-1">
         {matchData.resumeTitle && (
           <p>
-            Matched with resume:{" "}
+            {t("matchedWithResume")}{" "}
             {matchData.resumeId ? (
               <Link
                 href={`/dashboard/profile/resume/${matchData.resumeId}`}
@@ -80,7 +81,7 @@ export function MatchDetails({ matchData, discoveredAt }: MatchDetailsProps) {
         )}
         {matchData.provider && (
           <p>
-            Model:{" "}
+            {t("model")}{" "}
             <span className="font-medium">
               {matchData.provider}
               {matchData.model ? ` / ${matchData.model}` : ""}

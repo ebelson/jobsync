@@ -11,8 +11,10 @@ import { Loader } from "lucide-react";
 import { RecordsCount } from "../RecordsCount";
 import { SearchInput } from "../SearchInput";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { useTranslations } from "next-intl";
 
 function JobTitlesContainer() {
+  const t = useTranslations("JobTitlesContainer");
   const [titles, setTitles] = useState<JobTitle[]>([]);
   const [totalJobTitles, setTotalJobTitles] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
@@ -81,16 +83,16 @@ function JobTitlesContainer() {
         <Card x-chunk="dashboard-06-chunk-0">
           <ResponsiveCardHeader>
             <div className="flex items-baseline gap-2">
-              <CardTitle>Job Titles</CardTitle>
+              <CardTitle>{t("jobTitles")}</CardTitle>
               {!initialLoading && totalJobTitles > 0 && (
-                <RecordsCount count={titles.length} total={totalJobTitles} label="job titles" />
+                <RecordsCount count={titles.length} total={totalJobTitles} label={t("jobTitles2")} />
               )}
             </div>
             <div className="flex flex-wrap items-center justify-end gap-2 sm:ml-auto">
               <SearchInput
                 value={searchTerm}
                 onChange={setSearchTerm}
-                placeholder="Search job titles..."
+                placeholder={t("searchJobTitles")}
               />
               {/* <AddCompany reloadCompanies={reloadJobTitles} /> */}
             </div>

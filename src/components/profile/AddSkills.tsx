@@ -34,6 +34,7 @@ import {
   AddSkillsFormSchema,
   UpdateSkillsFormSchema,
 } from "@/models/skills.schema";
+import { useTranslations } from "next-intl";
 type AddSkillsProps = {
   resumeId: string | undefined;
   dialogOpen: boolean;
@@ -47,6 +48,7 @@ function AddSkills({
   setDialogOpen,
   skillsToEdit,
 }: AddSkillsProps) {
+  const tr = useTranslations("AddSkills");
   const isEditing = !!skillsToEdit;
   const [allTags, setAllTags] = useState<Tag[]>([]);
   const [isPending, startTransition] = useTransition();
@@ -71,7 +73,7 @@ function AddSkills({
       if (Array.isArray(tags)) {
         setAllTags(tags);
       } else {
-        toastError("Failed to load skills. Please close and reopen the dialog.");
+        toastError(tr("failedToLoadSkillsPlease"));
       }
     });
 
@@ -140,8 +142,7 @@ function AddSkills({
         <DialogHeader>
           <DialogTitle>{isEditing ? "Edit Skills" : "Add Skills"}</DialogTitle>
           <DialogDescription>
-            Group your skills into categories. Leave a name blank to list skills
-            without a heading.
+            {tr("groupYourSkillsIntoCategories")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -154,9 +155,9 @@ function AddSkills({
               name="sectionTitle"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Section heading</FormLabel>
+                  <FormLabel>{tr("sectionHeading")}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="e.g. Core Skills" />
+                    <Input {...field} placeholder={tr("eGCoreSkills")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -180,7 +181,7 @@ function AddSkills({
                           <FormControl>
                             <Input
                               {...f}
-                              placeholder="Category name (optional, e.g. Languages)"
+                              placeholder={tr("categoryNameOptionalEG")}
                               className="uppercase text-xs font-medium"
                             />
                           </FormControl>
@@ -211,7 +212,7 @@ function AddSkills({
                             selectedTagIds={f.value}
                             onChange={f.onChange}
                             max={APP_CONSTANTS.MAX_SKILLS_PER_CATEGORY}
-                            placeholder="Search or add a skill…"
+                            placeholder={tr("searchOrAddASkill")}
                             onTagCreated={handleTagCreated}
                           />
                         </FormControl>
@@ -232,7 +233,7 @@ function AddSkills({
               onClick={() => append({ label: "", tagIds: [] })}
             >
               <PlusCircle className="h-4 w-4 mr-2" />
-              Add category
+              {tr("addCategory")}
             </Button>
 
             <DialogFooter>
@@ -241,10 +242,10 @@ function AddSkills({
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
               >
-                Cancel
+                {tr("cancel")}
               </Button>
               <Button type="submit" disabled={isPending}>
-                Save
+                {tr("save")}
                 {isPending && <Loader className="h-4 w-4 shrink-0 spinner ml-2" />}
               </Button>
             </DialogFooter>

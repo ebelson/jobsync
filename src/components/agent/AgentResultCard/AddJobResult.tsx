@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { AgentAddJobResult } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 // Composed from the tool result's STRUCTURED fields, never from
 // createJobFromNames' message string — that prose is MCP-facing protocol text
@@ -14,10 +15,11 @@ export function AddJobResult({
   output: AgentAddJobResult;
   input: Record<string, unknown>;
 }) {
+  const t = useTranslations("AddJobResult");
   if (output.validationError) {
     return (
       <p className="text-sm">
-        Could not add the job — {output.displayError ?? output.validationError}
+        {t("couldNotAddTheJob")} {output.displayError ?? output.validationError}
       </p>
     );
   }
@@ -26,15 +28,14 @@ export function AddJobResult({
     return (
       <div className="text-sm">
         <p>
-          Already tracked: <strong>{output.duplicateOf.title}</strong> at{" "}
-          <strong>{output.duplicateOf.company}</strong>. No second job was
-          created.
+          {t("alreadyTracked")} <strong>{output.duplicateOf.title}</strong> {t("at")}{" "}
+          <strong>{output.duplicateOf.company}</strong>{t("noSecondJobWasCreated")}
         </p>
         <Link
           className="text-xs underline"
           href={`/dashboard/myjobs/${output.duplicateOf.id}`}
         >
-          Open the existing job
+          {t("openTheExistingJob")}
         </Link>
       </div>
     );
@@ -49,7 +50,7 @@ export function AddJobResult({
   return (
     <div className="text-sm">
       <p>
-        Added <strong>{jobTitle}</strong>
+        {t("added")} <strong>{jobTitle}</strong>
         {company ? ` at ${company}` : ""}.
       </p>
       {output.jobId && (
@@ -57,22 +58,22 @@ export function AddJobResult({
           className="text-xs underline"
           href={`/dashboard/myjobs/${output.jobId}`}
         >
-          Open the job
+          {t("openTheJob")}
         </Link>
       )}
       {newEntities.length > 0 && (
         <p className="mt-1 text-xs text-muted-foreground">
-          New: {newEntities.join(", ")}
+          {t("new")} {newEntities.join(", ")}
         </p>
       )}
       {output.descriptionChars !== undefined && (
         <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
           <span>
-            Description ·{" "}
+            {t("description")}{" "}
             {output.descriptionSource === "pasted"
               ? "pasted verbatim"
               : "model-supplied"}{" "}
-            · {output.descriptionChars} chars
+            · {output.descriptionChars} {t("chars")}
           </span>
           {output.descriptionCompleteness && (
             <Badge variant="outline">{output.descriptionCompleteness}</Badge>

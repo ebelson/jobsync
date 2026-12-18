@@ -20,6 +20,8 @@ import {
 import type { DiscoveredJob } from "@/models/automation.model";
 import { getWorkplaceTypeLabel } from "@/models/job.model";
 import { isAnalyzed, getPrerankPercent } from "./matchData";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface DiscoveredJobRowProps {
   job: DiscoveredJob;
@@ -40,6 +42,7 @@ export function DiscoveredJobRow({
   onAccept,
   onDismiss,
 }: DiscoveredJobRowProps) {
+  const t = useTranslations("DiscoveredJobRow");
   const analyzed = isAnalyzed(job);
   const prerankPercent = getPrerankPercent(job);
 
@@ -51,7 +54,7 @@ export function DiscoveredJobRow({
             className="font-medium hover:underline cursor-pointer"
             onClick={() => onViewDetails?.(job)}
           >
-            {job.JobTitle.label}
+            <TL>{job.JobTitle.label}</TL>
           </span>
           {job.jobUrl && (
             <a
@@ -68,7 +71,7 @@ export function DiscoveredJobRow({
       <TableCell>
         <div className="flex items-center gap-2">
           <Building2 className="h-4 w-4 text-muted-foreground" />
-          {job.Company.label}
+          <TL>{job.Company.label}</TL>
         </div>
       </TableCell>
       <TableCell>
@@ -86,7 +89,7 @@ export function DiscoveredJobRow({
         {prerankPercent != null ? (
           <span
             className="font-mono text-sm text-muted-foreground"
-            title="Internal lexical relevance score (not an AI match)"
+            title={t("internalLexicalRelevanceScoreNot")}
           >
             {prerankPercent}%
           </span>
@@ -119,7 +122,7 @@ export function DiscoveredJobRow({
             ) : (
               <>
                 <Sparkles className="h-3.5 w-3.5 mr-1" />
-                Analyze
+                {t("analyze")}
               </>
             )}
           </Button>

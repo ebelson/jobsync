@@ -2,6 +2,7 @@
 import { ReactNode } from "react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { cn } from "@/lib/utils";
+import { TL } from "@/components/TL";
 
 export const SEGMENT_CLASS =
   "h-9 flex-1 whitespace-nowrap rounded-sm px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
@@ -44,7 +45,7 @@ export function SegmentedRadio({
             "data-[state=checked]:bg-muted data-[state=checked]:font-semibold data-[state=checked]:text-foreground",
           )}
         >
-          {o.label}
+          <TL>{o.label}</TL>
         </RadioGroupPrimitive.Item>
       ))}
       {children}

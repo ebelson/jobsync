@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { useSidebar } from "@/context/SidebarContext";
 import { cn } from "@/lib/utils";
 import { CurrentUser } from "@/models/user.model";
+import { useTranslations } from "next-intl";
 
 interface SidebarProps {
   user: CurrentUser | null;
@@ -17,6 +18,7 @@ interface SidebarProps {
 }
 
 function Sidebar({ user, signOutAction }: SidebarProps) {
+  const t = useTranslations("Sidebar");
   const path = usePathname();
   const { expanded } = useSidebar();
   const isOnDashboard = path === "/dashboard";
@@ -43,7 +45,7 @@ function Sidebar({ user, signOutAction }: SidebarProps) {
               className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-8 md:w-8"
             >
               <Briefcase className="h-4 w-4 transition-transform group-hover:scale-110" />
-              <span className="sr-only">JobSync</span>
+              <span className="sr-only">{t("jobsync")}</span>
             </Link>
           </div>
           <span
@@ -52,7 +54,7 @@ function Sidebar({ user, signOutAction }: SidebarProps) {
               expanded ? "opacity-100 delay-100" : "opacity-0",
             )}
           >
-            JobSync
+            {t("jobsync")}
           </span>
         </div>
 

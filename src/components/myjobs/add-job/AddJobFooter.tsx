@@ -4,6 +4,7 @@ import { Loader } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useHydrated } from "@/hooks/useHydrated";
 import { REQUIRED_FIELD_LABELS, RequiredField } from "./addJobHints";
+import { useTranslations } from "next-intl";
 
 type AddJobFooterProps = {
   missing: RequiredField[];
@@ -20,6 +21,7 @@ export function AddJobFooter({
   isPending,
   saveDisabled,
 }: AddJobFooterProps) {
+  const t = useTranslations("AddJobFooter");
   // Read after hydration so server and client render the same text
   const hydrated = useHydrated();
   const shortcut =
@@ -29,7 +31,7 @@ export function AddJobFooter({
     <div className="flex flex-wrap items-center gap-2 border-t bg-muted/40 px-8 py-3.5">
       {missing.length > 0 && (
         <p className="text-sm text-muted-foreground">
-          {missing.length} required left:{" "}
+          {missing.length} {t("requiredLeft")}{" "}
           {missing.map((f, i) => (
             <Fragment key={f}>
               {i > 0 && ", "}
@@ -46,14 +48,14 @@ export function AddJobFooter({
       )}
       <div className="ml-auto flex gap-2">
         <Button type="button" variant="outline" onClick={onCancel}>
-          Cancel
+          {t("cancel")}
         </Button>
         <Button
           type="submit"
           data-testid="save-job-btn"
           disabled={saveDisabled}
         >
-          Save
+          {t("save")}
           <kbd
             aria-hidden="true"
             className="rounded border border-primary-foreground/30 px-1 text-xs font-normal"

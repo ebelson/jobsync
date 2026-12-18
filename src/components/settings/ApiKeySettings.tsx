@@ -40,6 +40,7 @@ import { getAiProviders, isLocalProvider, PROVIDER_REGISTRY } from "@/lib/ai/pro
 import { checkLocalProviderConnection, type LocalProviderConnectionResult } from "@/utils/ai.utils";
 import { getUserSettings } from "@/actions/userSettings.actions";
 import ChatGptConnection from "./ChatGptConnection";
+import { useTranslations } from "next-intl";
 
 interface ProviderConfig {
   id: ApiKeyProvider;
@@ -63,6 +64,7 @@ const PROVIDERS: ProviderConfig[] = getAiProviders()
 }));
 
 function ApiKeySettings() {
+  const t = useTranslations("ApiKeySettings");
   const [keys, setKeys] = useState<ApiKeyClientResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [defaultOllamaUrl, setDefaultOllamaUrl] = useState(
@@ -158,17 +160,17 @@ function ApiKeySettings() {
         sensitive: providerConfig?.sensitive ?? true,
       });
       if (saveResult.success) {
-        toastSuccess(`${PROVIDERS.find((p) => p.id === provider)?.name} key verified and saved.`, "API key saved");
+        toastSuccess(`${PROVIDERS.find((p) => p.id === provider)?.name} key verified and saved.`, t("apiKeySaved"));
         setEditingProvider(null);
         setInputValue("");
         if (isLocalProvider(provider)) void recheckConnection(provider);
         await fetchKeys();
       } else {
-        toastError(saveResult.message || "Failed to save API key", "Save failed");
+        toastError(saveResult.message || "Failed to save API key", t("saveFailed"));
       }
     } catch (error) {
       console.error("Error saving API key:", error);
-      toastError("An unexpected error occurred");
+      toastError(t("anUnexpectedErrorOccurred"));
     } finally {
       setVerifying(false);
     }
@@ -179,7 +181,7 @@ function ApiKeySettings() {
     try {
       const result = await deleteApiKey(provider);
       if (result.success) {
-        toastSuccess(`${PROVIDERS.find((p) => p.id === provider)?.name} key removed.`, "API key deleted");
+        toastSuccess(`${PROVIDERS.find((p) => p.id === provider)?.name} key removed.`, t("apiKeyDeleted"));
         if (isLocalProvider(provider)) void recheckConnection(provider);
         await fetchKeys();
       } else {
@@ -201,14 +203,14 @@ function ApiKeySettings() {
     return (
       <div className="space-y-4">
         <div>
-          <h3 className="text-lg font-medium">API Keys</h3>
+          <h3 className="text-lg font-medium">{t("apiKeys")}</h3>
           <p className="text-sm text-muted-foreground">
-            Manage your API keys for AI providers and external services.
+            {t("manageYourApiKeysFor")}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span>Loading keys...</span>
+          <span>{t("loadingKeys")}</span>
         </div>
       </div>
     );
@@ -217,10 +219,9 @@ function ApiKeySettings() {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-lg font-medium">API Keys</h3>
+        <h3 className="text-lg font-medium">{t("apiKeys")}</h3>
         <p className="text-sm text-muted-foreground">
-          Manage your API keys for AI providers and external services. Keys are
-          encrypted and stored securely.
+          {t("manageYourApiKeysFor2")}
         </p>
       </div>
 
@@ -248,7 +249,7 @@ function ApiKeySettings() {
                       {provider.description}
                       {isBaseUrl && (
                         <span className="block text-xs text-muted-foreground/70 mt-0.5">
-                          Default: {defaultUrl ?? "none — set a URL"}
+                          {t("default")} {defaultUrl ?? "none — set a URL"}
                         </span>
                       )}
                     </CardDescription>
@@ -261,7 +262,7 @@ function ApiKeySettings() {
                         : existingKey.displayValue || existingKey.last4}
                     </Badge>
                   ) : (
-                    <Badge variant="secondary">Not configured</Badge>
+                    <Badge variant="secondary">{t("notConfigured")}</Badge>
                   )}
                 </div>
               </CardHeader>
@@ -271,12 +272,12 @@ function ApiKeySettings() {
                     {checking ? (
                       <div className="flex items-center gap-1 text-muted-foreground text-sm">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        <span>Checking...</span>
+                        <span>{t("checking")}</span>
                       </div>
                     ) : connection?.isConnected === true ? (
                       <div className="flex items-center gap-1 text-green-600 text-sm">
                         <CheckCircle className="h-3.5 w-3.5 shrink-0" />
-                        <span>{provider.name} is running</span>
+                        <span>{t("isRunning", { name: provider.name })}</span>
                       </div>
                     ) : connection?.isConnected === false ? (
                       <div className="flex items-center gap-1 text-red-600 text-sm">
@@ -326,14 +327,14 @@ function ApiKeySettings() {
                         {verifying && (
                           <Loader2 className="mr-2 h-3 w-3 animate-spin" />
                         )}
-                        Verify & Save
+                        {t("verifySave")}
                       </Button>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={handleCancel}
                       >
-                        Cancel
+                        {t("cancel")}
                       </Button>
                     </div>
                   </div>
@@ -383,16 +384,14 @@ function ApiKeySettings() {
                                   : `Clear the saved ${provider.name} base URL? It stops working until you add one again, unless the server sets ${entry.envVar}.`
                               ) : (
                                 <>
-                                  Are you sure you want to delete your{" "}
-                                  {provider.name} key? The system will fall back
-                                  to the server environment variable if
-                                  available.
+                                  {t("areYouSureYouWant")}{" "}
+                                  {provider.name} {t("keyTheSystemWillFall")}
                                 </>
                               )}
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                             <AlertDialogAction
                               onClick={() => handleDelete(provider.id)}
                             >

@@ -1,3 +1,0 @@
-src/components/agent/AgentChatProvider.tsx:271 "Generation stopped. Reopen the assistant to continue."
-src/components/agent/AgentChatProvider.tsx:344 "Conversation cleared and generation stopped."
-src/components/agent/AgentToolProgress.tsx:73 &quot;

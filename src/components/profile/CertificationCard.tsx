@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../ui/alert-dialog";
+import { useTranslations } from "next-intl";
 
 interface CertificationCardProps {
   certificationSection: ResumeSection | undefined;
@@ -33,6 +34,7 @@ function CertificationCard({
   openDialogForEdit,
   onDelete,
 }: CertificationCardProps) {
+  const t = useTranslations("CertificationCard");
   const { sectionTitle, licenseOrCertifications } = certificationSection!;
   return (
     <>
@@ -51,41 +53,40 @@ function CertificationCard({
               <CardTitle className="text-xl pl-4">{title}</CardTitle>
               <div className="flex gap-1 absolute top-2 right-2">
                 <Button
-                  title="Edit"
+                  title={t("edit")}
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8"
                   onClick={() => openDialogForEdit(id!)}
                 >
                   <Pencil className="h-3.5 w-3.5" />
-                  <span className="sr-only">Edit</span>
+                  <span className="sr-only">{t("edit")}</span>
                 </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button
-                      title="Delete"
+                      title={t("delete")}
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 text-destructive hover:text-destructive"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      <span className="sr-only">Delete</span>
+                      <span className="sr-only">{t("delete")}</span>
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Delete certification?</AlertDialogTitle>
+                      <AlertDialogTitle>{t("deleteCertification")}</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This will remove &quot;{title}&quot; from this resume.
-                      </AlertDialogDescription>
+                        {t("thisWillRemoveFromThis", { title: title })}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                       <AlertDialogAction
                         className="bg-destructive-bg text-destructive-foreground hover:bg-destructive-bg/90"
                         onClick={() => onDelete(id!)}
                       >
-                        Delete
+                        {t("delete")}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -96,11 +97,11 @@ function CertificationCard({
               <h3>{organization}</h3>
               <CardDescription>
                 {issueDate && (
-                  <>Issued: {format(new Date(issueDate), "MMM yyyy")}</>
+                  <>{t("issued")} {format(new Date(issueDate), "MMM yyyy")}</>
                 )}
                 {issueDate && expirationDate && " · "}
                 {expirationDate ? (
-                  <>Expires: {format(new Date(expirationDate), "MMM yyyy")}</>
+                  <>{t("expires")} {format(new Date(expirationDate), "MMM yyyy")}</>
                 ) : (
                   issueDate && " · No Expiration"
                 )}
@@ -112,7 +113,7 @@ function CertificationCard({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-sm text-blue-500 hover:underline mt-1"
                 >
-                  View Credential
+                  {t("viewCredential")}
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}

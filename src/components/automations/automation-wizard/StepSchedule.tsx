@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/form";
 import type { CreateAutomationInput } from "@/models/automation.schema";
 import { HOURS } from "./wizardConfig";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 export function StepSchedule({
   form,
@@ -26,13 +28,14 @@ export function StepSchedule({
   form: UseFormReturn<CreateAutomationInput>;
   takenHours: Set<number>;
 }) {
+  const t = useTranslations("StepSchedule");
   return (
     <FormField
       control={form.control}
       name="scheduleHour"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Daily Run Time</FormLabel>
+          <FormLabel>{t("dailyRunTime")}</FormLabel>
           <Select
             onValueChange={(val) => {
               field.onChange(parseInt(val));
@@ -42,16 +45,16 @@ export function StepSchedule({
           >
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder="Select time" />
+                <SelectValue placeholder={t("selectTime")} />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
               {HOURS.map((hour) => (
                 <SelectItem key={hour.value} value={hour.value.toString()}>
-                  {hour.label}
+                  <TL>{hour.label}</TL>
                   {takenHours.has(hour.value) && (
                     <span className="ml-2 text-xs text-muted-foreground">
-                      In use
+                      {t("inUse")}
                     </span>
                   )}
                 </SelectItem>
@@ -59,7 +62,7 @@ export function StepSchedule({
             </SelectContent>
           </Select>
           <FormDescription>
-            The automation will run daily at this time (server timezone)
+            {t("theAutomationWillRunDaily")}
           </FormDescription>
           <FormMessage />
         </FormItem>

@@ -7,14 +7,17 @@ import {
   formatCount,
   formatSeconds,
 } from "./format";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 const NUM = "text-right tabular-nums";
 
 export default function RecentCallsTable({ recent }: { recent: AiCallRow[] }) {
+  const t = useTranslations("RecentCallsTable");
   return (
     <section className="overflow-hidden rounded-lg border">
       <div className="flex items-center justify-between border-b px-5 py-3.5">
-        <h2 className="text-[15px] font-semibold">Recent calls</h2>
+        <h2 className="text-[15px] font-semibold">{t("recentCalls")}</h2>
         <span className="text-xs text-muted-foreground">
           {`Last ${AI_USAGE_CONSTANTS.RECENT_LIMIT} · kept for ${AI_USAGE_CONSTANTS.RETENTION_DAYS} days`}
         </span>
@@ -22,14 +25,14 @@ export default function RecentCallsTable({ recent }: { recent: AiCallRow[] }) {
       <div className="overflow-x-auto">
         <div className="min-w-[760px]">
           <div className="flex items-center gap-3 border-b px-5 py-2.5 text-xs font-medium text-muted-foreground">
-            <span className="w-[104px]">Time</span>
-            <span className="w-[110px]">Feature</span>
-            <span className="grow">Model</span>
-            <span className={cn("w-[60px]", NUM)}>Input</span>
-            <span className={cn("w-[60px]", NUM)}>Output</span>
-            <span className={cn("w-[68px]", NUM)}>Duration</span>
-            <span className={cn("w-20", NUM)}>First token</span>
-            <span className="w-24 text-right">Status</span>
+            <span className="w-[104px]">{t("time")}</span>
+            <span className="w-[110px]">{t("feature")}</span>
+            <span className="grow">{t("model")}</span>
+            <span className={cn("w-[60px]", NUM)}>{t("input")}</span>
+            <span className={cn("w-[60px]", NUM)}>{t("output")}</span>
+            <span className={cn("w-[68px]", NUM)}>{t("duration")}</span>
+            <span className={cn("w-20", NUM)}>{t("firstToken")}</span>
+            <span className="w-24 text-right">{t("status")}</span>
           </div>
           {recent.map((r) => {
             const status = STATUS_META[r.status];
@@ -69,7 +72,7 @@ export default function RecentCallsTable({ recent }: { recent: AiCallRow[] }) {
                       status.className,
                     )}
                   >
-                    {status.label}
+                    <TL>{status.label}</TL>
                   </span>
                 </span>
               </div>

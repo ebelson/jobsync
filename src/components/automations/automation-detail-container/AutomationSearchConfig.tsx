@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import type { JobBoard, LeverSourceConfig } from "@/models/automation.model";
 import { companyBoardUrl } from "@/lib/atsBoardUrl";
 import { APP_CONSTANTS } from "@/lib/constants";
+import { useTranslations } from "next-intl";
 
 // Pure JSON parse (no runner dependency — this is a client component, and
 // runner.ts pulls the network-calling scraper into the client bundle). The raw
@@ -34,6 +35,7 @@ export function AutomationSearchConfig({
   jobBoard,
   retired,
 }: AutomationSearchConfigProps) {
+  const t = useTranslations("AutomationSearchConfig");
   const [showSearchConfig, setShowSearchConfig] = useState(false);
 
   const greenhouseConfig = retired
@@ -61,7 +63,7 @@ export function AutomationSearchConfig({
       {showSearchConfig && (
         <div className="mt-4 pt-4 border-t grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="col-span-2 md:col-span-4">
-            <p className="text-sm text-muted-foreground">Companies</p>
+            <p className="text-sm text-muted-foreground">{t("companies")}</p>
             {greenhouseConfig.companies?.length ? (
               <div className="mt-1 flex flex-wrap gap-1">
                 {greenhouseConfig.companies.map((c) => (
@@ -72,7 +74,7 @@ export function AutomationSearchConfig({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open ${c.name} job board`}
-                      title="Open job board"
+                      title={t("openJobBoard")}
                       className="text-muted-foreground hover:text-foreground"
                     >
                       <ExternalLink className="h-3 w-3" />
@@ -85,7 +87,7 @@ export function AutomationSearchConfig({
             )}
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Target titles</p>
+            <p className="text-sm text-muted-foreground">{t("targetTitles")}</p>
             <p className="text-sm font-medium">
               {greenhouseConfig.targetTitles?.length
                 ? greenhouseConfig.targetTitles.join(", ")
@@ -93,7 +95,7 @@ export function AutomationSearchConfig({
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Keywords</p>
+            <p className="text-sm text-muted-foreground">{t("keywords")}</p>
             <p className="text-sm font-medium">
               {greenhouseConfig.keywords?.length
                 ? greenhouseConfig.keywords.join(", ")
@@ -101,7 +103,7 @@ export function AutomationSearchConfig({
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Locations</p>
+            <p className="text-sm text-muted-foreground">{t("locations")}</p>
             <p className="text-sm font-medium">
               {greenhouseConfig.locations?.length
                 ? `${greenhouseConfig.locations.join(", ")}${
@@ -112,14 +114,14 @@ export function AutomationSearchConfig({
           </div>
           <div>
             <p className="text-sm text-muted-foreground">
-              Jobs analyzed per run
+              {t("jobsAnalyzedPerRun")}
             </p>
             <p className="text-sm font-medium">
               {greenhouseConfig.topK ?? APP_CONSTANTS.MAX_JOBS_PER_RUN}
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Extra listings</p>
+            <p className="text-sm text-muted-foreground">{t("extraListings")}</p>
             <p className="text-sm font-medium">
               {greenhouseConfig.saveUnanalyzed !== false
                 ? "Saved"

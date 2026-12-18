@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AutomationWithResume } from "@/models/automation.model";
+import { useTranslations } from "next-intl";
 
 interface AutomationDetailHeaderProps {
   automation: AutomationWithResume;
@@ -46,10 +47,11 @@ export function AutomationDetailHeader({
   onAbort,
   onRunNow,
 }: AutomationDetailHeaderProps) {
+  const t = useTranslations("AutomationDetailHeader");
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <div className="flex flex-1 min-w-0 items-center gap-3">
-        <Button variant="ghost" size="icon" asChild aria-label="Back to automations">
+        <Button variant="ghost" size="icon" asChild aria-label={t("backToAutomations")}>
           <Link href="/dashboard/automations">
             <ArrowLeft className="h-4 w-4" />
           </Link>
@@ -59,8 +61,7 @@ export function AutomationDetailHeader({
           {retired && (
             <p className="flex items-center gap-2 text-amber-600 text-sm">
               <AlertTriangle className="h-4 w-4 shrink-0" />
-              The {automation.jobBoard} job board was removed and no longer
-              runs. Delete this automation.
+              {t("the")} {automation.jobBoard} {t("jobBoardWasRemovedAnd")}
             </p>
           )}
           {(automation.keywords || automation.location) && (
@@ -73,13 +74,13 @@ export function AutomationDetailHeader({
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="icon" onClick={onRefresh} aria-label="Refresh">
+        <Button variant="outline" size="icon" onClick={onRefresh} aria-label={t("refresh")}>
           <RefreshCw className="h-4 w-4" />
         </Button>
         {!retired && (
           <Button variant="outline" onClick={onEdit}>
             <Pencil className="h-4 w-4 mr-2" />
-            Edit
+            {t("edit")}
           </Button>
         )}
         <Button
@@ -88,7 +89,7 @@ export function AutomationDetailHeader({
           onClick={onDelete}
         >
           <Trash2 className="h-4 w-4 mr-2" />
-          Delete
+          {t("delete")}
         </Button>
         {!retired && (
           <Button
@@ -129,7 +130,7 @@ export function AutomationDetailHeader({
             }
           >
             <PlayCircle className="h-4 w-4 mr-2" />
-            Run Now
+            {t("runNow")}
           </Button>
         )}
       </div>

@@ -16,6 +16,7 @@ import {
 } from "@/models/coverLetterExport.model";
 import { CoverLetterSettingsPanel } from "./cover-letter-export-dialog/CoverLetterSettingsPanel";
 import { canExportCoverLetter } from "./cover-letter-export-dialog/canExportCoverLetter";
+import { useTranslations } from "next-intl";
 
 type PreviewInput = CoverLetterExportSettings & { headline: string };
 
@@ -35,6 +36,7 @@ export function CoverLetterExportDialog({
   letter,
   contactInfo,
 }: CoverLetterExportDialogProps) {
+  const t = useTranslations("CoverLetterExportDialog");
   const { settings, setSettings, ready, reset } = useExportSettings({
     storageKey: APP_CONSTANTS.COVER_LETTER_EXPORT_SETTINGS_STORAGE_KEY,
     defaults: defaultCoverLetterExportSettings,
@@ -98,7 +100,7 @@ export function CoverLetterExportDialog({
     prepared: { blob: Blob; filename: string } | null,
   ) => {
     if (!letter || !canExportCoverLetter(letter.content)) {
-      toastError("Add some content before exporting.", "Nothing to export");
+      toastError(t("addSomeContentBeforeExporting"), t("nothingToExport"));
       return;
     }
     try {
@@ -106,9 +108,9 @@ export function CoverLetterExportDialog({
       // failed preview.
       const output = prepared ?? (await generate(previewInput));
       triggerDownload(output.blob, output.filename);
-      toastSuccess("Saved to your Downloads folder.", "PDF exported");
+      toastSuccess(t("savedToYourDownloadsFolder"), t("pdfExported"));
     } catch {
-      toastError("Failed to generate PDF. Please try again.");
+      toastError(t("failedToGeneratePdfPlease"));
     }
   };
 
@@ -116,8 +118,8 @@ export function CoverLetterExportDialog({
     <PdfExportDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Export to PDF"
-      description="Adjust the settings and preview the file before exporting."
+      title={t("exportToPdf")}
+      description={t("adjustTheSettingsAndPreview")}
       previewLabel="Cover letter preview"
       emptyMessage={EMPTY_MESSAGE}
       blob={blob}

@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type ActivityTypeWithCount = {
   id: string;
@@ -23,6 +25,7 @@ function TasksSidebar({
   selectedFilter,
   onFilterChange,
 }: TasksSidebarProps) {
+  const t = useTranslations("TasksSidebar");
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -46,7 +49,7 @@ function TasksSidebar({
 
       {!collapsed && (
         <>
-          <h3 className="font-semibold mb-4 text-sm px-1">Activity Types</h3>
+          <h3 className="font-semibold mb-4 text-sm px-1">{t("activityTypes")}</h3>
           <ul className="space-y-1">
             <li>
               <button
@@ -59,7 +62,7 @@ function TasksSidebar({
                 )}
               >
                 <span className="flex justify-between items-center">
-                  <span>All</span>
+                  <span>{t("all")}</span>
                   <span className="text-muted-foreground text-xs">
                     {totalTasks}
                   </span>
@@ -80,7 +83,7 @@ function TasksSidebar({
                     )}
                   >
                     <span className="flex justify-between items-center">
-                      <span className="truncate">{type.label}</span>
+                      <span className="truncate"><TL>{type.label}</TL></span>
                       <span className="text-muted-foreground text-xs">
                         {type.taskCount}
                       </span>

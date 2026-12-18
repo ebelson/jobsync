@@ -18,8 +18,10 @@ import { useRouter } from "next/navigation";
 import { SignupFormSchema } from "@/models/signupForm.schema";
 import Loading from "../Loading";
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 function SignupForm() {
+  const t = useTranslations("SignupForm");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof SignupFormSchema>>({
@@ -66,9 +68,9 @@ function SignupForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{t("fullName")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Your Name" {...field} />
+                    <Input placeholder={t("yourName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -81,12 +83,12 @@ function SignupForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("email")}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
                       autoComplete="email"
-                      placeholder="id@example.com"
+                      placeholder={t("idExampleCom")}
                       {...field}
                     />
                   </FormControl>
@@ -101,7 +103,7 @@ function SignupForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("password")}</FormLabel>
                   <div className="relative">
                     <FormControl>
                       <Input

@@ -1,1 +1,1863 @@
-{}
+{
+  "ActivitiesContainer": {
+    "failedToLoadActivitiesPlease": "Impossible de charger les activités. Réessayez.",
+    "activities": "Activités",
+    "activities2": "activités",
+    "searchActivities": "Rechercher des activités…",
+    "newActivity": "Nouvelle activité",
+    "addNewActivity": "Ajouter une activité",
+    "logANewActivityTo": "Enregistrez une activité pour suivre votre temps et vos progrès."
+  },
+  "ActivitiesTable": {
+    "activityHasBeenDeletedSuccessfully": "Activité supprimée",
+    "date": "Date",
+    "activity": "Activité",
+    "typeProject": "Type (projet)",
+    "startTime": "Heure de début",
+    "endTime": "Heure de fin",
+    "duration": "Durée",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "startActivity": "Démarrer l'activité",
+    "delete": "Supprimer"
+  },
+  "ActivityBanner": {
+    "takeABreak": "Faire une pause",
+    "break": "Pause",
+    "stopActivity": "Arrêter l'activité"
+  },
+  "ActivityCalendar": {
+    "activityCalendar": "Calendrier d'activité",
+    "selectYear": "Choisir l'année",
+    "job": "offre",
+    "applied": "candidature",
+    "hr": "h",
+    "activity": "activité"
+  },
+  "ActivityForm": {
+    "failedToCreateActivity": "Impossible de créer l'activité.",
+    "activityName": "Nom de l'activité",
+    "exJobSearchLearningSkill": "Ex. : recherche d'emploi, formation…",
+    "activityType": "Type d'activité",
+    "startDate": "Date de début",
+    "startTime": "Heure de début",
+    "endDate": "Date de fin",
+    "endTime": "Heure de fin",
+    "description": "Description",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "ActivityTypesContainer": {
+    "activityTypesProjects": "Types d'activité / projets",
+    "activityTypes": "types d'activité"
+  },
+  "ActivityTypesTable": {
+    "activityTypeHasBeenDeleted": "Type d'activité supprimé",
+    "label": "Libellé",
+    "value": "Valeur",
+    "activities": "Nb d'activités",
+    "tasks": "Nb de tâches",
+    "totalHours": "Heures au total",
+    "actions": "Actions",
+    "hrs": "h",
+    "toggleMenu": "Ouvrir le menu",
+    "delete": "Supprimer"
+  },
+  "AddActivityType": {
+    "activityTypeHasBeenAdded": "Type d'activité ajouté.",
+    "failedToCreateActivityType": "Impossible de créer le type d'activité.",
+    "newActivityType": "Nouveau type d'activité",
+    "addNewActivityType": "Ajouter un type d'activité",
+    "addANewActivityType": "Ajoutez un type d'activité pour classer vos activités et vos tâches.",
+    "activityTypeName": "Nom du type d'activité",
+    "eGNetworkingInterviewPrep": "ex. : réseau, préparation d'entretien",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddCertification": {
+    "sectionTitle": "Titre de la section",
+    "exCertifications": "Ex. : Certifications",
+    "certificationLicenseName": "Certification / habilitation",
+    "exAwsCertifiedSolutionsArchitect": "Ex. : AWS Certified Solutions Architect",
+    "issuingOrganization": "Organisme",
+    "exAmazonWebServices": "Ex. : Amazon Web Services",
+    "issueDate": "Date d'obtention",
+    "expirationDate": "Date d'expiration",
+    "credentialUrlOptional": "Lien du justificatif (facultatif)"
+  },
+  "AddCompany": {
+    "newCompany": "Nouvelle entreprise",
+    "cautionEditingNameOfThe": "Attention : modifier le nom de l'entreprise modifie toutes les offres liées, y compris votre CV.",
+    "companyName": "Nom de l'entreprise",
+    "companyLogoUrl": "Lien du logo",
+    "website": "Site web",
+    "careersPage": "Page carrières",
+    "industry": "Secteur",
+    "financialServices": "Services financiers",
+    "size": "Taille",
+    "size2": "taille",
+    "notes": "Notes",
+    "cultureRedFlagsWhatYou": "Culture, signaux d'alerte, ce que vous avez appris au téléphone…",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddContact": {
+    "newContact": "Nouveau contact",
+    "name": "Nom",
+    "eGDanaWhitfield": "ex. : Claire Martin",
+    "title": "Fonction",
+    "eGEngineeringManager": "ex. : responsable d'équipe",
+    "email": "E-mail",
+    "nameCompanyCom": "nom@entreprise.fr",
+    "phone": "Téléphone",
+    "linkedinUrl": "Profil LinkedIn",
+    "whereTheyWork": "Où cette personne travaille",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "role": "Rôle",
+    "role2": "rôle",
+    "howYouKnowThem": "Comment vous la connaissez",
+    "relationship": "Relation",
+    "eGMyManagerPeer": "ex. : mon manager, un collègue",
+    "workedTogetherAt": "Avez travaillé ensemble chez",
+    "company2": "entreprise",
+    "from": "Du",
+    "to": "Au",
+    "followUp": "Relance",
+    "lastContacted": "Dernier contact",
+    "notes": "Notes",
+    "howYouMetWhatTo": "Comment vous vous êtes rencontrés, quoi relancer…"
+  },
+  "AddContactInfo": {
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "headline": "Titre du profil",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "link1": "Lien 1",
+    "optionalPortfolioLinkedinGithubEtc": "(facultatif : portfolio, LinkedIn, GitHub…)",
+    "label": "Libellé",
+    "eGLinkedin": "ex. : LinkedIn",
+    "url": "Adresse",
+    "link2": "Lien 2",
+    "removeLink2": "Retirer le lien 2",
+    "eGGithub": "ex. : GitHub",
+    "addAnotherLink": "+ Ajouter un lien"
+  },
+  "AddContactRole": {
+    "newRole": "Nouveau rôle",
+    "addNewContactRole": "Ajouter un rôle de contact",
+    "rolesDescribeWhatAPerson": "Un rôle dit ce qu'une personne a été pour vous sur une offre : recruteur, interlocuteur d'entretien, référence.",
+    "roleName": "Nom du rôle",
+    "eGPanelLeadReferrer": "ex. : chef du jury, coopteur",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddContactShortcut": {
+    "addContact": "Ajouter un contact"
+  },
+  "AddEducation": {
+    "sectionTitle": "Titre de la section",
+    "exEducation": "Ex. : Formation",
+    "school": "Établissement",
+    "exStanford": "Ex. : Université Lyon 2",
+    "location": "Lieu",
+    "degree": "Diplôme",
+    "exBachelorS": "Ex. : Master",
+    "fieldOfStudy": "Domaine",
+    "exComputerScience": "Ex. : Informatique",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "description": "Description"
+  },
+  "AddExperience": {
+    "sectionTitle": "Titre de la section",
+    "exExperience": "Ex. : Expérience",
+    "jobTitle": "Intitulé du poste",
+    "company": "Entreprise",
+    "jobLocation": "Lieu",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "jobDescription": "Description du poste"
+  },
+  "AddJob": {
+    "trackANewJobApplication": "Suivre une nouvelle candidature. Les champs marqués",
+    "areRequired": "sont obligatoires.",
+    "lastUsed": "dernier utilisé",
+    "newJob": "Nouvelle offre",
+    "roleDetails": "Le poste",
+    "jobUrl": "Lien de l'offre",
+    "optionalKeepsThePostingOne": "(facultatif, garde l'annonce à un clic)",
+    "copyAndPasteJobLink": "Collez ici le lien de l'offre",
+    "jobTitle": "Intitulé du poste",
+    "company": "Entreprise",
+    "jobLocation": "Lieu",
+    "salaryRange": "Fourchette de salaire",
+    "workplaceType": "Mode de travail",
+    "jobType": "Type de contrat",
+    "tracking": "Suivi",
+    "status": "Statut",
+    "dateApplied": "Date de candidature",
+    "setToTodayWhenYou": "Mise à aujourd'hui quand vous l'avez passée en « Candidature envoyée »",
+    "dueDate": "Échéance",
+    "jobSource": "Source",
+    "skillsDocuments": "Compétences et documents",
+    "addSkill": "Ajouter une compétence",
+    "resume": "CV",
+    "resumesAreBuiltOnYour": "(les CV se créent dans votre Profil)",
+    "coverLetter": "Lettre de motivation",
+    "jobDescription": "Description du poste",
+    "pasteTheFullPostingPowers": "Collez l'annonce entière : elle sert au score de correspondance"
+  },
+  "AddJobBody": {
+    "company": "Entreprise",
+    "jobTitle": "Intitulé du poste",
+    "location": "Lieu",
+    "source": "Source",
+    "url": "Lien",
+    "salary": "Salaire",
+    "tags": "Étiquettes",
+    "descriptionChars": "Description · {source} · {descriptionCount} caractères",
+    "noDescriptionTheAssistantWill": "Pas de description : l'assistant vous en demandera une."
+  },
+  "AddJobContactForm": {
+    "contact": "Contact",
+    "contact2": "contact",
+    "role": "Rôle",
+    "role2": "rôle",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "newContact": "Nouveau contact"
+  },
+  "AddJobFooter": {
+    "requiredLeft": "obligatoires restants :",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddJobResult": {
+    "couldNotAddTheJob": "Impossible d'ajouter l'offre :",
+    "alreadyTracked": "Déjà suivie :",
+    "at": "chez",
+    "noSecondJobWasCreated": ". Aucun doublon n'a été créé.",
+    "openTheExistingJob": "Ouvrir l'offre existante",
+    "added": "Ajoutée",
+    "openTheJob": "Ouvrir l'offre",
+    "new": "Nouvelle :",
+    "description": "Description :",
+    "chars": "caractères"
+  },
+  "AddJobStageType": {
+    "stagesAreTheStepsA": "Les étapes sont les jalons d'une candidature. Chacune appartient à un statut, que l'offre prend quand l'étape devient l'étape en cours.",
+    "stageName": "Nom de l'étape",
+    "eGTakeHomeExercise": "ex. : exercice à la maison",
+    "parentStatus": "Statut parent",
+    "status": "statut",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddPrepQuestionsDialog": {
+    "addQuestionsToPrepList": "Ajouter des questions à préparer",
+    "selectQuestionsYouExpectTo": "Choisissez les questions qu'on risque de vous poser. Après l'entretien, cochez « posée » dans l'onglet Chronologie.",
+    "searchQuestionBank": "Chercher dans la banque de questions…",
+    "noQuestionsMatchThatSearch": "Aucune question ne correspond.",
+    "onPrepList": "À préparer",
+    "addANewQuestion": "Ajouter une question",
+    "typeANewInterviewQuestion": "Tapez une question d'entretien…",
+    "newQuestion": "Nouvelle question",
+    "skillTags": "Compétences",
+    "addQuestion": "Ajouter la question",
+    "cancel": "Annuler"
+  },
+  "AddQuestionResult": {
+    "saved": "Enregistrée",
+    "updated": "Mise à jour",
+    "alreadyInYourBank": "Déjà dans votre banque",
+    "waitingOnYourReply": "En attente de votre réponse",
+    "notSaved": "Non enregistrée",
+    "repeated": "répétée",
+    "combined": "fusionnée"
+  },
+  "AddResumeSection": {
+    "addSection": "Ajouter une section",
+    "addContactInfo": "Ajouter les coordonnées",
+    "addSummary": "Ajouter un résumé",
+    "addSkills": "Ajouter des compétences",
+    "addExperience": "Ajouter une expérience",
+    "addEducation": "Ajouter une formation",
+    "addCertificationLicense": "Ajouter une certification"
+  },
+  "AddResumeSummary": {
+    "sectionTitle": "Titre de la section",
+    "exSummary": "Ex. : Profil",
+    "resumeSummary": "Résumé du CV"
+  },
+  "AddSkills": {
+    "failedToLoadSkillsPlease": "Impossible de charger les compétences. Fermez et rouvrez la fenêtre.",
+    "groupYourSkillsIntoCategories": "Regroupez vos compétences par catégorie. Laissez le nom vide pour les lister sans titre.",
+    "sectionHeading": "Titre de la section",
+    "eGCoreSkills": "ex. : Compétences clés",
+    "categoryNameOptionalEG": "Nom de la catégorie (facultatif, ex. : Langues)",
+    "searchOrAddASkill": "Chercher ou ajouter une compétence…",
+    "addCategory": "Ajouter une catégorie",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AddStageDialog": {
+    "stage": "ÉTAPE",
+    "stage2": "étape",
+    "orEnterACustomStage": "OU SAISISSEZ UNE ÉTAPE PERSONNALISÉE",
+    "eGPanelInterviewReference": "ex. : entretien collectif, prise de références…",
+    "parentStatus": "STATUT PARENT",
+    "status": "statut",
+    "date": "DATE",
+    "time": "HEURE",
+    "format": "FORMAT",
+    "eGVideoPhone": "ex. : visio, téléphone",
+    "durationMin": "DURÉE (MIN)",
+    "location": "LIEU",
+    "eG200KingSt": "ex. : 12 rue de la République, ou un lien de réunion",
+    "outcome": "RÉSULTAT",
+    "outcome2": "résultat",
+    "notesOptional": "NOTES (FACULTATIF)",
+    "addAnyContextForThis": "Ajoutez du contexte pour cette étape…",
+    "setAsCurrentStage": "Définir comme étape en cours",
+    "thisIsTheCurrentStage": "C'est l'étape en cours. Cochez la case d'une autre étape pour la déplacer.",
+    "cancel": "Annuler"
+  },
+  "AddTag": {
+    "skillTagHasBeenAdded": "Compétence ajoutée.",
+    "newSkill": "Nouvelle compétence",
+    "addNewSkill": "Ajouter une compétence",
+    "addANewSkillTag": "Ajoutez une compétence à utiliser dans vos candidatures.",
+    "skillName": "Nom de la compétence",
+    "eGReactAwsPython": "ex. : Excel, anglais, gestion de projet",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "AdminTabsContainer": {
+    "companies": "Entreprises",
+    "jobTitles": "Intitulés de poste",
+    "locations": "Lieux",
+    "sources": "Sources",
+    "skills": "Compétences",
+    "activityTypes": "Types d'activité",
+    "contacts": "Contacts",
+    "roles": "Rôles",
+    "stages": "Étapes"
+  },
+  "AgentAgentApprovalCardIndex": {
+    "needsApproval": "À valider",
+    "waiting": "En attente…",
+    "whatWasWrongOptional": "Qu'est-ce qui n'allait pas ? (facultatif)",
+    "send": "Envoyer",
+    "skip": "Passer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler"
+  },
+  "AgentAgentResultCardIndex": {
+    "cancelledNothingWasSaved": "Annulé : rien n'a été enregistré."
+  },
+  "AgentChatEmptyState": {
+    "iCanAddAJob": "Je peux ajouter une offre à votre suivi : collez une annonce ou tapez les détails, et je vous montre ce que j'ai extrait avant d'enregistrer quoi que ce soit. Je peux aussi lire et relire vos CV et, quand vous regardez une offre, noter à quel point l'un d'eux y correspond ou vous écrire une lettre de motivation. Je peux aussi enregistrer des questions d'entretien, et vos réponses, dans votre banque de questions. Je ne peux pas encore chercher dans vos offres ni lire vos tâches."
+  },
+  "AgentChatInput": {
+    "dismissError": "Fermer l'erreur",
+    "removeFromQueue": "Retirer de la file",
+    "removePastedContent": "Retirer le contenu collé",
+    "askOrPasteAJob": "Posez une question ou collez une annonce…"
+  },
+  "AgentChatMessages": {
+    "pastedPosting": "Annonce collée ·",
+    "chars": "caractères",
+    "selectedTool": "Outil choisi",
+    "thisReplyWasInterrupted": "Cette réponse a été interrompue.",
+    "continue": "Continuer",
+    "dismiss": "Fermer",
+    "thinking": "Réflexion…",
+    "scrollToBottom": "Aller en bas"
+  },
+  "AgentChatPanel": {
+    "aiAgent": "ASSISTANT IA",
+    "clearSession": "Effacer la conversation",
+    "closeChat": "Fermer l'assistant"
+  },
+  "AgentChatTrigger": {
+    "chatAi": "Assistant IA",
+    "approvalPending": "Validation en attente"
+  },
+  "AgentResumePicker": {
+    "selectAResume": "Choisir un CV",
+    "pickAResume": "Choisissez un CV"
+  },
+  "AiSettings": {
+    "pleaseSelectAModelTo": "Choisissez un modèle pour enregistrer.",
+    "aiSettingsSavedSuccessfully": "Réglages IA enregistrés.",
+    "saved": "Enregistré !",
+    "failedToSaveAiSettings": "Impossible d'enregistrer les réglages IA.",
+    "aiProvider": "Fournisseur IA",
+    "configureYourAiServiceProvider": "Choisissez votre fournisseur d'IA et son modèle.",
+    "loadingSettings": "Chargement des réglages…",
+    "aiServiceProvider": "Fournisseur d'IA",
+    "selectAiProvider": "Choisir le fournisseur",
+    "selectAiServiceProvider": "Choisissez le fournisseur d'IA",
+    "model": "Modèle",
+    "selectModel": "Choisir le modèle",
+    "loadingModels": "Chargement des modèles…",
+    "retry": "Réessayer",
+    "save": "Enregistrer"
+  },
+  "AiUsageContainer": {
+    "aiUsage": "Consommation IA",
+    "tokensResponseTimesAndFailures": "Jetons, temps de réponse et échecs par fournisseur et par modèle.",
+    "dateRange": "Période",
+    "couldnTLoadAiUsage": "Impossible de charger la consommation IA."
+  },
+  "ApiKeySettings": {
+    "apiKeySaved": "Clé d'API enregistrée",
+    "saveFailed": "Échec de l'enregistrement",
+    "anUnexpectedErrorOccurred": "Une erreur inattendue s'est produite",
+    "apiKeyDeleted": "Clé d'API supprimée",
+    "apiKeys": "Clés d'API",
+    "manageYourApiKeysFor": "Gérez vos clés d'API pour les fournisseurs d'IA et les services externes.",
+    "loadingKeys": "Chargement des clés…",
+    "manageYourApiKeysFor2": "Gérez vos clés d'API pour les fournisseurs d'IA et les services externes. Les clés sont chiffrées.",
+    "default": "Par défaut :",
+    "notConfigured": "Non configuré",
+    "checking": "Vérification…",
+    "isRunning": "{name} fonctionne",
+    "verifySave": "Vérifier et enregistrer",
+    "cancel": "Annuler",
+    "areYouSureYouWant": "Voulez-vous vraiment supprimer votre clé",
+    "keyTheSystemWillFall": "? JobSync utilisera alors la variable d'environnement du serveur, s'il y en a une."
+  },
+  "AuthCard": {
+    "trackYourJobSearchPowered": "Suivez votre recherche d'emploi, avec l'aide de l'IA",
+    "signIn": "Se connecter",
+    "createAccount": "Créer un compte",
+    "welcomeBack": "Bon retour",
+    "enterYourCredentialsToAccess": "Saisissez vos identifiants pour accéder à votre compte",
+    "getStarted": "Commencer",
+    "createAFreeAccountTo": "Créez un compte gratuit pour suivre vos candidatures"
+  },
+  "AutomationContainer": {
+    "automations": "Automatisations",
+    "refresh": "Actualiser",
+    "createAutomation": "Créer une automatisation"
+  },
+  "AutomationDetailContainer": {
+    "logs": "Journal",
+    "discoveredJobs": "Offres trouvées",
+    "runHistory": "Historique des passages"
+  },
+  "AutomationDetailDialogs": {
+    "abortThisRun": "Interrompre ce passage ?",
+    "theRunWillStopAfter": "Le passage s'arrête après l'étape en cours. Les offres déjà trouvées sont gardées ; les autres ne seront pas traitées.",
+    "keepRunning": "Continuer",
+    "abortRun": "Interrompre",
+    "deleteAutomation": "Supprimer l'automatisation",
+    "areYouSureYouWant": "Voulez-vous vraiment supprimer cette automatisation ? C'est définitif. Les offres trouvées restent, sans lien avec l'automatisation.",
+    "cancel": "Annuler"
+  },
+  "AutomationDetailHeader": {
+    "backToAutomations": "Retour aux automatisations",
+    "the": "Le site",
+    "jobBoardWasRemovedAnd": "a été retiré et ne tourne plus. Supprimez cette automatisation.",
+    "refresh": "Actualiser",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "runNow": "Lancer maintenant"
+  },
+  "AutomationList": {
+    "automationPaused": "Automatisation en pause",
+    "automationResumed": "Automatisation relancée",
+    "automationDeleted": "Automatisation supprimée",
+    "noAutomationsYet": "Pas encore d'automatisation",
+    "createYourFirstAutomationTo": "Créez votre première automatisation pour trouver des offres automatiquement.",
+    "retired": "Retiré",
+    "thisJobBoardWasRemoved": "Ce site a été retiré et ne tourne plus. Supprimez cette automatisation.",
+    "resumeMissingSelectANew": "CV manquant : choisissez-en un autre",
+    "more": "de plus",
+    "titles": "Intitulés :",
+    "keywords": "Mots-clés :",
+    "location": "Lieu :",
+    "analyzedRun": "Analysées/passage :",
+    "extraListings": "Annonces en plus :",
+    "resume": "CV :",
+    "n00Daily": " h chaque jour",
+    "threshold": "seuil {matchThreshold} %",
+    "next": "Prochain :",
+    "last": "Dernier :",
+    "moreActions": "Plus d'actions",
+    "pause": "Pause",
+    "resume2": "Reprendre",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteAutomation": "Supprimer l'automatisation",
+    "areYouSureYouWant": "Voulez-vous vraiment supprimer cette automatisation ? C'est définitif. Les offres trouvées restent, sans lien avec l'automatisation.",
+    "cancel": "Annuler"
+  },
+  "AutomationSearchConfig": {
+    "companies": "Entreprises",
+    "openJobBoard": "Ouvrir le site d'offres",
+    "targetTitles": "Intitulés visés",
+    "keywords": "Mots-clés",
+    "locations": "Lieux",
+    "jobsAnalyzedPerRun": "Offres analysées par passage",
+    "extraListings": "Annonces en plus"
+  },
+  "AutomationSummaryCard": {
+    "status": "Statut",
+    "running": "En cours",
+    "jobBoard": "Site d'offres",
+    "matchThreshold": "Seuil de correspondance",
+    "schedule": "Horaire",
+    "n00Daily": " h chaque jour",
+    "resume": "CV",
+    "missing": "Manquant",
+    "nextRun": "Prochain passage",
+    "lastRun": "Dernier passage",
+    "discoveredJobs": "Offres trouvées",
+    "total": "au total",
+    "new": "{newJobsCount} nouvelles"
+  },
+  "AutomationWizard": {
+    "step": "Étape",
+    "of": "sur",
+    "validationError": "Erreur de saisie",
+    "back": "Retour",
+    "next": "Suivant",
+    "automation": "Automatisation"
+  },
+  "BoardCell": {
+    "openJobBoard": "Ouvrir le site d'offres"
+  },
+  "BoardsTable": {
+    "name": "Nom",
+    "token": "Identifiant",
+    "provider": "Plateforme",
+    "watch": "Suivre",
+    "openJobBoard": "Ouvrir le site d'offres",
+    "watching": "Suivi",
+    "unwatch": "Ne plus suivre"
+  },
+  "BreakModal": {
+    "breakTimeIsUp": "La pause est finie",
+    "breakInProgress": "Pause en cours",
+    "close": "Fermer",
+    "decreaseBreakLength": "Raccourcir la pause",
+    "min": "{preset} min",
+    "increaseBreakLength": "Allonger la pause",
+    "stopActivity": "Arrêter l'activité"
+  },
+  "CertificationCard": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteCertification": "Supprimer la certification ?",
+    "thisWillRemoveFromThis": "« {title} » sera retiré de ce CV.",
+    "cancel": "Annuler",
+    "issued": "Obtenue :",
+    "expires": "Expire :",
+    "viewCredential": "Voir le justificatif"
+  },
+  "ChatGptConnection": {
+    "chatgptConnectedPickItIn": "ChatGPT connecté. Choisissez-le dans Réglages > Fournisseur IA.",
+    "chatgptDisconnected": "ChatGPT déconnecté.",
+    "chatgptYourPlan": "ChatGPT (votre abonnement)",
+    "connected": "Connecté",
+    "signInWithChatgptTo": "Connectez-vous avec ChatGPT pour utiliser votre abonnement ChatGPT au lieu d'une clé d'API. OpenAI ne conserve pas les requêtes.",
+    "reconnect": "Reconnecter",
+    "disconnect": "Déconnecter",
+    "signInWithChatgpt": "Se connecter avec ChatGPT",
+    "approveJobsyncInTheChatgpt": "Autorisez JobSync dans l'onglet ChatGPT qui vient de s'ouvrir.",
+    "yourBrowserThenLandsOn": "Votre navigateur arrive ensuite sur une page qui ne se charge pas, à une adresse qui commence par",
+    "thatIsExpected": ". C'est normal.",
+    "copyThatWholeAddressAnd": "Copiez cette adresse entière et collez-la ci-dessous dans les 10 minutes.",
+    "callbackAddress": "Adresse de retour",
+    "finishSignIn": "Terminer la connexion",
+    "cancel": "Annuler"
+  },
+  "ClearAllDataButton": {
+    "clearAllData": "Effacer toutes les données",
+    "deleteAllData": "Supprimer toutes les données ?",
+    "thisPermanentlyDeletesAllYour": "Supprime définitivement vos offres, CV, activités, tâches, contacts, entreprises, questions, automatisations et l'historique de l'assistant, fichiers de CV compris. Votre compte et vos réglages sont gardés. C'est irréversible.",
+    "cancel": "Annuler",
+    "deleteEverything": "Tout supprimer"
+  },
+  "ClearJobsDialog": {
+    "discoveredJobsCleared": "Offres trouvées effacées",
+    "clearDiscoveredJobs": "Effacer les offres trouvées ?",
+    "acceptedJobsAreAlwaysKept": "Les offres acceptées sont toujours gardées. Supprime définitivement toutes les offres écartées",
+    "thisActionCannotBeUndone": ". C'est irréversible.",
+    "alsoDelete": "Supprimer aussi",
+    "unreviewedNewJobS": "nouvelle(s) offre(s) non vue(s)",
+    "cancel": "Annuler"
+  },
+  "CodeLanguageSelect": {
+    "codeLanguage": "Langage du code",
+    "language": "Langage"
+  },
+  "ComboBox": {
+    "create": "Créer :",
+    "noSourceFound": "Aucune source trouvée"
+  },
+  "CompaniesContainer": {
+    "companies": "Entreprises",
+    "companies2": "entreprises",
+    "searchCompanies": "Rechercher des entreprises…"
+  },
+  "CompaniesScopeSelect": {
+    "selectCompanyScope": "Choisir les entreprises affichées",
+    "library": "Bibliothèque",
+    "myCompanies": "Mes entreprises",
+    "watchlist": "Suivies",
+    "browseBoards": "Parcourir les sites"
+  },
+  "CompaniesTable": {
+    "companyHasBeenDeletedSuccessfully": "Entreprise supprimée",
+    "companyLogo": "Logo",
+    "companyName": "Nom de l'entreprise",
+    "board": "Site d'offres",
+    "jobs": "Offres",
+    "watched": "Suivie",
+    "value": "Valeur",
+    "totalJobs": "Offres au total",
+    "jobsApplied": "Candidatures",
+    "rejected": "Refus",
+    "contacts": "Contacts",
+    "actions": "Actions",
+    "companyLogo2": "Logo de l'entreprise",
+    "onYourWatchlist": "Dans vos entreprises suivies",
+    "toggleMenu": "Ouvrir le menu",
+    "viewDetails": "Voir le détail",
+    "viewJobs": "Voir les offres",
+    "editCompany": "Modifier l'entreprise",
+    "delete": "Supprimer"
+  },
+  "CompanyContactsTab": {
+    "addContact": "Ajouter un contact",
+    "worksHere": "Travaille ici",
+    "workedWithYouHere": "A travaillé avec vous ici",
+    "noContactsAtThisCompany": "Pas encore de contact dans cette entreprise",
+    "addTheRecruitersHiringManagers": "Ajoutez les recruteurs, managers et collègues que vous y connaissez."
+  },
+  "CompanyDetails": {
+    "companyHasBeenDeletedSuccessfully": "Entreprise supprimée",
+    "jobs": "Offres",
+    "contacts": "Contacts"
+  },
+  "CompanyDetailsHeader": {
+    "goBack": "Retour",
+    "backToCompanies": "Retour aux entreprises",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "moreLinks": "Autres liens",
+    "links": "Liens"
+  },
+  "CompanyJobsTab": {
+    "noJobsAtThisCompany": "Pas encore d'offre dans cette entreprise",
+    "jobsYouAddOrAccept": "Les offres que vous ajoutez ou acceptez d'une automatisation pour cette entreprise apparaissent ici.",
+    "title": "Intitulé",
+    "status": "Statut",
+    "location": "Lieu",
+    "applied": "Candidature",
+    "match": "Correspondance",
+    "source": "Source"
+  },
+  "CompanyLogo": {
+    "companyLogo": "Logo de l'entreprise"
+  },
+  "CompanyPicker": {
+    "companies": "Entreprises",
+    "available": "{totalCount} disponibles",
+    "searchOrBrowseCompanies": "Chercher ou parcourir les entreprises…",
+    "watchedOnThisBoard": "{watchedCount} suivies sur ce site",
+    "addAllWatched": "Ajouter toutes les suivies",
+    "searching": "Recherche…",
+    "noMatchesTryAddBy": "Aucun résultat. Essayez « Ajouter par lien » ci-dessous.",
+    "openJobBoard": "Ouvrir le site d'offres",
+    "loadingMore": "Chargement…",
+    "selectCompaniesToMonitorTheir": "Choisissez des entreprises {label} dont surveiller les offres."
+  },
+  "CompanySummaryCard": {
+    "watchlist": "Suivi",
+    "watched": "Suivie",
+    "board": "Site d'offres",
+    "industry": "Secteur",
+    "size": "Taille",
+    "website": "Site web",
+    "careersPage": "Page carrières",
+    "jobs": "Offres",
+    "applied": "Candidatures",
+    "contacts": "Contacts",
+    "notes": "Notes"
+  },
+  "ContactInfoCard": {
+    "edit": "Modifier"
+  },
+  "ContactRoleFilter": {
+    "filterByRole": "Filtrer par rôle",
+    "allRoles": "Tous les rôles"
+  },
+  "ContactRolesContainer": {
+    "contactRoles": "Rôles des contacts",
+    "roles": "rôles",
+    "searchRoles": "Rechercher des rôles…"
+  },
+  "ContactRolesTable": {
+    "contactRoleHasBeenDeleted": "Rôle supprimé",
+    "role": "Rôle",
+    "value": "Valeur",
+    "contactsLinked": "Contacts liés",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "delete": "Supprimer"
+  },
+  "ContactRow": {
+    "toggleMenu": "Ouvrir le menu",
+    "actions": "Actions",
+    "editContact": "Modifier le contact",
+    "delete": "Supprimer",
+    "howYouKnowThem": "Comment vous la connaissez",
+    "at": "{label} chez {label2}"
+  },
+  "ContactsContainer": {
+    "contacts": "Contacts",
+    "contacts2": "contacts",
+    "searchContacts": "Rechercher des contacts…"
+  },
+  "ContactsTable": {
+    "contactHasBeenDeletedSuccessfully": "Contact supprimé",
+    "expand": "Déplier",
+    "name": "Nom",
+    "title": "Fonction",
+    "company": "Entreprise",
+    "roles": "Rôles",
+    "jobs": "Offres",
+    "lastContacted": "Dernier contact",
+    "actions": "Actions"
+  },
+  "CopyResumeDialog": {
+    "createACopy": "Créer une copie",
+    "copiesTheSectionsAndContact": "Copie les sections et les coordonnées de « {title} ». La pièce jointe n'est pas copiée.",
+    "resumeTitle": "Titre du CV",
+    "cancel": "Annuler",
+    "createCopy": "Créer la copie"
+  },
+  "CoverLetterExportDialog": {
+    "addSomeContentBeforeExporting": "Ajoutez du contenu avant d'exporter.",
+    "nothingToExport": "Rien à exporter",
+    "savedToYourDownloadsFolder": "Enregistré dans votre dossier Téléchargements.",
+    "pdfExported": "PDF exporté",
+    "failedToGeneratePdfPlease": "Impossible de créer le PDF. Réessayez.",
+    "exportToPdf": "Exporter en PDF",
+    "adjustTheSettingsAndPreview": "Réglez la mise en page et vérifiez l'aperçu avant d'exporter."
+  },
+  "CoverLetterResult": {
+    "openTheJobYouWant": "Ouvrez d'abord l'offre pour laquelle vous voulez une lettre : j'écris pour l'offre affichée.",
+    "hasNoRealDescriptionYet": "n'a pas encore de vraie description. Ajoutez l'annonce et je pourrai écrire la lettre.",
+    "couldnTRead": "Impossible de lire",
+    "couldnTWriteALetter": "Impossible d'écrire une lettre pour",
+    "savedAs": "Enregistrée sous « ",
+    "editItInProfileDocuments": "modifiable dans Profil → Documents",
+    "letterNotSaved": "Lettre non enregistrée : {saveError}"
+  },
+  "CoverLetterSettingsPanel": {
+    "letterhead": "En-tête",
+    "headline": "Titre",
+    "leaveBlankToOmit": "Laisser vide pour l'omettre",
+    "typography": "Typographie",
+    "font": "Police",
+    "layout": "Mise en page",
+    "noLetterheadSetADefault": "Pas d'en-tête : définissez un CV par défaut avec vos coordonnées pour y mettre votre nom et vos contacts.",
+    "resetToDefaults": "Revenir aux réglages par défaut"
+  },
+  "CoverLetterTab": {
+    "noCoverLetterYet": "Pas encore de lettre de motivation",
+    "generateOneFromYourResume": "Créez-en une à partir de votre CV et de cette annonce. Vous pourrez la modifier et l'exporter ensuite depuis le Profil.",
+    "regenerate": "Régénérer"
+  },
+  "CreateCoverLetter": {
+    "coverLetterTitle": "Titre de la lettre",
+    "exSoftwareEngineerGoogle": "Ex. : Chargé de projet - Decathlon",
+    "content": "Contenu",
+    "exportToPdf": "Exporter en PDF",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "CreateResume": {
+    "resumeTitle": "Titre du CV",
+    "exFullStackDeveloperAngular": "Ex. : Chef de projet, version générale",
+    "uploadResumeOptional": "Charger un CV (facultatif)",
+    "autoFillWithAi": "Remplir avec l'IA",
+    "aiUnavailable": "IA indisponible :",
+    "configureAiUnderSettings": "configurez-la dans les Réglages",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "DailyTokensChart": {
+    "dailyTokensByProvider": "Jetons par jour et par fournisseur"
+  },
+  "DashboardAdminPage": {
+    "library": "Bibliothèque"
+  },
+  "DashboardSettingsPage": {
+    "settings": "Réglages"
+  },
+  "DataSettings": {
+    "nothing": "Rien.",
+    "rollbackFailed": "Échec du retour arrière",
+    "yourDataHasBeenRolled": "Vos données ont été restaurées. Rechargez la page pour les voir.",
+    "rollbackComplete": "Retour arrière terminé",
+    "couldNotReachTheServer": "Impossible de joindre le serveur.",
+    "couldNotReadThatBackup": "Impossible de lire cette sauvegarde",
+    "importFailed": "Échec de l'import",
+    "importComplete": "Import terminé",
+    "exportYourData": "Exporter vos données",
+    "downloadsOneZipWithEvery": "Télécharge un zip avec toutes les offres, CV, tâches, activités et questions de ce compte, et vos fichiers de CV.",
+    "theFileContains": "Le fichier ne contient",
+    "noApiKeys": "aucune clé d'API",
+    "noMcpTokensAndNo": ", aucun jeton MCP ni mot de passe : il peut être rangé n'importe où. Il contient en revanche le",
+    "fullText": "texte complet",
+    "ofEveryJobDescriptionNote": "de chaque annonce, note et CV.",
+    "downloadBackup": "Télécharger la sauvegarde",
+    "importABackup": "Importer une sauvegarde",
+    "replacesEverythingOnThisAccount": "Remplace tout le contenu de ce compte par celui de la sauvegarde. Vos clés d'API et jetons MCP ne bougent pas ; l'historique de l'assistant est effacé.",
+    "backupFile": "Fichier de sauvegarde",
+    "readingBackup": "Lecture de la sauvegarde…",
+    "exported": "Exportée",
+    "fromJobsync": "depuis JobSync",
+    "sourceAccount": "Compte d'origine : {sourceEmail}",
+    "thisBackupCameFromA": "Cette sauvegarde vient d'un autre compte ({sourceEmail}). L'importer effacera quand même le compte sur lequel vous êtes connecté.",
+    "backupContains": "La sauvegarde contient",
+    "replaceMyDataWithThis": "Remplacer mes données par cette sauvegarde",
+    "undoAnImport": "Annuler un import",
+    "everyImportSavesYourPrevious": "Chaque import sauvegarde d'abord vos données. Si vous avez importé le mauvais fichier, restaurez l'instantané pris juste avant.",
+    "jobs": "offres,",
+    "resumes": "CV ·",
+    "mb": "Mo",
+    "restore": "Restaurer",
+    "rollBackToThisSnapshot": "Revenir à cet instantané ?",
+    "everythingOnThisAccountWill": "Tout le contenu de ce compte sera remplacé par les données du",
+    "aSnapshotOfTheCurrent": ". L'état actuel est d'abord sauvegardé : vous pourrez donc annuler.",
+    "cancel": "Annuler",
+    "rollBack": "Revenir en arrière",
+    "deleteThisAccountSData": "Supprimer les données de ce compte ?",
+    "thisCannotBeUndoneThe": "C'est irréversible. Ceci sera supprimé définitivement et remplacé par le contenu de la sauvegarde :",
+    "nothingThisAccountIsEmpty": "rien, ce compte est vide",
+    "theBackupIsFromA": "La sauvegarde vient d'un autre compte.",
+    "deleteEverythingAndImport": "Tout supprimer et importer"
+  },
+  "DatePicker": {
+    "pickADate": "Choisir une date",
+    "selectPreset": "Raccourci",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "in3Days": "Dans 3 jours",
+    "inAWeek": "Dans une semaine"
+  },
+  "DeleteAlertDialog": {
+    "cancel": "Annuler"
+  },
+  "DiscoveredJobDetail": {
+    "aiMatchScoreIsReady": "Le score de correspondance IA est prêt.",
+    "matchAnalyzed": "Correspondance analysée",
+    "failedToAnalyzeJob": "Impossible d'analyser l'offre",
+    "theJobHasBeenAdded": "L'offre a été ajoutée à votre suivi.",
+    "jobAccepted": "Offre acceptée",
+    "failedToAcceptJob": "Impossible d'accepter l'offre",
+    "jobDismissed": "Offre écartée",
+    "failedToDismissJob": "Impossible d'écarter l'offre",
+    "aiMatch": "Correspondance IA",
+    "analyzeMatch": "Analyser la correspondance",
+    "jobUrl": "Lien de l'offre :",
+    "from": "via {name}",
+    "description": "Description",
+    "dismiss": "Écarter",
+    "accept": "Accepter"
+  },
+  "DiscoveredJobRow": {
+    "internalLexicalRelevanceScoreNot": "Score de pertinence par mots-clés (pas une analyse IA)",
+    "analyze": "Analyser"
+  },
+  "DiscoveredJobsHeader": {
+    "discoveredJobs": "Offres trouvées",
+    "jobs": "offres",
+    "clear": "Effacer",
+    "status": "Statut",
+    "filterByStatus": "Filtrer par statut"
+  },
+  "DiscoveredJobsList": {
+    "noDiscoveredJobs": "Aucune offre trouvée",
+    "jobsDiscoveredByAutomationsWill": "Les offres trouvées par les automatisations apparaîtront ici.",
+    "noJobsMatchThisFilter": "Aucune offre pour ce filtre",
+    "trySelectingADifferentStatus": "Essayez un autre statut ci-dessus.",
+    "job": "Offre",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "preRank": "Pré-score",
+    "match": "Correspondance",
+    "status": "Statut",
+    "discovered": "Trouvée le",
+    "actions": "Actions"
+  },
+  "DisplaySettings": {
+    "yourSelectedThemeHasBeen": "Thème enregistré.",
+    "failedToSaveDisplaySettings": "Impossible d'enregistrer l'affichage.",
+    "appearance": "Apparence",
+    "customizeTheLookAndFeel": "Personnalisez l'apparence de l'application.",
+    "loadingSettings": "Chargement des réglages…",
+    "theme": "Thème",
+    "selectTheThemeForThe": "Choisissez le thème de l'application.",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "save": "Enregistrer"
+  },
+  "EducationCard": {
+    "edit": "Modifier"
+  },
+  "EntityStringChipInput": {
+    "loading": "Chargement…",
+    "noSFoundTypeTo": "Aucun résultat. Tapez pour en créer un.",
+    "alreadyAdded": "Déjà ajouté.",
+    "create": "Créer « ",
+    "text": " »"
+  },
+  "ExperienceCard": {
+    "edit": "Modifier"
+  },
+  "ExportPdfDialog": {
+    "exportToPdf": "Exporter en PDF",
+    "adjustTheSettingsAndPreview": "Réglez la mise en page et vérifiez l'aperçu avant d'exporter."
+  },
+  "ExportSettingsPanel": {
+    "template": "Modèle",
+    "typography": "Typographie",
+    "font": "Police",
+    "layout": "Mise en page",
+    "footer": "Pied de page",
+    "showPageNumbers": "Numéroter les pages",
+    "resetToDefaults": "Revenir aux réglages par défaut"
+  },
+  "FailuresCard": {
+    "failures": "Échecs",
+    "stoppedByYouNotCounted": "Arrêtés par vous, non comptés comme échecs"
+  },
+  "FeatureBreakdown": {
+    "byFeature": "Par fonction",
+    "tokensCallsMedian": "Jetons · Appels · Médiane"
+  },
+  "FormDialogFooter": {
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "GenerateMockDataButton": {
+    "generateMockData": "Créer des données d'exemple",
+    "generateMockData2": "Créer des données d'exemple ?",
+    "thisRunsThreeGeneratorsIn": "Lance trois générateurs dans l'ordre : profil d'exemple (entreprises, intitulés, lieux et CV), activités, puis offres. S'arrête si une étape échoue.",
+    "cancel": "Annuler",
+    "generate": "Créer"
+  },
+  "GetResumeResult": {
+    "couldnTRead": "Impossible de lire",
+    "read": "Lu",
+    "characters": "caractères"
+  },
+  "GoalRow": {
+    "wasNow": "Avant {previous} · maintenant {value}",
+    "to": "{min} à {max}"
+  },
+  "Header": {
+    "toggleMenu": "Ouvrir le menu",
+    "navigationMenu": "Menu de navigation",
+    "jobSearchAssistant": "- Assistant de recherche d'emploi"
+  },
+  "HeldQuestionChoices": {
+    "questionsWaitingOnYourReply": "Questions en attente de votre réponse",
+    "notSavedYetReplyWith": "Pas encore enregistrées. Dites ce que vous voulez faire :",
+    "saveChoices": "Enregistrer les choix"
+  },
+  "ImportReviewBanner": {
+    "structuringYourDocumentYouCan": "Mise en forme de votre document… vous pourrez relire et accepter les éléments à la fin.",
+    "wePreFilledThisFrom": "Ce CV a été pré-rempli à partir de votre document. Relisez chaque élément et acceptez ceux que vous voulez garder.",
+    "someSectionsCouldnTBe": "Certaines sections n'ont pas pu être importées (",
+    "theResumeModelDoesnT": ") : le modèle de CV ne les gère pas encore.",
+    "discardImport": "Abandonner l'import"
+  },
+  "InterviewFilters": {
+    "filterByRound": "Filtrer par tour",
+    "allRounds": "Tous les tours",
+    "filterByCompany": "Filtrer par entreprise",
+    "allCompanies": "Toutes les entreprises"
+  },
+  "InterviewRow": {
+    "toggleMenu": "Ouvrir le menu",
+    "actions": "Actions",
+    "setOutcome": "Indiquer le résultat",
+    "clearOutcome": "Effacer le résultat",
+    "editRound": "Modifier le tour",
+    "openJobTimeline": "Ouvrir la chronologie de l'offre",
+    "interviewers": "Interlocuteurs ({itemsCount})",
+    "nobodyLinkedYetLinkInterviewers": "Personne n'est lié : liez les interlocuteurs dans l'onglet Chronologie de l'offre.",
+    "notes": "Notes",
+    "prepQuestions": "Questions à préparer (",
+    "viewAnswers": "Voir les réponses",
+    "noPrepListYetBuild": "Pas encore de questions à préparer : créez la liste dans l'onglet Chronologie de l'offre."
+  },
+  "InterviewsContainer": {
+    "interviews": "Entretiens",
+    "interviews2": "entretiens",
+    "searchInterviews": "Rechercher des entretiens…"
+  },
+  "InterviewsTable": {
+    "expand": "Déplier",
+    "when": "Quand",
+    "job": "Offre",
+    "round": "Tour",
+    "format": "Format",
+    "interviewers": "Interlocuteurs",
+    "prep": "Préparation",
+    "outcome": "Résultat",
+    "actions": "Actions"
+  },
+  "JobActionsMenu": {
+    "toggleMenu": "Ouvrir le menu",
+    "actions": "Actions",
+    "viewDetails": "Voir le détail",
+    "addANote": "Ajouter une note",
+    "changeStatus": "Changer le statut"
+  },
+  "JobCard": {
+    "editJob": "Modifier l'offre",
+    "deleteJob": "Supprimer l'offre"
+  },
+  "JobContactsTab": {
+    "addContact": "Ajouter un contact",
+    "noContactsOnThisJob": "Aucun contact sur cette offre",
+    "linkTheRecruiterThePanel": "Liez le recruteur, le jury ou une référence que vous avez donnée pour cette candidature.",
+    "lastContacted": "Dernier contact"
+  },
+  "JobDetails": {
+    "jobHasBeenUpdatedSuccessfully": "Offre mise à jour",
+    "jobHasBeenDeletedSuccessfully": "Offre supprimée",
+    "description": "Description",
+    "timeline": "Chronologie",
+    "aiMatch": "Correspondance IA",
+    "coverLetter": "Lettre de motivation",
+    "contacts": "Contacts",
+    "notes": "Notes",
+    "noMatchAnalysisYet": "Pas encore d'analyse de correspondance",
+    "runAnAiMatchTo": "Lancez une analyse IA pour voir comment votre CV colle à cette annonce, et ce qui manque.",
+    "clearTheAssistantConversation": "Effacer la conversation de l'assistant ?",
+    "aJobIsWaitingFor": "Une offre attend votre validation dans l'assistant. Continuer efface la conversation, et cette offre ne sera pas enregistrée.",
+    "cancel": "Annuler",
+    "clearAndContinue": "Effacer et continuer"
+  },
+  "JobDetailsHeader": {
+    "goBack": "Retour",
+    "aiMatch": "Correspondance IA",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "toggleMenu": "Ouvrir le menu",
+    "actions": "Actions",
+    "editJob": "Modifier l'offre",
+    "addANote": "Ajouter une note"
+  },
+  "JobLocationsContainer": {
+    "jobLocations": "Lieux",
+    "jobLocations2": "lieux"
+  },
+  "JobLocationsTable": {
+    "jobLocationHasBeenDeleted": "Lieu supprimé",
+    "location": "Lieu",
+    "value": "Valeur",
+    "totalJobs": "Offres au total",
+    "jobsApplied": "Candidatures",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "viewJobs": "Voir les offres",
+    "delete": "Supprimer"
+  },
+  "JobSourcesContainer": {
+    "jobSources": "Sources des offres",
+    "jobSources2": "sources"
+  },
+  "JobSourcesTable": {
+    "jobSourceHasBeenDeleted": "Source supprimée",
+    "source": "Source",
+    "value": "Valeur",
+    "totalJobs": "Offres au total",
+    "jobsApplied": "Candidatures",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "viewJobs": "Voir les offres",
+    "delete": "Supprimer"
+  },
+  "JobStagesContainer": {
+    "jobStages": "Étapes de candidature",
+    "stages": "étapes",
+    "searchStages": "Rechercher des étapes…",
+    "newStage": "Nouvelle étape"
+  },
+  "JobStagesTable": {
+    "stageTypeHasBeenDeleted": "Étape supprimée",
+    "stage": "Étape",
+    "parentStatus": "Statut parent",
+    "order": "Ordre",
+    "stages": "Étapes",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "edit": "Modifier",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "delete": "Supprimer"
+  },
+  "JobStatusBadge": {
+    "dismissed": "Écartée",
+    "expired": "Expirée"
+  },
+  "JobStatusBadgeMenu": {
+    "clickToChangeStatus": "Cliquez pour changer le statut"
+  },
+  "JobSummaryCard": {
+    "status": "Statut",
+    "expired": "Expirée",
+    "jobType": "Type de contrat",
+    "salaryRange": "Fourchette de salaire",
+    "source": "Source",
+    "applied": "Candidature",
+    "aiMatch": "Correspondance IA",
+    "notMatched": "Pas analysée",
+    "resume": "CV",
+    "added": "Ajoutée",
+    "via": "via"
+  },
+  "JobTimelineTab": {
+    "noStagesRecordedYet": "Aucune étape pour l'instant",
+    "addTheFirstStageTo": "Ajoutez la première étape pour commencer la chronologie. Le statut de l'offre ne change pas tant qu'une étape ne le modifie pas."
+  },
+  "JobTitlesContainer": {
+    "jobTitles": "Intitulés de poste",
+    "jobTitles2": "intitulés",
+    "searchJobTitles": "Rechercher des intitulés…"
+  },
+  "JobTitlesTable": {
+    "jobTitleHasBeenDeleted": "Intitulé supprimé",
+    "jobTitle": "Intitulé",
+    "value": "Valeur",
+    "totalJobs": "Offres au total",
+    "jobsApplied": "Candidatures",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "viewJobs": "Voir les offres",
+    "delete": "Supprimer"
+  },
+  "JobsActivityCard": {
+    "jobsActivity": "Offres et activité",
+    "noActivitiesRecorded": "Aucune activité enregistrée"
+  },
+  "JobsAppliedCard": {
+    "dashboard": "Tableau de bord",
+    "createNewJobsAutomationsTasks": "Ajoutez des offres, automatisations, tâches, activités, questions et contacts.",
+    "addJob": "Ajouter une offre",
+    "addAutomation": "Ajouter une automatisation",
+    "addTask": "Ajouter une tâche",
+    "addQuestion": "Ajouter une question",
+    "addActivity": "Ajouter une activité"
+  },
+  "JobsContainer": {
+    "jobHasBeenDeletedSuccessfully": "Offre supprimée",
+    "jobHasBeenUpdatedSuccessfully": "Offre mise à jour",
+    "noJobsMatchTheseFilters": "Aucune offre pour ces filtres.",
+    "clearAll": "Tout effacer"
+  },
+  "JobsFilterChips": {
+    "filteredBy": "Filtré par",
+    "clearAll": "Tout effacer"
+  },
+  "JobsFilterPopover": {
+    "filterJobs": "Filtrer les offres",
+    "status": "Statut",
+    "jobType": "Type de contrat",
+    "workplace": "Mode de travail",
+    "region": "Région",
+    "usesTheHomeCountrySet": "Utilise le pays de résidence défini dans Réglages > Région.",
+    "includeDismissedDiscoveredJobs": "Inclure les offres trouvées écartées",
+    "clearAll": "Tout effacer"
+  },
+  "JobsToolbar": {
+    "jobs": "Offres",
+    "jobs2": "offres",
+    "reloadJobs": "Recharger les offres",
+    "searchJobs": "Rechercher des offres…",
+    "exportJobs": "Exporter les offres"
+  },
+  "JobsViewToggle": {
+    "tableView": "Vue tableau",
+    "cardView": "Vue cartes"
+  },
+  "Labels": {
+    "Dashboard": "Tableau de bord",
+    "Jobs": "Offres",
+    "Interviews": "Entretiens",
+    "Automations": "Automatisations",
+    "Tasks": "Tâches",
+    "Activities": "Activités",
+    "Questions": "Questions",
+    "Profile": "Profil",
+    "Library": "Bibliothèque",
+    "Developer Options": "Options développeur",
+    "New": "Nouvelle",
+    "Draft": "Brouillon",
+    "Applied": "Candidature envoyée",
+    "Interview": "Entretien",
+    "Offer": "Offre reçue",
+    "Offer Accepted": "Offre acceptée",
+    "Offer Declined": "Offre déclinée",
+    "Rejected": "Refusée",
+    "Expired": "Expirée",
+    "Archived": "Archivée",
+    "Withdrawn": "Retirée",
+    "Dismissed": "Écartée",
+    "Accepted": "Acceptée",
+    "1st Screening Interview": "1er entretien de présélection",
+    "2nd Technical Interview": "2e entretien technique",
+    "Final / Onsite Interview": "Entretien final / sur site",
+    "Scheduled": "Prévu",
+    "Passed": "Réussi",
+    "Failed": "Échoué",
+    "No-show": "Absent",
+    "Cancelled": "Annulé",
+    "Completed": "Terminé",
+    "Full-time": "Temps plein",
+    "Part-time": "Temps partiel",
+    "Contract": "CDD / mission",
+    "Remote": "Télétravail",
+    "Hybrid": "Hybride",
+    "Onsite": "Sur site",
+    "Company Career page": "Site carrières de l'entreprise",
+    "Other": "Autre",
+    "Recruiter": "Recruteur",
+    "Hiring Manager": "Manager recruteur",
+    "Interviewer": "Interlocuteur d'entretien",
+    "Referrer": "Coopteur",
+    "Reference": "Référence",
+    "In Progress": "En cours",
+    "Complete": "Terminée",
+    "Needs Attention": "À surveiller",
+    "Home country": "Pays de résidence",
+    "International": "International"
+  },
+  "LanguageSettings": {
+    "title": "Langue",
+    "description": "Langue de l'interface. Par défaut, celle de votre navigateur."
+  },
+  "LinkInterviewersDialog": {
+    "addAndLinkInterviewers": "Ajouter et lier des interlocuteurs",
+    "searchContactsByNameOr": "Chercher un contact par nom ou entreprise…",
+    "noContactsMatchThatSearch": "Aucun contact ne correspond.",
+    "add": "Ajouter {label}",
+    "add2": "Ajouter",
+    "addANewContact": "Ajouter un contact",
+    "fullName": "Nom complet",
+    "roleTitle": "Rôle / fonction",
+    "email": "E-mail",
+    "addContact": "Ajouter le contact",
+    "cancel": "Annuler"
+  },
+  "LogsTab": {
+    "automationLogs": "Journal de l'automatisation",
+    "all": "Tout",
+    "info": "Info",
+    "success": "Réussite",
+    "warning": "Avertissement",
+    "error": "Erreur",
+    "started": "Début :",
+    "completed": "• Fin :",
+    "clearLogs": "Effacer le journal ?",
+    "thisWillPermanentlyRemoveAll": "Toutes les lignes actuelles du journal seront supprimées définitivement.",
+    "cancel": "Annuler",
+    "clearLogs2": "Effacer le journal"
+  },
+  "MatchDetails": {
+    "scoredFromAnIncompleteJob": "Score calculé sur une annonce incomplète : relancez l'analyse après avoir ajouté l'annonce entière.",
+    "provisionalScore": "Score provisoire",
+    "thisMatchWasSavedBefore": "Cette analyse date d'avant la dernière mise à jour. Relancez-la pour avoir le détail complet.",
+    "matchedWithResume": "Comparée au CV :",
+    "model": "Modèle :"
+  },
+  "MatchJobButton": {
+    "theAssistantIsBusy": "L'assistant est occupé",
+    "match": "Analyser"
+  },
+  "MatchJobResult": {
+    "openTheJobYouWant": "Ouvrez d'abord l'offre à analyser : je note l'offre affichée.",
+    "couldnTRead": "Impossible de lire",
+    "couldnTMatch": "Impossible d'analyser",
+    "matchNotSaved": "Analyse non enregistrée : {saveError}"
+  },
+  "McpAccessSettings": {
+    "couldnTCopyToClipboard": "Impossible de copier. Copiez le texte à la main.",
+    "copyFailed": "Échec de la copie",
+    "tokenCreatedSaveItNow": "Jeton créé : notez-le maintenant",
+    "thisIsTheOnlyTime": "C'est la seule fois où le jeton complet s'affiche. Copiez-le avant de fermer.",
+    "yourToken": "Votre jeton",
+    "clientConfigSnippets": "Exemples de configuration",
+    "iSavedMyToken": "J'ai noté mon jeton",
+    "tokenRevoked": "Jeton révoqué",
+    "mcpEndpoint": "Adresse MCP",
+    "connectAiAgentsToJobsync": "Connectez des assistants IA à JobSync par le protocole MCP.",
+    "endpointUrl": "Adresse",
+    "personalAccessTokens": "Jetons d'accès personnels",
+    "tokensConnectMcpClientsThe": "Les jetons relient à JobSync les clients MCP, l'extension de navigateur et les autres intégrations.",
+    "generate": "Créer",
+    "loadingTokens": "Chargement des jetons…",
+    "noAccessTokensYetGenerate": "Pas encore de jeton. Créez-en un pour commencer.",
+    "created": "Créé",
+    "expires": "Expire",
+    "lastUsed": "Dernier usage",
+    "revokeToken": "Révoquer le jeton",
+    "revoke": "Révoquer « {name} » ?",
+    "anyAgentUsingThisToken": "Tout assistant qui utilise ce jeton perdra l'accès immédiatement. C'est irréversible.",
+    "cancel": "Annuler",
+    "revoke2": "Révoquer",
+    "generateAccessToken": "Créer un jeton d'accès",
+    "nameThisTokenAfterWhat": "Nommez le jeton d'après ce qui l'utilisera (ex. : Claude Desktop, extension de navigateur). Les offres ajoutées portent ce nom, sauf si l'intégration envoie le sien.",
+    "tokenName": "Nom du jeton",
+    "eGClaudeDesktop": "ex. : Claude Desktop",
+    "expiresIn": "Expire dans",
+    "days": "{d} jours"
+  },
+  "MyJobsTable": {
+    "companyLogo": "Logo",
+    "applied": "Candidature",
+    "title": "Intitulé",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "status": "Statut",
+    "match": "Correspondance",
+    "source": "Source",
+    "actions": "Actions",
+    "added": "Ajoutée",
+    "editJob": "Modifier l'offre",
+    "deleteJob": "Supprimer l'offre"
+  },
+  "NoResumesNotice": {
+    "youDonTHaveAny": "Vous n'avez pas encore de CV : créez-en un dans la page Profil."
+  },
+  "NotFound": {
+    "notFound": "Introuvable",
+    "thisPageDoesnTExist": "Cette page n'existe pas, ou l'élément a été supprimé.",
+    "backToDashboard": "Retour au tableau de bord"
+  },
+  "NoteCard": {
+    "edited": "(modifiée)",
+    "editNote": "Modifier la note",
+    "deleteNote": "Supprimer la note"
+  },
+  "NoteDialog": {
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "NotesCollapsibleSection": {
+    "noteDeletedSuccessfully": "Note supprimée",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "notes": "Notes",
+    "newNote": "Nouvelle note",
+    "noNotesYet": "Pas encore de note.",
+    "areYouSureYouWant": "Voulez-vous vraiment supprimer cette note ?",
+    "thisActionCannotBeUndone": "C'est irréversible.",
+    "delete": "Supprimer"
+  },
+  "NotesSection": {
+    "newNote": "Nouvelle note",
+    "noNotesYet": "Pas encore de note."
+  },
+  "NotificationBell": {
+    "notifications": "Notifications",
+    "markAllRead": "Tout marquer comme lu",
+    "clearAll": "Tout effacer",
+    "youReAllCaughtUp": "Vous êtes à jour.",
+    "viewAllNotifications": "Voir toutes les notifications",
+    "kept30Days": "Gardées 30 jours"
+  },
+  "NotificationRow": {
+    "unread": "Non lue"
+  },
+  "NotificationsContainer": {
+    "notifications": "Notifications",
+    "automationResultsAndJobBoard": "Résultats des automatisations et erreurs des sites d'offres des 30 derniers jours.",
+    "markAllRead": "Tout marquer comme lu",
+    "clearRead": "Effacer les lues",
+    "automation": "Automatisation",
+    "allAutomations": "Toutes les automatisations",
+    "noNotifications": "Aucune notification",
+    "automationResultsWillAppearHere": "Les résultats des automatisations apparaîtront ici après le prochain passage.",
+    "loadMore": "Voir plus",
+    "notificationsOlderThan30Days": "Les notifications de plus de 30 jours sont supprimées automatiquement."
+  },
+  "PdfExportDialog": {
+    "cancel": "Annuler",
+    "export": "Exporter"
+  },
+  "PdfPreviewPane": {
+    "preview": "Aperçu",
+    "fitWholePage": "Afficher la page entière",
+    "fitPage": "Page entière",
+    "fitPageWidth": "Ajuster à la largeur",
+    "fitWidth": "Largeur"
+  },
+  "PendingCardRow": {
+    "name": "Nom",
+    "headline": "Titre",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "title": "Intitulé",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "dates": "Dates",
+    "institution": "Établissement",
+    "degree": "Diplôme",
+    "field": "Domaine",
+    "issuer": "Organisme",
+    "issued": "Obtenue",
+    "expires": "Expire",
+    "url": "Lien",
+    "accept": "Accepter"
+  },
+  "PrerankBreakdown": {
+    "lexicalPreRank": "Pré-score par mots-clés",
+    "internalRelevanceScoreUsedTo": "Score interne qui choisit les offres à faire analyser par l'IA. Chaque mot trouvé pèse selon sa rareté sur le site. Ce n'est pas une analyse IA : comparez-le au % ci-dessus pour juger sa justesse.",
+    "location": "Lieu :"
+  },
+  "ProfileContainer": {
+    "profile": "Profil",
+    "documents": "documents",
+    "new": "Nouveau",
+    "addNewResume": "Ajouter un CV",
+    "addNewCoverLetter": "Ajouter une lettre de motivation"
+  },
+  "ProfileDropdown": {
+    "userMenu": "Menu du compte,",
+    "unreadNotifications": "Notifications non lues",
+    "updateAvailable": "Mise à jour disponible",
+    "settings": "Réglages",
+    "notifications": "Notifications",
+    "aiUsage": "Consommation IA",
+    "support": "Aide",
+    "wiki": "Wiki",
+    "logout": "Se déconnecter"
+  },
+  "PromptInput": {
+    "uploadFiles": "Joindre des fichiers"
+  },
+  "ProviderModelTable": {
+    "byProviderAndModel": "Par fournisseur et par modèle",
+    "perCallChatExcludesThe": "Par appel · l'assistant ne compte pas la relecture, l'analyse ou la lettre qu'il a lancée",
+    "providerModel": "Fournisseur / modèle",
+    "shareOfTokens": "Part des jetons",
+    "tokens": "Jetons",
+    "calls": "Appels",
+    "median": "Médiane",
+    "firstToken": "Premier jeton"
+  },
+  "QuestionCard": {
+    "editQuestion": "Modifier la question",
+    "deleteQuestion": "Supprimer la question",
+    "via": "via {createdVia}",
+    "asked": "Posée",
+    "deleteQuestion2": "Supprimer la question",
+    "areYouSureYouWant": "Voulez-vous vraiment supprimer cette question ? C'est irréversible.",
+    "cancel": "Annuler",
+    "delete": "Supprimer"
+  },
+  "QuestionForm": {
+    "question": "Question *",
+    "enterInterviewQuestion": "Saisissez la question d'entretien",
+    "skillTags": "Compétences",
+    "answer": "Réponse *",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "QuestionList": {
+    "noQuestionsFoundCreateYour": "Aucune question. Créez la première pour commencer."
+  },
+  "QuestionsContainer": {
+    "questions": "Questions",
+    "questions2": "questions",
+    "searchQuestions": "Rechercher des questions…",
+    "newQuestion": "Nouvelle question",
+    "prepQuestionsFor": "Questions à préparer pour",
+    "showAllQuestions": "Voir toutes les questions",
+    "loadMore": "Voir plus"
+  },
+  "QuestionsSidebar": {
+    "skillTags": "Compétences",
+    "all": "{totalQuestions} au total"
+  },
+  "RadialChartSvg": {
+    "score": "Score"
+  },
+  "RecentCallsTable": {
+    "recentCalls": "Appels récents",
+    "time": "Heure",
+    "feature": "Fonction",
+    "model": "Modèle",
+    "input": "Entrée",
+    "output": "Sortie",
+    "duration": "Durée",
+    "firstToken": "Premier jeton",
+    "status": "Statut"
+  },
+  "RecentCardToggle": {
+    "recent": "Récents : {value}",
+    "avatar": "Avatar",
+    "startActivity": "Démarrer l'activité"
+  },
+  "RecordsCount": {
+    "showing": "Affichage de",
+    "n1To": "1 à {count}",
+    "of": "sur"
+  },
+  "RegionSettings": {
+    "region": "Région",
+    "yourHomeCountrySplitsThe": "Votre pays de résidence sépare les offres entre la France et l'international (Filtre > Région). Une offre compte comme internationale quand son lieu cite un autre pays, par exemple « Montréal, Canada ». Une ville seule compte comme chez vous.",
+    "loadingSettings": "Chargement des réglages…",
+    "homeCountry": "Pays de résidence",
+    "notSet": "Non défini",
+    "save": "Enregistrer"
+  },
+  "ResumeContainer": {
+    "thisResumeIsNowYour": "Ce CV est maintenant votre CV par défaut.",
+    "aiReview": "Relecture IA"
+  },
+  "ResumeDialogs": {
+    "replaceExistingAttachment": "Remplacer la pièce jointe ?",
+    "thisResumeAlreadyHasA": "Ce CV a déjà un fichier joint. Voulez-vous le remplacer par le PDF exporté ?",
+    "cancel": "Annuler",
+    "downloadOnly": "Télécharger seulement",
+    "replaceAttachment": "Remplacer la pièce jointe",
+    "clearTheAssistantConversation": "Effacer la conversation de l'assistant ?",
+    "aJobIsWaitingFor": "Une offre attend votre validation dans l'assistant. Lancer une relecture efface la conversation, et cette offre ne sera pas enregistrée.",
+    "clearAndReview": "Effacer et relire",
+    "discardImport": "Abandonner l'import ?",
+    "thisWillDeleteThisResume": "Ce CV et son fichier seront supprimés. Les suggestions non enregistrées seront perdues.",
+    "discardImport2": "Abandonner l'import"
+  },
+  "ResumeHeader": {
+    "goBack": "Retour",
+    "default": "Par défaut",
+    "review": "Relire",
+    "exportToPdf": "Exporter en PDF",
+    "setAsDefault": "Définir par défaut"
+  },
+  "ResumeTable": {
+    "title": "Titre",
+    "type": "Type",
+    "created": "Créé",
+    "updated": "Modifié",
+    "jobs": "Offres",
+    "actions": "Actions",
+    "default": "Par défaut",
+    "toggleMenu": "Ouvrir le menu",
+    "editResumeTitle": "Renommer le CV",
+    "viewEditResume": "Voir / modifier le CV",
+    "createACopy": "Créer une copie",
+    "setAsDefault": "Définir par défaut",
+    "editCoverLetter": "Modifier la lettre",
+    "exportToPdf": "Exporter en PDF",
+    "delete": "Supprimer"
+  },
+  "ReviewDetails": {
+    "reviewedOn": "Relu le",
+    "via": "via"
+  },
+  "ReviewResumeResult": {
+    "couldnTReview": "Impossible de relire",
+    "reviewNotSaved": "Relecture non enregistrée : {saveError}"
+  },
+  "RunHistoryList": {
+    "runDeleted": "Passage supprimé",
+    "noRunsYet": "Aucun passage pour l'instant",
+    "runHistoryWillAppearHere": "L'historique apparaîtra après le premier passage de l'automatisation.",
+    "runHistory": "Historique des passages",
+    "runs": "passages",
+    "status": "Statut",
+    "started": "Début",
+    "duration": "Durée",
+    "searched": "Parcourues",
+    "new": "Nouvelles",
+    "processed": "Traitées",
+    "matched": "Retenues",
+    "saved": "Enregistrées",
+    "error": "Erreur",
+    "deleteRun": "Supprimer le passage"
+  },
+  "RunOptionsFields": {
+    "jobsAnalyzedPerRun": "Offres analysées par passage :",
+    "theNumberOfListingsThat": "Nombre d'annonces analysées en entier par l'IA à chaque passage. Plus c'est haut, plus la couverture est large, mais plus c'est lent et coûteux.",
+    "saveAdditionalRelevantListings": "Garder aussi les autres annonces pertinentes",
+    "whenOnListingsThatAre": "Activé, les annonces pertinentes hors du haut du classement sont aussi gardées, classées par mots-clés mais pas encore notées par l'IA. Vous pourrez les analyser plus tard depuis la liste des offres trouvées."
+  },
+  "SetGoalsDialog": {
+    "dailyGoals": "Objectifs du jour",
+    "appliesFromAndCarriesForward": "S'applique à partir de {monthName} et reste valable jusqu'à ce que vous le changiez. Les mois précédents gardent leurs objectifs.",
+    "cancel": "Annuler",
+    "saveGoals": "Enregistrer les objectifs"
+  },
+  "SigninForm": {
+    "email": "E-mail",
+    "idExampleCom": "vous@exemple.fr",
+    "password": "Mot de passe"
+  },
+  "SignupForm": {
+    "fullName": "Nom complet",
+    "yourName": "Votre nom",
+    "email": "E-mail",
+    "idExampleCom": "vous@exemple.fr",
+    "password": "Mot de passe"
+  },
+  "SkillsSectionCard": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteSkillsSection": "Supprimer la section compétences ?",
+    "thisWillRemoveTheEntire": "La section et toutes ses compétences seront retirées. Les compétences elles-mêmes ne sont pas supprimées.",
+    "cancel": "Annuler"
+  },
+  "SlowResponseWarning": {
+    "theModelIsTakingLonger": "Le modèle met plus de temps que d'habitude. Patientez, ou choisissez un modèle plus rapide dans les",
+    "settings": "Réglages",
+    "forQuickerResponses": "pour des réponses plus rapides."
+  },
+  "StageDetailPanel": {
+    "thisIsTheCurrentStage": "C'est l'étape en cours. La supprimer rend courante l'étape datée la plus avancée, et le statut de l'offre suit cette étape.",
+    "deletingItAlsoRemoves": "La supprimer retire aussi :",
+    "linked": "lié(s)",
+    "onThisStage": "sur cette étape",
+    "prep": "à préparer",
+    "onThisStageAndWhich": "sur cette étape, et lesquelles ont été posées",
+    "currentStage": "ÉTAPE EN COURS",
+    "overview": "Aperçu",
+    "interviewer": "Interlocuteur",
+    "prepList": "Questions à préparer",
+    "of": "{asked} sur {total}"
+  },
+  "StageHistoryList": {
+    "stageHistory": "HISTORIQUE DES ÉTAPES",
+    "currentStage": "Étape en cours",
+    "addStage": "Ajouter une étape"
+  },
+  "StageInterviewersTab": {
+    "interviewers": "INTERLOCUTEURS",
+    "addInterviewers": "Ajouter des interlocuteurs",
+    "noInterviewersLinkedYet": "Aucun interlocuteur lié."
+  },
+  "StageNotes": {
+    "notes": "NOTES",
+    "whatHappenedWhatToPrepare": "Ce qui s'est passé, quoi préparer la prochaine fois…",
+    "cancel": "Annuler",
+    "saveChanges": "Enregistrer"
+  },
+  "StageOverviewTab": {
+    "notSet": "Non défini",
+    "outcome": "RÉSULTAT",
+    "notRecorded": "Non indiqué",
+    "location": "LIEU",
+    "format": "FORMAT",
+    "duration": "DURÉE"
+  },
+  "StagePrepList": {
+    "checkOffAQuestionOnce": "Cochez une question quand on vous l'a vraiment posée.",
+    "addQuestions": "Ajouter des questions",
+    "noQuestionsOnThisPrep": "Pas encore de question à préparer.",
+    "noAnswerYet": "Pas encore de réponse",
+    "asked": "Posée"
+  },
+  "StaleSessionSignOut": {
+    "yourSessionIsNoLonger": "Votre session n'est plus valable. Déconnexion…"
+  },
+  "StatusSegment": {
+    "status": "Statut",
+    "selected": ", sélectionné"
+  },
+  "StepBasics": {
+    "automationName": "Nom de l'automatisation",
+    "eGFullStackJobs": "ex. : Chef de projet Lyon",
+    "aDescriptiveNameToIdentify": "Un nom parlant pour reconnaître cette automatisation",
+    "jobBoard": "Site d'offres",
+    "selectAJobBoard": "Choisir un site d'offres",
+    "greenhouseCompanyBoards": "Greenhouse (pages d'entreprises)",
+    "leverCompanyBoards": "Lever (pages d'entreprises)",
+    "ashbyCompanyBoards": "Ashby (pages d'entreprises)",
+    "trackSpecificCompaniesJobBoards": "Surveiller les offres d'entreprises précises"
+  },
+  "StepMatching": {
+    "matchThreshold": "Seuil de correspondance : {value} %",
+    "onlySaveListingsWhoseAi": "Ne garder que les annonces dont le score IA atteint ce seuil. Celles qui restent en dessous sont écartées : baissez-le pour en garder plus."
+  },
+  "StepResume": {
+    "resumeForMatching": "CV de référence",
+    "selectAResume": "Choisir un CV",
+    "jobsWillBeMatchedAgainst": "Les offres seront comparées à ce CV",
+    "noResumesFoundPleaseCreate": "Aucun CV. Créez d'abord dans votre profil un CV assez rempli.",
+    "aResumeNeedsAtLeast": "Un CV doit avoir au moins",
+    "sectionsAnAttachedFileDoes": "sections ; un fichier joint ne compte pas. Remplissez-le dans",
+    "profile": "Profil"
+  },
+  "StepReview": {
+    "name": "Nom",
+    "jobBoard": "Site d'offres",
+    "companies": "Entreprises",
+    "targetTitles": "Intitulés visés",
+    "locations": "Lieux",
+    "jobsAnalyzedPerRun": "Offres analysées par passage",
+    "saveAdditionalListings": "Garder les autres annonces",
+    "resume": "CV",
+    "matchThreshold": "Seuil de correspondance",
+    "schedule": "Horaire",
+    "dailyAt": "Chaque jour à"
+  },
+  "StepSchedule": {
+    "dailyRunTime": "Heure du passage quotidien",
+    "selectTime": "Choisir l'heure",
+    "inUse": "Déjà prise",
+    "theAutomationWillRunDaily": "L'automatisation tournera chaque jour à cette heure (fuseau du serveur)"
+  },
+  "StructureWithAiCard": {
+    "aFileIsAttachedStructure": "Un fichier est joint. Découpez-le en sections avec l'IA."
+  },
+  "SummarySectionCard": {
+    "edit": "Modifier"
+  },
+  "SupportDialog": {
+    "support": "Aide",
+    "isJobsyncHelpingYourSearch": "JobSync vous aide ? Donnez-lui une étoile",
+    "itTakesOneClickAnd": "Un clic suffit, et cela aide d'autres chercheurs d'emploi à le trouver.",
+    "version": "Version",
+    "isAvailable": "{latest} est disponible",
+    "copyright": "Droits",
+    "jobsyncAllRightsReserved": "© {currentYear} JobSync. Tous droits réservés."
+  },
+  "TagInput": {
+    "typeASkill": "Tapez une compétence…",
+    "noSkillsFound": "Aucune compétence trouvée.",
+    "create": "Créer « ",
+    "text": " »"
+  },
+  "TagsContainer": {
+    "skillsTags": "Compétences",
+    "skills": "compétences",
+    "searchSkills": "Rechercher des compétences…"
+  },
+  "TagsTable": {
+    "skillTagHasBeenDeleted": "Compétence supprimée",
+    "skillLabel": "Compétence",
+    "value": "Valeur",
+    "jobs": "Nb d'offres",
+    "questions": "Nb de questions",
+    "actions": "Actions",
+    "toggleMenu": "Ouvrir le menu",
+    "delete": "Supprimer"
+  },
+  "TargetingFields": {
+    "targetJobTitles": "Intitulés visés",
+    "eGFrontendEngineer": "ex. : chef de projet",
+    "optionalListingsWhoseTitleMatches": "Facultatif. Les annonces dont l'intitulé correspond passent devant.",
+    "keywordsSkills": "Mots-clés / compétences",
+    "eGReact": "ex. : gestion de projet",
+    "optionalMatchedAgainstTitleAnd": "Facultatif. Cherchés dans l'intitulé et la description.",
+    "addAtLeastOneTarget": "Ajoutez au moins un intitulé ou un mot-clé. Sans eux, rien ne permet de classer les offres, et l'automatisation n'en gardera aucune.",
+    "locations": "Lieux",
+    "eGCalgarySeattle": "ex. : Lyon, Genève",
+    "optionalUsedOnlyToFilter": "Facultatif. Sert seulement à filtrer quand l'option ci-dessous est active (n'entre pas dans le classement).",
+    "onlyShowJobsInThese": "Ne montrer que les offres dans ces lieux",
+    "whenOnJobsMatchingNone": "Activé, les offres hors de vos lieux sont écartées avant le classement. Les postes en télétravail passent toujours."
+  },
+  "TaskForm": {
+    "title": "Titre *",
+    "enterTaskTitle": "Saisissez le titre de la tâche",
+    "activityType": "Type d'activité",
+    "status": "Statut",
+    "taskStatus": "Statut de la tâche",
+    "priority": "Priorité : {priorityValue}",
+    "low0": "Basse (0)",
+    "high10": "Haute (10)",
+    "complete": "Avancement : {percentCompleteValue} %",
+    "dueDate": "Échéance",
+    "created": "Créée",
+    "updated": "Modifiée",
+    "description": "Description",
+    "cancel": "Annuler",
+    "saveStart": "Enregistrer et démarrer",
+    "save": "Enregistrer"
+  },
+  "TasksContainer": {
+    "noTasksFoundCreateYour": "Aucune tâche. Créez la première pour commencer."
+  },
+  "TasksSidebar": {
+    "activityTypes": "Types d'activité",
+    "all": "Toutes"
+  },
+  "TasksTable": {
+    "hasDescription": "A une description",
+    "toggleMenu": "Ouvrir le menu",
+    "actions": "Actions",
+    "editTask": "Modifier la tâche",
+    "changeStatus": "Changer le statut",
+    "startActivity": "Démarrer l'activité",
+    "delete": "Supprimer",
+    "complete": "Terminer",
+    "title": "Titre",
+    "typeProject": "Type (projet)",
+    "status": "Statut",
+    "priority": "Priorité",
+    "progress": "Avancement",
+    "noTasksFoundCreateYour": "Aucune tâche. Créez la première pour commencer."
+  },
+  "TasksToolbar": {
+    "tasks": "Tâches",
+    "tasks2": "tâches",
+    "searchTasks": "Rechercher des tâches…",
+    "filterTasks": "Filtrer les tâches",
+    "filterByStatus": "Filtrer par statut",
+    "groupBy": "Regrouper par",
+    "newTask": "Nouvelle tâche"
+  },
+  "TimePicker": {
+    "pickATime": "Choisir l'heure",
+    "hour": "Heure",
+    "minute": "Minute",
+    "amPm": "AM/PM"
+  },
+  "TiptapEditor": {
+    "codeBlock": "Bloc de code",
+    "enterHere": "saisissez ici…"
+  },
+  "UpdateStatusMenu": {
+    "updateStatus": "Changer le statut",
+    "changeStatus": "Changer le statut"
+  },
+  "UsageSummaryCards": {
+    "totalTokens": "Jetons au total",
+    "apiCalls": "Appels",
+    "aChatTurnCountsAs": "Un échange avec l'assistant compte pour un appel",
+    "medianResponseTime": "Temps de réponse médian",
+    "failedCalls": "Appels en échec"
+  },
+  "WatchMergeDialog": {
+    "linkThisBoard": "Lier ce site ?",
+    "youAlreadyTrack": "Vous suivez déjà",
+    "linkIts": ". Lier son site",
+    "board": "",
+    "toThatCompany": "à cette entreprise ?",
+    "cancel": "Annuler",
+    "linkBoard": "Lier le site"
+  },
+  "WeeklyBarChartToggle": {
+    "weekly": "{label} par semaine",
+    "hrs": "h"
+  }
+}

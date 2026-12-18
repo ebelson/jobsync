@@ -29,6 +29,7 @@ import {
   copyResume,
   getResumeCopyTitleSuggestion,
 } from "@/actions/profile.actions";
+import { useTranslations } from "next-intl";
 
 type CopyResumeDialogProps = {
   open: boolean;
@@ -43,6 +44,7 @@ function CopyResumeDialog({
   sourceDoc,
   onCopied,
 }: CopyResumeDialogProps) {
+  const t = useTranslations("CopyResumeDialog");
   const [isPending, startTransition] = useTransition();
   const [loadingTitle, setLoadingTitle] = useState(false);
 
@@ -109,11 +111,9 @@ function CopyResumeDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create a copy</DialogTitle>
+          <DialogTitle>{t("createACopy")}</DialogTitle>
           <DialogDescription>
-            Copies the sections and contact info of &quot;{sourceDoc?.title}
-            &quot;. The attachment is not copied.
-          </DialogDescription>
+            {t("copiesTheSectionsAndContact", { title: sourceDoc?.title ?? "" })}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form
@@ -128,7 +128,7 @@ function CopyResumeDialog({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Resume Title</FormLabel>
+                  <FormLabel>{t("resumeTitle")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -147,13 +147,13 @@ function CopyResumeDialog({
                 className="mt-2 md:mt-0"
                 onClick={() => setOpen(false)}
               >
-                Cancel
+                {t("cancel")}
               </Button>
               <Button
                 type="submit"
                 disabled={!isValid || isPending || loadingTitle}
               >
-                Create copy
+                {t("createCopy")}
                 {isPending && (
                   <Loader className="h-4 w-4 shrink-0 animate-spin" />
                 )}

@@ -17,6 +17,7 @@ import type {
 } from "@/models/interview.model";
 import type { JobStageTypeRef } from "@/models/jobStage.model";
 import type { JobStatus } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 export type InterviewsContainerProps = {
   rounds: InterviewFilterOption[];
@@ -31,6 +32,7 @@ function InterviewsContainer({
   stageTypes,
   jobStatuses,
 }: InterviewsContainerProps) {
+  const t = useTranslations("InterviewsContainer");
   const [searchTerm, setSearchTerm] = useState("");
   const [stageTypeId, setStageTypeId] = useState<string | undefined>(undefined);
   const [companyId, setCompanyId] = useState<string | undefined>(undefined);
@@ -56,12 +58,12 @@ function InterviewsContainer({
       <Card x-chunk="dashboard-interviews-chunk-0">
         <ResponsiveCardHeader>
           <div className="flex items-baseline gap-2">
-            <CardTitle>Interviews</CardTitle>
+            <CardTitle>{t("interviews")}</CardTitle>
             {!list.initialLoading && list.total > 0 && (
               <RecordsCount
                 count={list.interviews.length}
                 total={list.total}
-                label="interviews"
+                label={t("interviews2")}
               />
             )}
           </div>
@@ -77,7 +79,7 @@ function InterviewsContainer({
             <SearchInput
               value={searchTerm}
               onChange={setSearchTerm}
-              placeholder="Search interviews..."
+              placeholder={t("searchInterviews")}
             />
           </div>
         </ResponsiveCardHeader>

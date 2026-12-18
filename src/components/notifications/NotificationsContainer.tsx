@@ -27,6 +27,8 @@ import {
 import type { NotificationItem, NotificationTab } from "@/models/notification.model";
 import { NotificationRow } from "./NotificationRow";
 import { groupByDay, isErrorNotification } from "./notificationDisplay";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type Counts = Record<NotificationTab, number>;
 type PendingDelete = { kind: "clear" } | { kind: "delete"; id: string };
@@ -46,6 +48,7 @@ const TAB_IDS = TABS.map((t) => t.id);
 const ALL_AUTOMATIONS = "all";
 
 export function NotificationsContainer({ initial, automations }: NotificationsContainerProps) {
+  const tr = useTranslations("NotificationsContainer");
   const { refresh } = useNotifications();
   const [rawTab, setTab] = useTabQueryParam(TAB_IDS, "all");
   const tab = rawTab as NotificationTab;
@@ -151,19 +154,19 @@ export function NotificationsContainer({ initial, automations }: NotificationsCo
     <Card>
       <ResponsiveCardHeader>
         <div className="flex flex-col gap-1.5">
-          <CardTitle>Notifications</CardTitle>
+          <CardTitle>{tr("notifications")}</CardTitle>
           <CardDescription>
-            Automation results and job board errors from the last 30 days.
+            {tr("automationResultsAndJobBoard")}
           </CardDescription>
         </div>
         <div className="flex items-center gap-2 sm:ml-auto">
           <Button variant="outline" size="sm" className="gap-1.5" onClick={onMarkAll}>
             <CheckCheck className="h-4 w-4" />
-            Mark all read
+            {tr("markAllRead")}
           </Button>
           <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setPending({ kind: "clear" })}>
             <Trash2 className="h-4 w-4" />
-            Clear read
+            {tr("clearRead")}
           </Button>
         </div>
       </ResponsiveCardHeader>
@@ -184,7 +187,7 @@ export function NotificationsContainer({ initial, automations }: NotificationsCo
                     : "border-transparent font-medium text-muted-foreground",
                 )}
               >
-                {t.label}
+                <TL>{t.label}</TL>
                 <span
                   className={cn(
                     "rounded-full px-1.5 text-[11px] font-semibold",
@@ -199,13 +202,13 @@ export function NotificationsContainer({ initial, automations }: NotificationsCo
             ))}
           </div>
           <div className="flex items-center gap-2 pb-2">
-            <span className="text-sm text-muted-foreground">Automation</span>
+            <span className="text-sm text-muted-foreground">{tr("automation")}</span>
             <Select value={automationId ?? ALL_AUTOMATIONS} onValueChange={onAutomationChange}>
-              <SelectTrigger className="h-8 w-[200px]" aria-label="Automation">
+              <SelectTrigger className="h-8 w-[200px]" aria-label={tr("automation")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL_AUTOMATIONS}>All automations</SelectItem>
+                <SelectItem value={ALL_AUTOMATIONS}>{tr("allAutomations")}</SelectItem>
                 {automations.map((a) => (
                   <SelectItem key={a.id} value={a.id}>
                     {a.name}
@@ -218,16 +221,16 @@ export function NotificationsContainer({ initial, automations }: NotificationsCo
 
         {items.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-sm font-medium">No notifications</p>
+            <p className="text-sm font-medium">{tr("noNotifications")}</p>
             <p className="text-sm text-muted-foreground">
-              Automation results will appear here after the next run.
+              {tr("automationResultsWillAppearHere")}
             </p>
           </div>
         ) : (
           groups.map((g) => (
             <section key={g.label} className="pt-4">
               <h3 className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {g.label}
+                <TL>{g.label}</TL>
               </h3>
               <ul className="flex flex-col divide-y">
                 {g.items.map((item) => (
@@ -252,13 +255,13 @@ export function NotificationsContainer({ initial, automations }: NotificationsCo
               disabled={loading}
               onClick={() => query(tab, automationId, items.length)}
             >
-              Load more
+              {tr("loadMore")}
             </Button>
           </div>
         )}
 
         <p className="pt-6 text-center text-xs text-muted-foreground">
-          Notifications older than 30 days are removed automatically.
+          {tr("notificationsOlderThan30Days")}
         </p>
       </CardContent>
       <DeleteAlertDialog

@@ -6,6 +6,7 @@ import { BoardCell } from "@/components/admin/BoardCell";
 import { formatUrl } from "@/lib/utils";
 import type { Company } from "@/models/job.model";
 import { hostnameOf } from "./hostname";
+import { useTranslations } from "next-intl";
 
 type CompanySummaryCardProps = {
   company: Company;
@@ -44,14 +45,15 @@ export function CompanySummaryCard({
   appliedCount,
   contactsCount,
 }: CompanySummaryCardProps) {
+  const t = useTranslations("CompanySummaryCard");
   return (
     <Card data-testid="company-summary">
       <CardContent className="pt-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Fact label="Watchlist">
+          <Fact label={t("watchlist")}>
             {company.watched ? (
               <>
-                Watched
+                {t("watched")}
                 {company.watchedAt && (
                   <span className="block text-sm font-normal text-muted-foreground">
                     {formatDistanceToNow(new Date(company.watchedAt), {
@@ -64,27 +66,27 @@ export function CompanySummaryCard({
               "Not watched"
             )}
           </Fact>
-          <Fact label="Board">
+          <Fact label={t("board")}>
             <BoardCell company={company} />
           </Fact>
-          <Fact label="Industry">{company.industry || "—"}</Fact>
-          <Fact label="Size">{company.size || "—"}</Fact>
-          <Fact label="Website">
+          <Fact label={t("industry")}>{company.industry || "—"}</Fact>
+          <Fact label={t("size")}>{company.size || "—"}</Fact>
+          <Fact label={t("website")}>
             <HostLink url={company.websiteUrl} />
           </Fact>
-          <Fact label="Careers page">
+          <Fact label={t("careersPage")}>
             <HostLink url={company.careersUrl} />
           </Fact>
-          <Fact label="LinkedIn">
+          <Fact label={t("linkedin")}>
             <HostLink url={company.linkedinUrl} />
           </Fact>
-          <Fact label="Jobs">{jobsCount}</Fact>
-          <Fact label="Applied">{appliedCount}</Fact>
-          <Fact label="Contacts">{contactsCount}</Fact>
+          <Fact label={t("jobs")}>{jobsCount}</Fact>
+          <Fact label={t("applied")}>{appliedCount}</Fact>
+          <Fact label={t("contacts")}>{contactsCount}</Fact>
         </div>
         {company.notes && (
           <div className="mt-4 border-t pt-4" data-testid="company-notes">
-            <p className="text-sm text-muted-foreground">Notes</p>
+            <p className="text-sm text-muted-foreground">{t("notes")}</p>
             <p className="mt-1 text-sm whitespace-pre-wrap">{company.notes}</p>
           </div>
         )}

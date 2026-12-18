@@ -22,8 +22,10 @@ import {
   useCompanyScope,
 } from "./companies-container/useCompanyScope";
 import type { LeverCompany } from "@/models/automation.model";
+import { useTranslations } from "next-intl";
 
 function CompaniesContainer() {
+  const t = useTranslations("CompaniesContainer");
   const { scope, setScope } = useCompanyScope();
   const provider = boardProvider(scope);
   const [searchTerm, setSearchTerm] = useState("");
@@ -83,12 +85,12 @@ function CompaniesContainer() {
         <Card x-chunk="dashboard-06-chunk-0">
           <ResponsiveCardHeader>
             <div className="flex items-baseline gap-2">
-              <CardTitle>Companies</CardTitle>
+              <CardTitle>{t("companies")}</CardTitle>
               {!loading && shownCount > 0 && (
                 <RecordsCount
                   count={shownCount}
                   total={shownTotal}
-                  label="companies"
+                  label={t("companies2")}
                 />
               )}
             </div>
@@ -97,7 +99,7 @@ function CompaniesContainer() {
               <SearchInput
                 value={searchTerm}
                 onChange={setSearchTerm}
-                placeholder="Search companies..."
+                placeholder={t("searchCompanies")}
               />
               <AddCompany
                 editCompany={editCompany}

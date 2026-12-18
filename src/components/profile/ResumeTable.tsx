@@ -41,6 +41,7 @@ import {
   hasMinResumeSections,
   warnInsufficientResumeSections,
 } from "@/utils/resumeSections.utils";
+import { useTranslations } from "next-intl";
 
 type DocumentTableProps = {
   documents: ProfileDocument[];
@@ -61,6 +62,7 @@ function DocumentTable({
   reloadDocuments,
   defaultResumeId,
 }: DocumentTableProps) {
+  const t = useTranslations("ResumeTable");
   const [alertOpen, setAlertOpen] = useState(false);
   const [documentToDelete, setDocumentToDelete] = useState<ProfileDocument>();
   const [setDefaultConfirmOpen, setSetDefaultConfirmOpen] = useState(false);
@@ -146,16 +148,16 @@ function DocumentTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Title</TableHead>
-            <TableHead className="whitespace-nowrap">Type</TableHead>
-            <TableHead className="whitespace-nowrap">Created</TableHead>
+            <TableHead>{t("title")}</TableHead>
+            <TableHead className="whitespace-nowrap">{t("type")}</TableHead>
+            <TableHead className="whitespace-nowrap">{t("created")}</TableHead>
             <TableHead className="hidden md:table-cell whitespace-nowrap">
-              Updated
+              {t("updated")}
             </TableHead>
-            <TableHead>Jobs</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("jobs")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -179,7 +181,7 @@ function DocumentTable({
                       ) : null}
                       {doc.isDefault ? (
                         <Badge className="ml-2 border-transparent bg-green-600 text-white hover:bg-green-600/90">
-                          Default
+                          {t("default")}
                         </Badge>
                       ) : null}
                     </Link>
@@ -215,11 +217,11 @@ function DocumentTable({
                         data-testid="document-actions-menu-btn"
                       >
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       {isResume ? (
                         <>
                           <DropdownMenuItem
@@ -227,12 +229,12 @@ function DocumentTable({
                             onClick={() => editResume(doc)}
                           >
                             <Pencil className="mr-2 h-4 w-4" />
-                            Edit Resume Title
+                            {t("editResumeTitle")}
                           </DropdownMenuItem>
                           <Link href={`/dashboard/profile/resume/${doc.id}`}>
                             <DropdownMenuItem className="cursor-pointer">
                               <FilePenLine className="mr-2 h-4 w-4" />
-                              View/Edit Resume
+                              {t("viewEditResume")}
                             </DropdownMenuItem>
                           </Link>
                           <DropdownMenuItem
@@ -241,7 +243,7 @@ function DocumentTable({
                             data-testid="copy-resume-menu-item"
                           >
                             <Copy className="mr-2 h-4 w-4" />
-                            Create a copy
+                            {t("createACopy")}
                           </DropdownMenuItem>
                           {!doc.isDefault && (
                             <DropdownMenuItem
@@ -249,7 +251,7 @@ function DocumentTable({
                               onClick={() => onSetDefault(doc)}
                             >
                               <Star className="mr-2 h-4 w-4" />
-                              Set as default
+                              {t("setAsDefault")}
                             </DropdownMenuItem>
                           )}
                         </>
@@ -260,7 +262,7 @@ function DocumentTable({
                             onClick={() => editCoverLetter(doc)}
                           >
                             <Pencil className="mr-2 h-4 w-4" />
-                            Edit Cover Letter
+                            {t("editCoverLetter")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="cursor-pointer"
@@ -268,7 +270,7 @@ function DocumentTable({
                             data-testid="export-cover-letter-menu-item"
                           >
                             <FileDown className="mr-2 h-4 w-4" />
-                            Export to PDF
+                            {t("exportToPdf")}
                           </DropdownMenuItem>
                         </>
                       )}
@@ -277,7 +279,7 @@ function DocumentTable({
                         onClick={() => onDeleteDocument(doc)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

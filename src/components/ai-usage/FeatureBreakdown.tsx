@@ -1,16 +1,18 @@
 import { AI_USAGE_FEATURES, type AiUsageSummary } from "@/models/aiUsage.model";
 import { formatSeconds, formatTokens } from "./format";
+import { useTranslations } from "next-intl";
 
 export default function FeatureBreakdown({
   features,
 }: Pick<AiUsageSummary, "features">) {
+  const t = useTranslations("FeatureBreakdown");
   const maxTokens = Math.max(1, ...features.map((f) => f.tokens));
   return (
     <section className="overflow-hidden rounded-lg border">
       <div className="flex items-center justify-between border-b px-5 py-3.5">
-        <h2 className="text-[15px] font-semibold">By feature</h2>
+        <h2 className="text-[15px] font-semibold">{t("byFeature")}</h2>
         <span className="text-xs text-muted-foreground">
-          Tokens · Calls · Median
+          {t("tokensCallsMedian")}
         </span>
       </div>
       <div className="py-1.5">

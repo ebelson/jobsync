@@ -29,6 +29,8 @@ import { toastError } from "@/lib/toast";
 import { createActivityType } from "@/actions/activity.actions";
 import { createJobSource } from "@/actions/job.actions";
 import { createContactRole } from "@/actions/contactRole.actions";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface ComboboxProps {
   options: any[];
@@ -50,6 +52,7 @@ export function Combobox({
   onSearchChange,
   fullWidth,
 }: ComboboxProps) {
+  const t = useTranslations("ComboBox");
   // Placeholder text only; the accessible name comes from FormLabel/FormControl
   const displayName = label ?? field.name;
   const [newOption, setNewOption] = useState<string>("");
@@ -199,13 +202,13 @@ export function Combobox({
               {creatable ? (
                 <>
                   <CirclePlus className="h-4 w-4" />
-                  <p>Create: </p>
+                  <p>{t("create")} </p>
                   <p className="block max-w-48 truncate font-semibold text-primary">
                     {newOption}
                   </p>
                 </>
               ) : (
-                <p className="font-semibold text-primary">No source found!</p>
+                <p className="font-semibold text-primary">{t("noSourceFound")}</p>
               )}
             </CommandEmpty>
             <CommandGroup>
@@ -226,7 +229,7 @@ export function Combobox({
                       option.id === field.value ? "opacity-100" : "opacity-0"
                     )}
                   />
-                  {option.label}
+                  <TL>{option.label}</TL>
                 </CommandItem>
               ))}
             </CommandGroup>

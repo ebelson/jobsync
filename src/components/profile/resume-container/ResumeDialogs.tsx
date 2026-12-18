@@ -10,6 +10,7 @@ import {
   AlertDialogTitle,
 } from "../../ui/alert-dialog";
 import { Button } from "../../ui/button";
+import { useTranslations } from "next-intl";
 
 export function AttachPdfDialog({
   open,
@@ -22,23 +23,23 @@ export function AttachPdfDialog({
   onChoice: (choice: "replace" | "download-only") => void;
   onCancel: () => void;
 }) {
+  const t = useTranslations("ResumeDialogs");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Replace existing attachment?</AlertDialogTitle>
+          <AlertDialogTitle>{t("replaceExistingAttachment")}</AlertDialogTitle>
           <AlertDialogDescription>
-            This resume already has a file attached. Would you like to replace
-            it with the exported PDF?
+            {t("thisResumeAlreadyHasA")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel onClick={onCancel}>{t("cancel")}</AlertDialogCancel>
           <Button variant="outline" onClick={() => onChoice("download-only")}>
-            Download only
+            {t("downloadOnly")}
           </Button>
           <AlertDialogAction onClick={() => onChoice("replace")}>
-            Replace attachment
+            {t("replaceAttachment")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -55,20 +56,20 @@ export function ClearChatBeforeReviewDialog({
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
 }) {
+  const t = useTranslations("ResumeDialogs");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Clear the assistant conversation?</AlertDialogTitle>
+          <AlertDialogTitle>{t("clearTheAssistantConversation")}</AlertDialogTitle>
           <AlertDialogDescription>
-            A job is waiting for your approval in the assistant. Starting a
-            review clears the conversation, and that job will not be saved.
+            {t("aJobIsWaitingFor")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm}>
-            Clear and review
+            {t("clearAndReview")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -85,23 +86,23 @@ export function DiscardImportDialog({
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
 }) {
+  const t = useTranslations("ResumeDialogs");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Discard import?</AlertDialogTitle>
+          <AlertDialogTitle>{t("discardImport")}</AlertDialogTitle>
           <AlertDialogDescription>
-            This will delete this resume and its attached file. Unsaved
-            suggestions will be lost.
+            {t("thisWillDeleteThisResume")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction
             className="bg-destructive-bg text-destructive-foreground hover:bg-destructive-bg/90"
             onClick={onConfirm}
           >
-            Discard import
+            {t("discardImport2")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

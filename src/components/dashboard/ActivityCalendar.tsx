@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { useTranslations } from "next-intl";
 // make sure parent container have a defined height when using
 // responsive component, otherwise height will be 0 and
 // no chart will be rendered.
@@ -23,6 +24,7 @@ export default function ActivityCalendar({
   years: string[];
   dataByYear: Record<string, any[]>;
 }) {
+  const t = useTranslations("ActivityCalendar");
   const { resolvedTheme } = useTheme();
   const [year, setYear] = useState(years.at(-1));
   const borderColor = resolvedTheme === "light" ? "#ffffff" : "#0e1117";
@@ -34,10 +36,10 @@ export default function ActivityCalendar({
     <Card className="w-[100%]">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg text-green-700 dark:text-green-600">Activity Calendar</CardTitle>
+          <CardTitle className="text-lg text-green-700 dark:text-green-600">{t("activityCalendar")}</CardTitle>
           <Select value={year} onValueChange={setYear}>
-            <SelectTrigger className="w-[100px]" aria-label="Select year">
-              <SelectValue placeholder="Select year" />
+            <SelectTrigger className="w-[100px]" aria-label={t("selectYear")}>
+              <SelectValue placeholder={t("selectYear")} />
             </SelectTrigger>
             <SelectContent>
               {years.map((y) => (
@@ -76,8 +78,8 @@ export default function ActivityCalendar({
                 }}
               >
                 <div><strong>{format(parseISO(day.day), "EEE MMM d, yyyy")}</strong></div>
-                <div>{day.value} job{Number(day.value) === 1 ? "" : "s"} applied</div>
-                <div>{hours} hr{hours === 1 ? "" : "s"} activity</div>
+                <div>{day.value} {t("job")}{Number(day.value) === 1 ? "" : "s"} {t("applied")}</div>
+                <div>{hours} {t("hr")}{hours === 1 ? "" : "s"} {t("activity")}</div>
               </div>
             );
           }}

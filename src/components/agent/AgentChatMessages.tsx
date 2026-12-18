@@ -26,13 +26,15 @@ import {
   type AgentToolProgressData,
 } from "@/models/agent.model";
 import { AGENT_TOOL_META, isAgentToolName, type AgentToolName } from "@/lib/agent/registry";
+import { useTranslations } from "next-intl";
 
 function PasteChip({ data }: { data: AgentPastePartData }) {
+  const t = useTranslations("AgentChatMessages");
   const chars = data.chars.toLocaleString();
   return (
     <span className="inline-flex items-center gap-1.5 rounded-sm border bg-muted/30 px-2 py-1 text-xs text-muted-foreground">
       <FileTextIcon className="size-3" />
-      Pasted posting · {chars} chars{data.truncated ? " (truncated)" : ""}
+      {t("pastedPosting")} {chars} {t("chars")}{data.truncated ? " (truncated)" : ""}
     </span>
   );
 }
@@ -87,10 +89,11 @@ function pendingDirectTool(messages: UIMessage[], status: string): AgentToolName
 }
 
 function SelectedTool({ name }: { name: string }) {
+  const t = useTranslations("AgentChatMessages");
   return (
     <p className="flex items-center gap-2 text-xs text-muted-foreground">
       <WrenchIcon aria-hidden="true" className="size-3.5" />
-      Selected tool <code>{name}</code>
+      {t("selectedTool")} <code>{name}</code>
     </p>
   );
 }
@@ -106,6 +109,7 @@ function toolProgress(message: UIMessage): Map<string, AgentToolProgressData> {
 }
 
 export function AgentChatMessages() {
+  const t = useTranslations("AgentChatMessages");
   const {
     messages,
     toolStreams,
@@ -199,7 +203,7 @@ export function AgentChatMessages() {
 
         {showContinue && (
           <div className="flex items-center gap-2 rounded-md border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-            <span className="flex-1">This reply was interrupted.</span>
+            <span className="flex-1">{t("thisReplyWasInterrupted")}</span>
             {/* Offered, never automatic — the user closed the panel, and
                 silently restarting a 30–60s local generation on reopen undoes
                 their own action. */}
@@ -209,10 +213,10 @@ export function AgentChatMessages() {
               type="button"
               variant="outline"
             >
-              Continue
+              {t("continue")}
             </Button>
             <Button
-              aria-label="Dismiss"
+              aria-label={t("dismiss")}
               className="size-6 shrink-0"
               onClick={dismiss}
               size="icon"
@@ -229,9 +233,9 @@ export function AgentChatMessages() {
             <SelectedTool name={directTool} />
             <AgentStatusRow label={AGENT_TOOL_META[directTool].runningLabel} />
           </div>
-        ) : thinking && <AgentStatusRow label="Thinking…" />}
+        ) : thinking && <AgentStatusRow label={t("thinking")} />}
       </ConversationContent>
-      <ConversationScrollButton aria-label="Scroll to bottom" />
+      <ConversationScrollButton aria-label={t("scrollToBottom")} />
     </Conversation>
   );
 }

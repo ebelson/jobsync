@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { AgentAddQuestionResult, AgentQuestionPasteCut } from "@/models/agent.model";
 import type { SaveQuestionResult } from "@/models/question.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type Status = SaveQuestionResult["status"];
 type ItemOf<S extends Status> = Extract<SaveQuestionResult, { status: S }>;
@@ -33,7 +35,7 @@ function SavedItem({ item }: { item: ItemOf<"saved"> }) {
       {item.tags.length > 0 && (
         <span className="mt-0.5 flex flex-wrap gap-1">
           {item.tags.map((tag) => (
-            <Badge key={tag.id} variant="outline">{tag.label}</Badge>
+            <Badge key={tag.id} variant="outline"><TL>{tag.label}</TL></Badge>
           ))}
         </span>
       )}
@@ -52,6 +54,7 @@ function PasteNotice({ paste }: { paste: AgentQuestionPasteCut }) {
 }
 
 export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }) {
+  const t = useTranslations("AddQuestionResult");
   if (output.error) {
     return (
       <div className="text-sm">
@@ -71,12 +74,12 @@ export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }
   return (
     <div className="text-sm">
       {saved.length > 0 && (
-        <Group title="Saved">
+        <Group title={t("saved")}>
           {saved.map((item) => <SavedItem key={item.index} item={item} />)}
         </Group>
       )}
       {updated.length > 0 && (
-        <Group title="Updated">
+        <Group title={t("updated")}>
           {updated.map((item) => (
             <li key={item.index}>
               {storedQuestion(item)}{" "}
@@ -88,12 +91,12 @@ export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }
         </Group>
       )}
       {skipped.length > 0 && (
-        <Group title="Already in your bank">
+        <Group title={t("alreadyInYourBank")}>
           {skipped.map((item) => <li key={item.index}>{item.question}</li>)}
         </Group>
       )}
       {held.length > 0 && (
-        <Group title="Waiting on your reply">
+        <Group title={t("waitingOnYourReply")}>
           {held.map((item) => (
             <li key={item.index}>
               {item.question}
@@ -108,7 +111,7 @@ export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }
         </Group>
       )}
       {failed.length > 0 && (
-        <Group title="Not saved">
+        <Group title={t("notSaved")}>
           {failed.map((item) => (
             <li key={item.index}>
               {item.question}{" "}
@@ -119,7 +122,7 @@ export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }
       )}
       {repeats > 0 && (
         <p className="mt-2 text-xs text-muted-foreground">
-          {repeats} repeated {repeats === 1 ? "question" : "questions"} combined
+          {repeats} {t("repeated")} {repeats === 1 ? "question" : "questions"} {t("combined")}
         </p>
       )}
       {output.paste && <PasteNotice paste={output.paste} />}

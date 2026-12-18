@@ -39,6 +39,8 @@ import { setStageOutcome } from "@/actions/jobStage.actions";
 import { STAGE_OUTCOMES } from "@/lib/constants";
 import { toastActionResult } from "@/lib/toast";
 import type { InterviewRow as InterviewRowType } from "@/models/interview.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 const FORMAT_ICONS = { video: Video, phone: Phone, location: MapPin };
 
@@ -57,6 +59,7 @@ function InterviewRow({
   onEdit,
   onOutcomeSaved,
 }: InterviewRowProps) {
+  const t = useTranslations("InterviewRow");
   const when = whenParts(interview.occurredAt);
   const outcome = outcomeLabel(interview.occurredAt, interview.outcome);
   const FormatIcon = FORMAT_ICONS[formatIconKind(interview.format)];
@@ -102,7 +105,7 @@ function InterviewRow({
             {title}
           </Link>
           <div className="truncate text-xs text-muted-foreground">
-            {interview.Job.Company.label}
+            <TL>{interview.Job.Company.label}</TL>
           </div>
         </TableCell>
         <TableCell>
@@ -139,14 +142,14 @@ function InterviewRow({
             <DropdownMenuTrigger asChild>
               <Button aria-haspopup="true" size="icon" variant="ghost">
                 <MoreVertical className="h-4 w-4" />
-                <span className="sr-only">Toggle menu</span>
+                <span className="sr-only">{t("toggleMenu")}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger className="cursor-pointer">
-                  Set outcome
+                  {t("setOutcome")}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                   {STAGE_OUTCOMES.map((option) => (
@@ -155,7 +158,7 @@ function InterviewRow({
                       className="cursor-pointer"
                       onClick={() => saveOutcome(option.value)}
                     >
-                      {option.label}
+                      <TL>{option.label}</TL>
                     </DropdownMenuItem>
                   ))}
                   {interview.outcome && (
@@ -163,21 +166,21 @@ function InterviewRow({
                       className="cursor-pointer"
                       onClick={() => saveOutcome(null)}
                     >
-                      Clear outcome
+                      {t("clearOutcome")}
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
               <DropdownMenuItem className="cursor-pointer" onClick={onEdit}>
                 <Pencil className="mr-2 h-4 w-4" />
-                Edit round
+                {t("editRound")}
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
                 <Link
                   href={`/dashboard/myjobs/${interview.Job.id}?tab=timeline`}
                 >
                   <ExternalLink className="mr-2 h-4 w-4" />
-                  Open job timeline
+                  {t("openJobTimeline")}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -191,12 +194,10 @@ function InterviewRow({
               <div className="space-y-4">
                 <div>
                   <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Interviewers ({interview.interviewers.length})
-                  </div>
+                    {t("interviewers", { itemsCount: interview.interviewers.length })}</div>
                   {interview.interviewers.length === 0 ? (
                     <p className="mt-1 text-muted-foreground">
-                      Nobody linked yet — link interviewers on the job&apos;s
-                      Timeline tab.
+                      {t("nobodyLinkedYetLinkInterviewers")}
                     </p>
                   ) : (
                     <ul className="mt-2 space-y-2">
@@ -227,7 +228,7 @@ function InterviewRow({
                 {interview.notes && (
                   <div>
                     <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      Notes
+                      {t("notes")}
                     </div>
                     <p className="mt-1 whitespace-pre-wrap text-muted-foreground">
                       {interview.notes}
@@ -238,20 +239,20 @@ function InterviewRow({
               <div>
                 <div className="flex items-baseline gap-3">
                   <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Prep questions ({prepSummary(interview.prepQuestions)})
+                    {t("prepQuestions")}{prepSummary(interview.prepQuestions)})
                   </div>
                   {interview.prepQuestions.length > 0 && (
                     <Link
                       href={`/dashboard/questions?stage=${interview.id}`}
                       className="whitespace-nowrap text-xs text-primary underline-offset-4 hover:underline"
                     >
-                      View answers
+                      {t("viewAnswers")}
                     </Link>
                   )}
                 </div>
                 {interview.prepQuestions.length === 0 ? (
                   <p className="mt-1 text-muted-foreground">
-                    No prep list yet — build one on the job&apos;s Timeline tab.
+                    {t("noPrepListYetBuild")}
                   </p>
                 ) : (
                   <ul className="mt-2 space-y-2">

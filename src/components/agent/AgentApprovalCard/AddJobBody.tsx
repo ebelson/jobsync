@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { classifyDescriptionCompleteness } from "@/lib/jobs/descriptionCompleteness";
 import { decodeHtml } from "@/lib/scraper/html";
+import { useTranslations } from "next-intl";
 
 function Row({ label, value }: { label: string; value?: string }) {
   if (!value) return null;
@@ -31,6 +32,7 @@ export function AddJobBody({
   input: Record<string, unknown>;
   pastedText?: string;
 }) {
+  const t = useTranslations("AddJobBody");
   const description = pastedText ?? text(input.jobDescription);
   const source = pastedText ? "pasted verbatim" : "model-supplied";
   const completeness = description
@@ -40,19 +42,18 @@ export function AddJobBody({
 
   return (
     <div>
-      <Row label="Company" value={entityName(input.company)} />
-      <Row label="Job title" value={entityName(input.jobTitle)} />
-      <Row label="Location" value={entityName(input.location)} />
-      <Row label="Source" value={entityName(input.source)} />
-      <Row label="URL" value={text(input.jobUrl)} />
-      <Row label="Salary" value={text(input.salaryRange)} />
-      <Row label="Tags" value={tags} />
+      <Row label={t("company")} value={entityName(input.company)} />
+      <Row label={t("jobTitle")} value={entityName(input.jobTitle)} />
+      <Row label={t("location")} value={entityName(input.location)} />
+      <Row label={t("source")} value={entityName(input.source)} />
+      <Row label={t("url")} value={text(input.jobUrl)} />
+      <Row label={t("salary")} value={text(input.salaryRange)} />
+      <Row label={t("tags")} value={tags} />
       {description ? (
         <div className="mt-2 rounded-sm border bg-muted/20 p-2">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>
-              Description · {source} · {description.length} chars
-            </span>
+              {t("descriptionChars", { source: source, descriptionCount: description.length })}</span>
             {completeness && <Badge variant="outline">{completeness}</Badge>}
           </div>
           {/* Collapsed to ~200 chars: this is verbatim third-party content
@@ -64,7 +65,7 @@ export function AddJobBody({
         </div>
       ) : (
         <p className="mt-2 text-xs text-muted-foreground">
-          No description — the assistant will ask for one.
+          {t("noDescriptionTheAssistantWill")}
         </p>
       )}
     </div>

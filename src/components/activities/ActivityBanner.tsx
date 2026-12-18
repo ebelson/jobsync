@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { cn, formatElapsedTime } from "@/lib/utils";
 import React from "react";
+import { useTranslations } from "next-intl";
 
 type BannerVariant = "success" | "warning" | "error" | "info";
 
@@ -55,6 +56,7 @@ export function ActivityBanner({
   elapsedTime,
   className,
 }: BannerProps) {
+  const t = useTranslations("ActivityBanner");
   return (
     <div
       className={cn(
@@ -79,8 +81,8 @@ export function ActivityBanner({
 
       {onStartBreak && (
         <button
-          title="Take a break"
-          aria-label="Take a break"
+          title={t("takeABreak")}
+          aria-label={t("takeABreak")}
           type="button"
           className={cn(
             "shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md p-1.5 opacity-70 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 lg:px-2.5 lg:py-1",
@@ -89,13 +91,13 @@ export function ActivityBanner({
           onClick={onStartBreak}
         >
           <Coffee className="size-5 text-amber-600 dark:text-amber-400" />
-          <span className="hidden lg:inline">Break</span>
+          <span className="hidden lg:inline">{t("break")}</span>
         </button>
       )}
 
       <button
-        title="Stop Activity"
-        aria-label="Stop Activity"
+        title={t("stopActivity")}
+        aria-label={t("stopActivity")}
         type="button"
         className={cn(
           "shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md p-1.5 opacity-70 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 lg:px-2.5 lg:py-1",
@@ -104,7 +106,7 @@ export function ActivityBanner({
         onClick={() => onStopActivity(false)}
       >
         <CircleStop className="size-5 text-red-500 dark:text-red-400" />
-        <span className="hidden lg:inline">Stop Activity</span>
+        <span className="hidden lg:inline">{t("stopActivity")}</span>
       </button>
     </div>
   );

@@ -18,6 +18,7 @@ import { useActivitySwitchConfirm } from "@/hooks/useActivitySwitchConfirm";
 import { useTasksList } from "./tasks-container/useTasksList";
 import { useAutoOpenAddTaskDialog } from "./tasks-container/useAutoOpenAddTaskDialog";
 import { TasksToolbar } from "./tasks-container/TasksToolbar";
+import { useTranslations } from "next-intl";
 
 type TasksContainerProps = {
   activityTypes: ActivityType[];
@@ -30,6 +31,7 @@ function TasksContainer({
   filterKey,
   onTasksChanged,
 }: TasksContainerProps) {
+  const t = useTranslations("TasksContainer");
   const { refreshCurrentActivity } = useActivity();
   const { requestStart, confirmDialog } = useActivitySwitchConfirm();
   const [editTask, setEditTask] = useState<Task | null>(null);
@@ -122,7 +124,7 @@ function TasksContainer({
           )}
           {!initialLoading && tasks.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
-              No tasks found. Create your first task to get started.
+              {t("noTasksFoundCreateYour")}
             </div>
           )}
           {tasks.length < totalTasks && (

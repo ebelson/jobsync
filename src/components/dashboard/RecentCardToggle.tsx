@@ -14,6 +14,8 @@ import { JobResponse } from "@/models/job.model";
 import { CirclePlay } from "lucide-react";
 import { format } from "date-fns";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type RecentActivity = {
   id: string;
@@ -72,6 +74,7 @@ export default function RecentCardToggle({
   jobs,
   activities,
 }: RecentCardToggleProps) {
+  const t = useTranslations("RecentCardToggle");
   const [activeIndex, selectTab] = usePersistedTabIndex(
     APP_CONSTANTS.DASHBOARD_RECENT_CARD_STORAGE_KEY,
     tabs,
@@ -84,8 +87,7 @@ export default function RecentCardToggle({
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-lg text-green-700 dark:text-green-600 min-w-0 truncate">
-            Recent {tabs[activeIndex]}
-          </CardTitle>
+            {t("recent", { value: tabs[activeIndex] })}</CardTitle>
           <div
             className="flex shrink-0 rounded-md border text-xs"
             data-testid="recent-card-toggle-group"
@@ -128,17 +130,17 @@ export default function RecentCardToggle({
                     <Avatar className="hidden h-8 w-8 sm:flex">
                       <AvatarImage
                         src={job.Company?.logoUrl || "/images/jobsync-logo.svg"}
-                        alt="Avatar"
+                        alt={t("avatar")}
                       />
-                      <AvatarFallback>JS</AvatarFallback>
+                      <AvatarFallback>{t("js")}</AvatarFallback>
                     </Avatar>
                     <Link href={`/dashboard/myjobs/${job?.id}`} className="min-w-0">
                       <div className="grid gap-1">
                         <p className="text-sm font-medium leading-none truncate">
-                          {job.JobTitle?.label}
+                          <TL>{job.JobTitle?.label}</TL>
                         </p>
                         <p className="text-sm text-muted-foreground truncate">
-                          {job.Company?.label}
+                          <TL>{job.Company?.label}</TL>
                           {job.Location?.label ? ` · ${job.Location.label}` : ""}
                         </p>
                       </div>
@@ -174,7 +176,7 @@ export default function RecentCardToggle({
                       className="relative flex items-center gap-2"
                     >
                       <Button
-                        title="Start Activity"
+                        title={t("startActivity")}
                         data-testid="recent-activity-start-btn"
                         size="icon"
                         variant="ghost"

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuestionTagBadge } from "@/components/questions/QuestionTagBadge";
+import { useTranslations } from "next-intl";
 
 type TagWithCount = {
   id: string;
@@ -24,6 +25,7 @@ function QuestionsSidebar({
   selectedFilter,
   onFilterChange,
 }: QuestionsSidebarProps) {
+  const t = useTranslations("QuestionsSidebar");
   const [collapsed, setCollapsed] = useState(false);
   const sortedTags = [...tags].sort(
     (a, b) => b.questionCount - a.questionCount,
@@ -50,15 +52,14 @@ function QuestionsSidebar({
 
       {!collapsed && (
         <>
-          <h3 className="font-semibold mb-4 text-sm">Skill Tags</h3>
+          <h3 className="font-semibold mb-4 text-sm">{t("skillTags")}</h3>
           <div className="flex flex-wrap gap-1.5">
             <button onClick={() => onFilterChange(undefined)}>
               <QuestionTagBadge
                 variant={!selectedFilter ? "default" : "secondary"}
                 className="cursor-pointer"
               >
-                {totalQuestions} All
-              </QuestionTagBadge>
+                {t("all", { totalQuestions: totalQuestions })}</QuestionTagBadge>
             </button>
             {sortedTags.map((tag) => (
               <button

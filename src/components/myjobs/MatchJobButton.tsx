@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
+import { useTranslations } from "next-intl";
 
 // Shown in place of the score when a job has none. The match flag is read by
 // useAutoMatch on the details page, which fires the AI match on arrival.
 export function MatchJobButton({ jobId }: { jobId: string }) {
+  const t = useTranslations("MatchJobButton");
   const { busy } = useAgentChat();
 
   // One shared conversation: a second match would clear the running one, so
@@ -18,10 +20,10 @@ export function MatchJobButton({ jobId }: { jobId: string }) {
         variant="outline"
         className="shrink-0"
         disabled
-        title="The assistant is busy"
+        title={t("theAssistantIsBusy")}
       >
         <Sparkles className="h-3.5 w-3.5 mr-1" />
-        Match
+        {t("match")}
       </Button>
     );
   }
@@ -30,7 +32,7 @@ export function MatchJobButton({ jobId }: { jobId: string }) {
     <Button asChild size="sm" variant="outline" className="shrink-0">
       <Link href={`/dashboard/myjobs/${jobId}?tab=match&match=1`}>
         <Sparkles className="h-3.5 w-3.5 mr-1" />
-        Match
+        {t("match")}
       </Link>
     </Button>
   );

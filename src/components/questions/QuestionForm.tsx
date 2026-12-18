@@ -30,6 +30,7 @@ import {
 import { Input } from "../ui/input";
 import TiptapEditor from "../TiptapEditor";
 import { TagInput } from "../myjobs/TagInput";
+import { useTranslations } from "next-intl";
 
 type QuestionFormProps = {
   availableTags: Tag[];
@@ -48,6 +49,7 @@ export function QuestionForm({
   dialogOpen,
   setDialogOpen,
 }: QuestionFormProps) {
+  const tr = useTranslations("QuestionForm");
   const [isPending, startTransition] = useTransition();
   const [localAvailableTags, setLocalAvailableTags] =
     useState<Tag[]>(availableTags);
@@ -146,9 +148,9 @@ export function QuestionForm({
                 name="question"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Question *</FormLabel>
+                    <FormLabel>{tr("question")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter interview question" {...field} />
+                      <Input placeholder={tr("enterInterviewQuestion")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -160,7 +162,7 @@ export function QuestionForm({
                 name="tagIds"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Skill Tags</FormLabel>
+                    <FormLabel>{tr("skillTags")}</FormLabel>
                     <FormControl>
                       <TagInput
                         availableTags={localAvailableTags}
@@ -178,7 +180,7 @@ export function QuestionForm({
                 name="answer"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Answer *</FormLabel>
+                    <FormLabel>{tr("answer")}</FormLabel>
                     <FormControl>
                       <TiptapEditor field={field} codeBlocks />
                     </FormControl>
@@ -194,10 +196,10 @@ export function QuestionForm({
                   className="mt-2 md:mt-0"
                   onClick={closeDialog}
                 >
-                  Cancel
+                  {tr("cancel")}
                 </Button>
                 <Button type="submit">
-                  Save
+                  {tr("save")}
                   {isPending && (
                     <Loader className="h-4 w-4 shrink-0 spinner ml-2" />
                   )}

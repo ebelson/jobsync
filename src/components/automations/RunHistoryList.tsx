@@ -38,6 +38,7 @@ import type { AutomationRun, FunnelStage } from "@/models/automation.model";
 import { DeleteAlertDialog } from "@/components/DeleteAlertDialog";
 import { deleteAutomationRun } from "@/actions/automation.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 interface RunHistoryListProps {
   runs: AutomationRun[];
@@ -109,6 +110,7 @@ export function RunHistoryList({
   onLoadMore,
   onDelete,
 }: RunHistoryListProps) {
+  const t = useTranslations("RunHistoryList");
   const [deleteRunId, setDeleteRunId] = useState<string | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -139,7 +141,7 @@ export function RunHistoryList({
     const result = await deleteAutomationRun(deleteRunId);
     setDeleteRunId(null);
     if (result.success) {
-      toastSuccess("Run deleted");
+      toastSuccess(t("runDeleted"));
       onDelete?.();
     } else {
       toastError(result.message);
@@ -151,9 +153,9 @@ export function RunHistoryList({
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-12">
           <History className="h-12 w-12 text-muted-foreground mb-4" />
-          <h3 className="text-lg font-medium">No runs yet</h3>
+          <h3 className="text-lg font-medium">{t("noRunsYet")}</h3>
           <p className="text-muted-foreground text-center mt-2">
-            Run history will appear here once the automation runs.
+            {t("runHistoryWillAppearHere")}
           </p>
         </CardContent>
       </Card>
@@ -164,24 +166,24 @@ export function RunHistoryList({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Run History</CardTitle>
+          <CardTitle>{t("runHistory")}</CardTitle>
           {totalRuns > 0 && (
-            <RecordsCount count={runs.length} total={totalRuns} label="runs" />
+            <RecordsCount count={runs.length} total={totalRuns} label={t("runs")} />
           )}
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Status</TableHead>
-                <TableHead>Started</TableHead>
-                <TableHead>Duration</TableHead>
-                <TableHead className="text-center">Searched</TableHead>
-                <TableHead className="text-center">New</TableHead>
-                <TableHead className="text-center">Processed</TableHead>
-                <TableHead className="text-center">Matched</TableHead>
-                <TableHead className="text-center">Saved</TableHead>
-                <TableHead>Error</TableHead>
+                <TableHead>{t("status")}</TableHead>
+                <TableHead>{t("started")}</TableHead>
+                <TableHead>{t("duration")}</TableHead>
+                <TableHead className="text-center">{t("searched")}</TableHead>
+                <TableHead className="text-center">{t("new")}</TableHead>
+                <TableHead className="text-center">{t("processed")}</TableHead>
+                <TableHead className="text-center">{t("matched")}</TableHead>
+                <TableHead className="text-center">{t("saved")}</TableHead>
+                <TableHead>{t("error")}</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
@@ -245,7 +247,7 @@ export function RunHistoryList({
                         <Button
                           variant="ghost"
                           size="icon"
-                          aria-label="Delete run"
+                          aria-label={t("deleteRun")}
                           onClick={() => setDeleteRunId(run.id)}
                         >
                           <Trash2 className="h-4 w-4 text-muted-foreground" />

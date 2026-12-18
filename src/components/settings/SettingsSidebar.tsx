@@ -3,6 +3,7 @@
 import { Bot, Database, Globe, Key, Palette, Plug } from "lucide-react";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import { TL } from "@/components/TL";
 
 export type SettingsSection = "ai-provider" | "api-keys" | "appearance" | "region" | "mcp-access" | "data";
 
@@ -48,7 +49,7 @@ export default function SettingsSidebar({
             onClick={() => onSectionChange(section.id)}
           >
             <Icon className="h-4 w-4" />
-            <span className="hidden sm:inline">{section.label}</span>
+            <span className="hidden sm:inline"><TL>{section.label}</TL></span>
           </Button>
         );
       })}

@@ -18,8 +18,10 @@ import { useRouter } from "next/navigation";
 import { SigninFormSchema } from "@/models/signinForm.schema";
 import Loading from "../Loading";
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 function SigninForm() {
+  const t = useTranslations("SigninForm");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof SigninFormSchema>>({
@@ -65,13 +67,13 @@ function SigninForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel htmlFor="email">Email</FormLabel>
+                    <FormLabel htmlFor="email">{t("email")}</FormLabel>
                     <FormControl>
                       <Input
                         id="email"
                         type="email"
                         autoComplete="email"
-                        placeholder="id@example.com"
+                        placeholder={t("idExampleCom")}
                         {...field}
                       />
                     </FormControl>
@@ -86,7 +88,7 @@ function SigninForm() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel htmlFor="password">Password</FormLabel>
+                    <FormLabel htmlFor="password">{t("password")}</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input

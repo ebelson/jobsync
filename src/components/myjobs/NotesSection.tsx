@@ -8,6 +8,7 @@ import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { Button } from "../ui/button";
 import { PlusCircle } from "lucide-react";
 import { toastActionResult } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 type NotesSectionProps = {
   jobId: string;
@@ -20,6 +21,7 @@ export function NotesSection({
   openTrigger,
   onCountChange,
 }: NotesSectionProps) {
+  const t = useTranslations("NotesSection");
   const [notes, setNotes] = useState<NoteResponse[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editNote, setEditNote] = useState<NoteResponse | null>(null);
@@ -99,12 +101,12 @@ export function NotesSection({
             onClick={handleAddNote}
           >
             <PlusCircle className="h-3.5 w-3.5" />
-            New Note
+            {t("newNote")}
           </Button>
         </div>
         <div className="mt-3 space-y-3">
           {notes.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No notes yet.</p>
+            <p className="text-sm text-muted-foreground">{t("noNotesYet")}</p>
           ) : (
             notes.map((note) => (
               <NoteCard

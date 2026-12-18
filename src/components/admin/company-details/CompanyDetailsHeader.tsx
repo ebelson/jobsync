@@ -23,6 +23,8 @@ import { formatUrl } from "@/lib/utils";
 import type { Company } from "@/models/job.model";
 import type { LeverHost } from "@/models/automation.model";
 import { hostnameOf } from "./hostname";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type CompanyDetailsHeaderProps = {
   company: Company;
@@ -39,6 +41,7 @@ export function CompanyDetailsHeader({
   onEdit,
   onDelete,
 }: CompanyDetailsHeaderProps) {
+  const t = useTranslations("CompanyDetailsHeader");
   const subtitle = [company.industry, hostnameOf(company.websiteUrl)]
     .filter(Boolean)
     .join(" · ");
@@ -63,8 +66,8 @@ export function CompanyDetailsHeader({
         <Button
           variant="ghost"
           size="icon"
-          title="Go Back"
-          aria-label="Back to Companies"
+          title={t("goBack")}
+          aria-label={t("backToCompanies")}
           onClick={onBack}
         >
           <ArrowLeft className="h-4 w-4" />
@@ -74,7 +77,7 @@ export function CompanyDetailsHeader({
           className="h-8 w-8 min-w-8"
         />
         <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-semibold">{company.label}</h1>
+          <h1 className="text-lg font-semibold"><TL>{company.label}</TL></h1>
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
@@ -92,7 +95,7 @@ export function CompanyDetailsHeader({
         <Button variant="outline" className="cursor-pointer" onClick={onEdit}>
           <Pencil className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            Edit
+            {t("edit")}
           </span>
         </Button>
         <Button
@@ -102,7 +105,7 @@ export function CompanyDetailsHeader({
         >
           <Trash2 className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            Delete
+            {t("delete")}
           </span>
         </Button>
         {links.length > 0 && (
@@ -110,16 +113,16 @@ export function CompanyDetailsHeader({
             <DropdownMenuTrigger asChild>
               <Button aria-haspopup="true" size="icon" variant="ghost">
                 <MoreVertical className="h-4 w-4" />
-                <span className="sr-only">More links</span>
+                <span className="sr-only">{t("moreLinks")}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-[200px]">
-              <DropdownMenuLabel>Links</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("links")}</DropdownMenuLabel>
               {links.map((link) => (
                 <DropdownMenuItem key={link.label} className="cursor-pointer" asChild>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" />
-                    {link.label}
+                    <TL>{link.label}</TL>
                   </a>
                 </DropdownMenuItem>
               ))}

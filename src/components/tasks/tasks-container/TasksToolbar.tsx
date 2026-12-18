@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
 import { TaskGroupBy, TaskStatus, TASK_STATUSES } from "@/models/task.model";
+import { useTranslations } from "next-intl";
 
 const GROUP_BY_OPTIONS: Record<TaskGroupBy, string> = {
   none: "None",
@@ -51,22 +52,23 @@ export function TasksToolbar({
   onGroupByChange: (value: string) => void;
   onAddTask: () => void;
 }) {
+  const t = useTranslations("TasksToolbar");
   // Avoid hydration mismatch with Radix UI components
   const mounted = useHydrated();
 
   return (
     <ResponsiveCardHeader>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <CardTitle>Tasks</CardTitle>
+        <CardTitle>{t("tasks")}</CardTitle>
         {!initialLoading && totalTasks > 0 && (
-          <RecordsCount count={tasksCount} total={totalTasks} label="tasks" />
+          <RecordsCount count={tasksCount} total={totalTasks} label={t("tasks2")} />
         )}
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2 sm:ml-auto">
         <SearchInput
           value={searchTerm}
           onChange={onSearchTermChange}
-          placeholder="Search tasks..."
+          placeholder={t("searchTasks")}
         />
         {mounted ? (
           <DropdownMenu>
@@ -75,13 +77,13 @@ export function TasksToolbar({
                 variant="outline"
                 size="sm"
                 className="h-8 w-8 p-0"
-                aria-label="Filter tasks"
+                aria-label={t("filterTasks")}
               >
                 <SlidersHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("filterByStatus")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {(Object.keys(TASK_STATUSES) as TaskStatus[]).map((status) => (
                 <DropdownMenuCheckboxItem
@@ -93,7 +95,7 @@ export function TasksToolbar({
                 </DropdownMenuCheckboxItem>
               ))}
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Group by</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("groupBy")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={groupBy}
@@ -114,7 +116,7 @@ export function TasksToolbar({
             variant="outline"
             size="sm"
             className="h-8 w-8 p-0"
-            aria-label="Filter tasks"
+            aria-label={t("filterTasks")}
           >
             <SlidersHorizontal className="h-4 w-4" />
           </Button>
@@ -128,7 +130,7 @@ export function TasksToolbar({
         >
           <PlusCircle className="h-3.5 w-3.5" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            New Task
+            {t("newTask")}
           </span>
         </Button>
       </div>

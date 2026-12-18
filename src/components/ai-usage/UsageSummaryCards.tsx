@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { AiUsageSummary } from "@/models/aiUsage.model";
 import { formatChange, formatSeconds, formatTokens } from "./format";
+import { useTranslations } from "next-intl";
 
 function StatCard({
   label,
@@ -30,6 +31,7 @@ export default function UsageSummaryCards({
 }: Pick<AiUsageSummary, "totals" | "failuresByStatus" | "rangeDays"> & {
   onShowFailures: () => void;
 }) {
+  const t = useTranslations("UsageSummaryCards");
   const change = formatChange(totals.calls, totals.previousCalls);
   const errorRate =
     totals.calls === 0 ? 0 : (totals.failures / totals.calls) * 100;
@@ -37,14 +39,14 @@ export default function UsageSummaryCards({
   return (
     <div className="grid grid-cols-1 gap-4 @xl/ai-usage:grid-cols-2 @3xl/ai-usage:grid-cols-4">
       <StatCard
-        label="Total tokens"
+        label={t("totalTokens")}
         value={formatTokens(totals.inputTokens + totals.outputTokens)}
       >
         <div className="text-xs text-muted-foreground">
           {`${(totals.inputTokens / 1_000_000).toFixed(2)}M input · ${(totals.outputTokens / 1_000_000).toFixed(2)}M output`}
         </div>
       </StatCard>
-      <StatCard label="API calls" value={totals.calls.toLocaleString("en-US")}>
+      <StatCard label={t("apiCalls")} value={totals.calls.toLocaleString("en-US")}>
         {change && (
           <div
             className={cn(
@@ -58,11 +60,11 @@ export default function UsageSummaryCards({
           </div>
         )}
         <div className="text-xs text-muted-foreground">
-          A chat turn counts as one call
+          {t("aChatTurnCountsAs")}
         </div>
       </StatCard>
       <StatCard
-        label="Median response time"
+        label={t("medianResponseTime")}
         value={formatSeconds(totals.medianMs)}
       >
         <div className="text-xs text-muted-foreground">
@@ -73,7 +75,7 @@ export default function UsageSummaryCards({
         </div>
       </StatCard>
       <StatCard
-        label="Failed calls"
+        label={t("failedCalls")}
         value={totals.failures.toLocaleString("en-US")}
       >
         <div className="text-xs text-muted-foreground">

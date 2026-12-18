@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useHydrated } from "@/hooks/useHydrated";
 import { REQUIRED_FIELD_LABELS, RequiredField } from "./addJobHints";
 import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type AddJobFooterProps = {
   missing: RequiredField[];
@@ -40,7 +41,7 @@ export function AddJobFooter({
                 className="underline underline-offset-2 hover:text-foreground"
                 onClick={() => onJump(f)}
               >
-                {REQUIRED_FIELD_LABELS[f]}
+                <TL>{REQUIRED_FIELD_LABELS[f]}</TL>
               </button>
             </Fragment>
           ))}

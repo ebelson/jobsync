@@ -707,7 +707,10 @@
   },
   "ComboBox": {
     "create": "Create:",
-    "noSourceFound": "No source found!"
+    "noSourceFound": "No source found!",
+    "selectName": "Select {name}",
+    "searchName": "Search {name}",
+    "createOrSearchName": "Create or Search {name}"
   },
   "CompaniesContainer": {
     "companies": "Companies",
@@ -1437,7 +1440,20 @@
     "Complete": "Complete",
     "Needs Attention": "Needs Attention",
     "Home country": "Home country",
-    "International": "International"
+    "International": "International",
+    "title": "title",
+    "company": "company",
+    "location": "location",
+    "source": "source",
+    "Job Title": "Job Title",
+    "Company": "Company",
+    "Job Location": "Job Location",
+    "Job Source": "Job Source",
+    "tags": "tags",
+    "contact": "contact",
+    "role": "role",
+    "status": "status",
+    "resume": "resume"
   },
   "LanguageSettings": {
     "title": "Language",
@@ -1604,6 +1620,13 @@
     "automationResultsWillAppearHere": "Automation results will appear here after the next run.",
     "loadMore": "Load more",
     "notificationsOlderThan30Days": "Notifications older than 30 days are removed automatically."
+  },
+  "PageTitles": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "interviews": "Interviews",
+    "myJobs": "My Jobs",
+    "dashboard": "Dashboard"
   },
   "PdfExportDialog": {
     "cancel": "Cancel",

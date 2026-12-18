@@ -21,9 +21,10 @@ import WeeklyBarChartToggle from "@/components/dashboard/WeeklyBarChartToggle";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Dashboard",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+  return { title: t("dashboard") };
+}
 
 export default async function Dashboard() {
   const t = await getTranslations("DashboardPage");

@@ -31,6 +31,7 @@ import { createJobSource } from "@/actions/job.actions";
 import { createContactRole } from "@/actions/contactRole.actions";
 import { useTranslations } from "next-intl";
 import { TL } from "@/components/TL";
+import { useLabel } from "@/components/TL";
 
 interface ComboboxProps {
   options: any[];
@@ -53,6 +54,7 @@ export function Combobox({
   fullWidth,
 }: ComboboxProps) {
   const t = useTranslations("ComboBox");
+  const tl = useLabel();
   // Placeholder text only; the accessible name comes from FormLabel/FormControl
   const displayName = label ?? field.name;
   const [newOption, setNewOption] = useState<string>("");
@@ -155,7 +157,7 @@ export function Combobox({
               {field.value
                 ? (options.find((option) => option.id === field.value)?.label ??
                   (freeText ? field.value : null))
-                : `Select ${displayName}`}
+                : t("selectName", { name: tl(displayName) })}
             </span>
 
             {isPending ? (
@@ -185,7 +187,7 @@ export function Combobox({
               setNewOption(val);
               onSearchChange?.(val);
             }}
-            placeholder={`${creatable ? "Create or " : ""}Search ${displayName}`}
+            placeholder={creatable ? t("createOrSearchName", { name: tl(displayName) }) : t("searchName", { name: tl(displayName) })}
             onKeyDown={(e) => handleEnterKey(e)}
           />
           <CommandList>

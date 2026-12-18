@@ -17,6 +17,7 @@ const NOT_BACKED_UP = [
   "ChatConversation", // wiped on import, never exported
   "Notification",     // deliberately not in the data backup
   "AiCall",           // deliberately not in the data backup
+  "CampaignAlert",    // which alerts were sent; instance state, not user data
 ];
 
 describe("backup ordering", () => {

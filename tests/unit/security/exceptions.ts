@@ -109,6 +109,20 @@ export const ROUTE_EXCEPTIONS: SecurityException[] = [
     category: "alternate-auth",
     reason: "Proxy matcher excludes /api/v1; the route checks its own PAT",
   },
+  {
+    file: "src/app/api/v1/campaign/route.ts",
+    target: "GET",
+    check: "auth-call",
+    category: "alternate-auth",
+    reason: "PAT auth through resolveMcpToken (src/lib/apiV1/auth.ts)",
+  },
+  {
+    file: "src/app/api/v1/campaign/route.ts",
+    target: "/api/v1/campaign",
+    check: "proxy-coverage",
+    category: "alternate-auth",
+    reason: "Proxy matcher excludes /api/v1; the route checks its own PAT",
+  },
 ];
 
 // Models with no owner, exempt from the ownership check by delegate name.

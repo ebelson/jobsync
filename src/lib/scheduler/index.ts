@@ -6,9 +6,25 @@ import { ATS_BOARDS, type JobBoard } from "@/models/automation.model";
 import { log } from "@/lib/telemetry";
 import { pruneNotifications } from "@/lib/notifications/prune";
 import { pruneAiCalls } from "@/lib/aiUsage/prune";
+import { runCampaignTick } from "@/lib/campaign/alerts";
+import { syncTelegramBots } from "@/lib/campaign/bot";
+import { automationsPausedFor } from "@/lib/campaign/store";
 
 let scheduledTask: ScheduledTask | null = null;
 let pruneTask: ScheduledTask | null = null;
+let campaignTask: ScheduledTask | null = null;
+
+// Campaign alerts every 15 minutes; also re-syncs the Telegram polling loops.
+const CAMPAIGN_CRON = "*/15 * * * *";
+
+async function runCampaign() {
+  try {
+    await syncTelegramBots();
+    await runCampaignTick();
+  } catch (error) {
+    log.error("[Scheduler] Campaign pass failed", { error: String(error) });
+  }
+}
 
 // Both prunes log and swallow their own errors.
 async function runPrunes() {
@@ -46,6 +62,13 @@ async function runDueAutomations() {
     });
 
     for (const automation of dueAutomations) {
+      // A stopped campaign pauses every automation of that user.
+      if (await automationsPausedFor(automation.userId)) {
+        log.info("[Scheduler] Skipping automation - campaign stopped", {
+          "automation.id": automation.id,
+        });
+        continue;
+      }
       if (!automation.resume) {
         log.info("[Scheduler] Skipping automation - no resume", {
           "automation.id": automation.id,
@@ -163,6 +186,18 @@ export function startScheduler() {
   );
 
   log.info("[Scheduler] Started successfully");
+}
+
+// Runs whether or not automations exist; stopScheduler leaves it alone.
+export function startCampaignScheduler() {
+  if (campaignTask || !SCHEDULER_CONSTANTS.ENABLED) return;
+  campaignTask = cron.schedule(CAMPAIGN_CRON, runCampaign, {
+    timezone: process.env.TZ || "UTC",
+  });
+  void syncTelegramBots().catch((error) =>
+    log.error("[Scheduler] Telegram start failed", { error: String(error) }),
+  );
+  log.info("[Scheduler] Campaign alerts started", { "scheduler.cron": CAMPAIGN_CRON });
 }
 
 export function stopScheduler() {

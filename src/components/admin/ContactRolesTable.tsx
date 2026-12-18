@@ -44,7 +44,7 @@ function ContactRolesTable({ roles, reloadRoles }: ContactRolesTableProps) {
     if (links > 0 || holders > 0) {
       setAlert({
         openState: true,
-        title: "Associated contacts exist!",
+        title: t("associatedContactsExist"),
         description: links
           ? `This role is used by ${links} contact link${
               links === 1 ? "" : "s"

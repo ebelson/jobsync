@@ -89,8 +89,8 @@ function InterviewsContainer({
           ) : list.interviews.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">
               {filtered
-                ? "No interviews match these filters."
-                : "No interviews yet. Add an interview stage on a job's Timeline tab and it appears here."}
+                ? t("noInterviewsMatchTheseFilters")
+                : t("noInterviewsYetAddAn")}
             </p>
           ) : (
             <>

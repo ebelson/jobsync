@@ -117,10 +117,10 @@ export function QuestionForm({
     });
   }
 
-  const pageTitle = editQuestion ? "Edit Question" : "Add Question";
+  const pageTitle = editQuestion ? tr("editQuestion") : tr("addQuestion");
   const pageDescription = editQuestion
-    ? "Update this question in your question bank."
-    : "Add a question to your question bank.";
+    ? tr("updateThisQuestionInYour")
+    : tr("addAQuestionToYour");
 
   const closeDialog = () => {
     reset();

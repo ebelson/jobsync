@@ -42,7 +42,7 @@ export function ProfileDropdown({
   const [supportDialogOpen, setSupportDialogOpen] = useState(false);
   const version = useAppVersion();
   const { summary } = useNotifications();
-  const label = user?.email ?? "My Account";
+  const label = user?.email ?? t("myAccount");
 
   return (
     <>

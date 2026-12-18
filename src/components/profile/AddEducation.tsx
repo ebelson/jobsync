@@ -48,10 +48,10 @@ function AddEducation({
   educationToEdit,
 }: AddEducationProps) {
   const t = useTranslations("AddEducation");
-  const pageTitle = educationToEdit ? "Edit Education" : "Add Education";
+  const pageTitle = educationToEdit ? t("editEducation") : t("addEducation");
   const pageDescription = educationToEdit
-    ? "Update this education entry on your resume."
-    : "Add an education entry to your resume.";
+    ? t("updateThisEducationEntryOn")
+    : t("addAnEducationEntryTo");
   const [isPending, startTransition] = useTransition();
   const [locations, setLocations] = useState<JobLocation[]>([]);
 
@@ -296,7 +296,7 @@ function AddEducation({
                       }}
                     />
                     <FormLabel className="flex items-center ml-4 mb-2">
-                      {field.value ? "Degree Completed" : "Currently Studying"}
+                      {field.value ? t("degreeCompleted") : t("currentlyStudying")}
                     </FormLabel>
 
                     <FormMessage />

@@ -53,7 +53,7 @@ function TagsTable({ tags, reloadTags }: TagsTableProps) {
 
       setAlert({
         openState: true,
-        title: "Skill is in use!",
+        title: t("skillIsInUse"),
         description: `This skill is linked to ${links} and cannot be deleted.`,
         deleteAction: false,
       });

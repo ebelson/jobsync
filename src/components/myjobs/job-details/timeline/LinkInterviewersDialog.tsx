@@ -146,7 +146,7 @@ export function LinkInterviewersDialog({
 
   const doneLabel =
     linkedCount === 0
-      ? "Done"
+      ? t("done")
       : `Done — ${linkedCount} interviewer${linkedCount === 1 ? "" : "s"} linked`;
 
   return (

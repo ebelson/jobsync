@@ -96,7 +96,7 @@ export function JobDetailsHeader({
           variant="outline"
           className="cursor-pointer"
           disabled={chatBusy}
-          title={chatBusy ? "The assistant is busy" : undefined}
+          title={chatBusy ? t("theAssistantIsBusy") : undefined}
           onClick={onMatch}
         >
           <Sparkles className="h-4 w-4 sm:mr-2" />
@@ -114,7 +114,7 @@ export function JobDetailsHeader({
         >
           <FileText className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            {job.coverLetterId ? "Regenerate Letter" : "Cover Letter"}
+            {job.coverLetterId ? t("regenerateLetter") : t("coverLetter")}
           </span>
         </Button>
         <Button

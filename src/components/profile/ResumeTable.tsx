@@ -135,7 +135,7 @@ function DocumentTable({
         : await deleteCoverLetterById(doc.id);
 
     if (success) {
-      const label = doc.type === "resume" ? "Resume" : "Cover letter";
+      const label = doc.type === "resume" ? t("resume") : t("coverLetter");
       toastSuccess(`${label} has been deleted successfully`);
       reloadDocuments();
     } else {
@@ -196,7 +196,7 @@ function DocumentTable({
                 </TableCell>
                 <TableCell className="whitespace-nowrap">
                   <StatusBadge
-                    label={isResume ? "Resume" : "Cover Letter"}
+                    label={isResume ? t("resume") : t("coverLetter2")}
                     color={DOCUMENT_TYPE_BADGE_COLORS[doc.type]}
                   />
                 </TableCell>

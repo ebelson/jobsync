@@ -45,10 +45,10 @@ function AddResumeSummary({
   const t = useTranslations("AddResumeSummary");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = summaryToEdit ? "Edit Summary" : "Add Summary";
+  const pageTitle = summaryToEdit ? t("editSummary") : t("addSummary");
   const pageDescription = summaryToEdit
-    ? "Update the professional summary on your resume."
-    : "Add a professional summary to your resume.";
+    ? t("updateTheProfessionalSummaryOn")
+    : t("addAProfessionalSummaryTo");
 
   const form = useForm<z.infer<typeof AddSummarySectionFormSchema>>({
     resolver: zodResolver(AddSummarySectionFormSchema),

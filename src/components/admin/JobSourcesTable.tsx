@@ -47,7 +47,7 @@ function JobSourcesTable({
     if (totalJobs > 0) {
       setAlert({
         openState: true,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: `This source has ${totalJobs} associated job${
           totalJobs === 1 ? "" : "s"
         } (applied or not). Remove or reassign them before deleting this source.`,

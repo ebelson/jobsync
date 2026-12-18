@@ -72,8 +72,8 @@ export function CompanyJobsTab({ jobs }: CompanyJobsTabProps) {
               {job.appliedDate
                 ? format(new Date(job.appliedDate), "PP")
                 : job.applied
-                  ? "Applied"
-                  : "Not applied"}
+                  ? t("applied")
+                  : t("notApplied")}
             </TableCell>
             <TableCell>
               {job.matchScore != null ? (

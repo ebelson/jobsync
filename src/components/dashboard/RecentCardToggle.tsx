@@ -192,7 +192,7 @@ export default function RecentCardToggle({
                           {activity.activityName}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {activity.activityType?.label || "Unknown"}
+                          {activity.activityType?.label || t("unknown")}
                         </p>
                       </div>
                       <div className="ml-auto text-right shrink-0">

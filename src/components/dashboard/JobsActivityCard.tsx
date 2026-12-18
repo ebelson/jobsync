@@ -225,7 +225,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
                 roomyTotal ? "text-sm" : "text-xs",
               )}
             >
-              {jobsApplied} {jobsApplied === 1 ? "job" : "jobs"}
+              {t("jobsCount", { count: jobsApplied })}
             </span>
             {jobsTrend !== 0 && roomyTotal && (
               <span

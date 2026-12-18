@@ -135,10 +135,10 @@ export function TaskForm({
     onSubmit(data, true),
   );
 
-  const pageTitle = editTask ? "Edit Task" : "Add Task";
+  const pageTitle = editTask ? t("editTask") : t("addTask");
   const pageDescription = editTask
-    ? "Update the details of this task."
-    : "Add a new task to track.";
+    ? t("updateTheDetailsOfThis")
+    : t("addANewTaskTo");
 
   const closeDialog = () => {
     reset();

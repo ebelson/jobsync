@@ -55,9 +55,9 @@ export function UpdateStatusMenu({
     onSelect: () => void;
     reason: string | null;
   }[] = [
-    { key: "add", label: "Add Stage", icon: Plus, onSelect: onAddStage, reason: null },
-    { key: "link", label: "Add Interviewers", icon: Users, onSelect: onLinkInterviewers, reason },
-    { key: "prep", label: "Add to Prep List", icon: HelpCircle, onSelect: onAddPrepQuestions, reason },
+    { key: "add", label: t("addStage"), icon: Plus, onSelect: onAddStage, reason: null },
+    { key: "link", label: t("addInterviewers"), icon: Users, onSelect: onLinkInterviewers, reason },
+    { key: "prep", label: t("addToPrepList"), icon: HelpCircle, onSelect: onAddPrepQuestions, reason },
   ];
 
   return (

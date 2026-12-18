@@ -54,11 +54,11 @@ function CreateCoverLetter({
   const [exportOpen, setExportOpen] = useState(false);
 
   const pageTitle = coverLetterToEdit
-    ? "Edit Cover Letter"
-    : "Create Cover Letter";
+    ? t("editCoverLetter")
+    : t("createCoverLetter");
   const pageDescription = coverLetterToEdit
-    ? "Update this cover letter."
-    : "Create a new cover letter for your profile.";
+    ? t("updateThisCoverLetter")
+    : t("createANewCoverLetter");
 
   const form = useForm<z.infer<typeof CoverLetterFormSchema>>({
     resolver: zodResolver(CoverLetterFormSchema),

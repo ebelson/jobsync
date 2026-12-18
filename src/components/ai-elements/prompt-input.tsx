@@ -584,7 +584,7 @@ export const PromptInput = ({
       if (incoming.length && accepted.length === 0) {
         onError?.({
           code: "accept",
-          message: "No files match the accepted types.",
+          message: t("noFilesMatchTheAccepted"),
         });
         return;
       }
@@ -594,7 +594,7 @@ export const PromptInput = ({
       if (accepted.length > 0 && sized.length === 0) {
         onError?.({
           code: "max_file_size",
-          message: "All files exceed the maximum size.",
+          message: t("allFilesExceedTheMaximum"),
         });
         return;
       }
@@ -609,7 +609,7 @@ export const PromptInput = ({
         if (typeof capacity === "number" && sized.length > capacity) {
           onError?.({
             code: "max_files",
-            message: "Too many files. Some were not added.",
+            message: t("tooManyFilesSomeWere"),
           });
         }
         const next: (FileUIPart & { id: string })[] = [];
@@ -648,7 +648,7 @@ export const PromptInput = ({
       if (incoming.length && accepted.length === 0) {
         onError?.({
           code: "accept",
-          message: "No files match the accepted types.",
+          message: t("noFilesMatchTheAccepted"),
         });
         return;
       }
@@ -658,7 +658,7 @@ export const PromptInput = ({
       if (accepted.length > 0 && sized.length === 0) {
         onError?.({
           code: "max_file_size",
-          message: "All files exceed the maximum size.",
+          message: t("allFilesExceedTheMaximum"),
         });
         return;
       }
@@ -673,7 +673,7 @@ export const PromptInput = ({
       if (typeof capacity === "number" && sized.length > capacity) {
         onError?.({
           code: "max_files",
-          message: "Too many files. Some were not added.",
+          message: t("tooManyFilesSomeWere"),
         });
       }
 
@@ -1225,6 +1225,7 @@ export const PromptInputSubmit = ({
   children,
   ...props
 }: PromptInputSubmitProps) => {
+  const t = useTranslations("PromptInput");
   const isGenerating = status === "submitted" || status === "streaming";
 
   let Icon = <CornerDownLeftIcon className="size-4" />;
@@ -1251,7 +1252,7 @@ export const PromptInputSubmit = ({
 
   return (
     <InputGroupButton
-      aria-label={isGenerating ? "Stop" : "Submit"}
+      aria-label={isGenerating ? t("stop") : t("submit")}
       className={cn(className)}
       onClick={handleClick}
       size={size}

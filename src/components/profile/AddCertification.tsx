@@ -51,8 +51,8 @@ function AddCertification({
     ? "Edit Certification / License"
     : "Add Certification / License";
   const pageDescription = certificationToEdit
-    ? "Update this certification or license on your resume."
-    : "Add a certification or license to your resume.";
+    ? t("updateThisCertificationOrLicense")
+    : t("addACertificationOrLicense");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof AddCertificationFormSchema>>({
@@ -260,7 +260,7 @@ function AddCertification({
                       }}
                     />
                     <FormLabel className="flex items-center ml-4 mb-2">
-                      {field.value ? "No Expiration" : "Has Expiration Date"}
+                      {field.value ? t("noExpiration") : t("hasExpirationDate")}
                     </FormLabel>
                     <FormMessage />
                   </FormItem>

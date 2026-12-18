@@ -140,7 +140,7 @@ function AddSkills({
     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
       <DialogContent className="max-h-[85vh] md:max-w-[40rem] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{isEditing ? "Edit Skills" : "Add Skills"}</DialogTitle>
+          <DialogTitle>{isEditing ? tr("editSkills") : tr("addSkills")}</DialogTitle>
           <DialogDescription>
             {tr("groupYourSkillsIntoCategories")}
           </DialogDescription>

@@ -160,8 +160,8 @@ export function LogsTab({ logData, onClearLogs }: LogsTabProps) {
             <div className="flex items-center justify-center h-full text-muted-foreground">
               <p>
                 {logData.logs.length === 0
-                  ? "No logs yet. Run the automation to see logs."
-                  : "No logs match the selected filter."}
+                  ? t("noLogsYetRunThe")
+                  : t("noLogsMatchTheSelected")}
               </p>
             </div>
           ) : (

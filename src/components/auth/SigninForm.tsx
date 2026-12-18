@@ -107,7 +107,7 @@ function SigninForm() {
                           className="absolute right-0 top-0 h-full px-3 text-muted-foreground"
                           onClick={() => setShowPassword((v) => !v)}
                           aria-label={
-                            showPassword ? "Hide password" : "Show password"
+                            showPassword ? t("hidePassword") : t("showPassword")
                           }
                           tabIndex={-1}
                         >
@@ -125,7 +125,7 @@ function SigninForm() {
               />
             </div>
             <Button type="submit" disabled={isPending} className="w-full">
-              {isPending ? <Loading /> : "Login"}
+              {isPending ? <Loading /> : t("login")}
             </Button>
             <div
               className="flex h-8 items-end space-x-1"

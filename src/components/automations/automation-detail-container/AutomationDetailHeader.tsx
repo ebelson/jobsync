@@ -104,7 +104,7 @@ export function AutomationDetailHeader({
             ) : (
               <Play className="h-4 w-4 mr-2" />
             )}
-            {automation.status === "active" ? "Pause" : "Resume"}
+            {automation.status === "active" ? t("pause") : t("resume")}
           </Button>
         )}
         {retired ? null : runActive ? (
@@ -114,7 +114,7 @@ export function AutomationDetailHeader({
             disabled={aborting}
           >
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            {aborting ? "Aborting…" : "Abort Run"}
+            {aborting ? "Aborting…" : t("abortRun")}
           </Button>
         ) : (
           <Button
@@ -125,7 +125,7 @@ export function AutomationDetailHeader({
             }
             title={
               jobsBusy
-                ? "Wait for the in-progress job analysis to finish"
+                ? t("waitForTheInProgress")
                 : undefined
             }
           >

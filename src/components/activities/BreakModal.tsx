@@ -152,8 +152,8 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
               <button
                 type="button"
                 disabled={pending}
-                aria-label={isOnBreak ? "Resume activity" : "Start break"}
-                title={isOnBreak ? "Resume activity" : "Start break"}
+                aria-label={isOnBreak ? t("resumeActivity") : t("startBreak")}
+                title={isOnBreak ? t("resumeActivity") : t("startBreak")}
                 onClick={isOnBreak ? handleResume : handleStart}
                 className="absolute inset-0 m-auto flex size-20 flex-col items-center justify-center gap-1 rounded-full bg-background text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
@@ -163,7 +163,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                   <Play className="size-8" />
                 )}
                 <span className="text-xs font-medium">
-                  {isOnBreak ? "Resume" : "Start"}
+                  {isOnBreak ? t("resume") : t("start")}
                 </span>
               </button>
             </div>
@@ -175,7 +175,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                   : formatClock(Math.ceil((plannedMs - elapsedMs) / 1000))}
               </div>
               <div className="text-sm text-muted-foreground">
-                {isOver ? "Break over" : "Break"}
+                {isOver ? t("breakOver") : t("break")}
               </div>
             </div>
 
@@ -235,7 +235,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                 ) : (
                   <Play className="mr-2 size-4" />
                 )}
-                {isOnBreak ? "Resume Activity" : "Start Break"}
+                {isOnBreak ? t("resumeActivity2") : t("startBreak2")}
               </Button>
               <Button
                 variant="outline"

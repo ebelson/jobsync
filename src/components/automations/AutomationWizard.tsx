@@ -74,7 +74,7 @@ export function AutomationWizard({
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editAutomation ? "Edit Automation" : "Create Automation"}
+            {editAutomation ? t("editAutomation") : t("createAutomation")}
           </DialogTitle>
           <DialogDescription>
             {t("step")} {step + 1} {t("of")} {STEPS.length}: {STEPS[step].description}
@@ -173,7 +173,7 @@ export function AutomationWizard({
                   {isSubmitting && (
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                   )}
-                  {editAutomation ? "Update" : "Create"} {t("automation")}
+                  {editAutomation ? t("update") : t("create")} {t("automation")}
                 </Button>
               )}
             </DialogFooter>

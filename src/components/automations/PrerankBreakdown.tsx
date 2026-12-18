@@ -21,13 +21,13 @@ export function PrerankBreakdown({
   const rows = components
     ? [
         {
-          label: "Title",
+          label: t("title"),
           weight: APP_CONSTANTS.ATS_TITLE_WEIGHT,
           score: components.titleScore,
           hits: components.titleHits,
         },
         {
-          label: "Keywords",
+          label: t("keywords"),
           weight: APP_CONSTANTS.ATS_SKILL_WEIGHT,
           score: components.keywordScore,
           hits: components.keywordHits,

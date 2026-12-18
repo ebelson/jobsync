@@ -63,7 +63,7 @@ export function CompanySummaryCard({
                 )}
               </>
             ) : (
-              "Not watched"
+              t("notWatched")
             )}
           </Fact>
           <Fact label={t("board")}>

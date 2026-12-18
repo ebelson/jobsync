@@ -42,7 +42,7 @@ export function AgentChatPanel() {
   const providerLabel = preflight.provider
     ? PROVIDER_REGISTRY[preflight.provider]?.displayName ?? preflight.provider
     : "";
-  const expandLabel = isPanelExpanded ? "Restore panel" : "Expand panel";
+  const expandLabel = isPanelExpanded ? t("restorePanel") : t("expandPanel");
   const ExpandIcon = isPanelExpanded ? Minimize : Maximize;
 
   return (

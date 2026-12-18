@@ -61,7 +61,7 @@ function ActivityTypesTable({
 
       setAlert({
         openState: true,
-        title: "Activity type is in use!",
+        title: t("activityTypeIsInUse"),
         description: `This activity type is linked to ${links} and cannot be deleted.`,
         deleteAction: false,
       });

@@ -29,10 +29,8 @@
   "ActivityCalendar": {
     "activityCalendar": "Activity Calendar",
     "selectYear": "Select year",
-    "job": "job",
-    "applied": "applied",
-    "hr": "hr",
-    "activity": "activity"
+    "jobsApplied": "{count, plural, one {# job applied} other {# jobs applied}}",
+    "hoursActivity": "{count, plural, one {# hr activity} other {# hrs activity}}"
   },
   "ActivityForm": {
     "failedToCreateActivity": "Failed to create activity.",
@@ -49,7 +47,9 @@
   },
   "ActivityTypesContainer": {
     "activityTypesProjects": "Activity Types / Projects",
-    "activityTypes": "activity types"
+    "activityTypes": "activity types",
+    "loading": "Loading...",
+    "loadMore": "Load More"
   },
   "ActivityTypesTable": {
     "activityTypeHasBeenDeleted": "Activity type has been deleted successfully",
@@ -61,7 +61,8 @@
     "actions": "Actions",
     "hrs": "hrs",
     "toggleMenu": "Toggle menu",
-    "delete": "Delete"
+    "delete": "Delete",
+    "activityTypeIsInUse": "Activity type is in use!"
   },
   "AddActivityType": {
     "activityTypeHasBeenAdded": "Activity type has been added successfully.",
@@ -84,7 +85,11 @@
     "issueDate": "Issue Date",
     "expirationDate": "Expiration Date",
     "credentialUrlOptional": "Credential URL (optional)",
-    "httpsWwwCredlyComBadges": "https://www.credly.com/badges/..."
+    "httpsWwwCredlyComBadges": "https://www.credly.com/badges/...",
+    "updateThisCertificationOrLicense": "Update this certification or license on your resume.",
+    "addACertificationOrLicense": "Add a certification or license to your resume.",
+    "noExpiration": "No Expiration",
+    "hasExpirationDate": "Has Expiration Date"
   },
   "AddCompany": {
     "newCompany": "New Company",
@@ -104,7 +109,9 @@
     "notes": "Notes",
     "cultureRedFlagsWhatYou": "Culture, red flags, what you learned on calls...",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editCompany": "Edit Company",
+    "addCompany": "Add Company"
   },
   "AddContact": {
     "newContact": "New Contact",
@@ -132,7 +139,9 @@
     "followUp": "Follow-up",
     "lastContacted": "Last contacted",
     "notes": "Notes",
-    "howYouMetWhatTo": "How you met, what to follow up on..."
+    "howYouMetWhatTo": "How you met, what to follow up on...",
+    "editContact": "Edit Contact",
+    "addContact": "Add Contact"
   },
   "AddContactInfo": {
     "firstName": "First Name",
@@ -150,7 +159,11 @@
     "link2": "Link 2",
     "removeLink2": "Remove link 2",
     "eGGithub": "e.g. GitHub",
-    "addAnotherLink": "+ Add another link"
+    "addAnotherLink": "+ Add another link",
+    "editContactInfo": "Edit Contact Info",
+    "addContactInfo": "Add Contact Info",
+    "updateYourContactInformationOn": "Update your contact information on your resume.",
+    "addYourContactInformationTo": "Add your contact information to your resume."
   },
   "AddContactRole": {
     "newRole": "New Role",
@@ -176,7 +189,13 @@
     "exComputerScience": "Ex: Computer Science",
     "startDate": "Start Date",
     "endDate": "End Date",
-    "description": "Description"
+    "description": "Description",
+    "editEducation": "Edit Education",
+    "addEducation": "Add Education",
+    "updateThisEducationEntryOn": "Update this education entry on your resume.",
+    "addAnEducationEntryTo": "Add an education entry to your resume.",
+    "degreeCompleted": "Degree Completed",
+    "currentlyStudying": "Currently Studying"
   },
   "AddExperience": {
     "sectionTitle": "Section Title",
@@ -186,7 +205,13 @@
     "jobLocation": "Job Location",
     "startDate": "Start Date",
     "endDate": "End Date",
-    "jobDescription": "Job Description"
+    "jobDescription": "Job Description",
+    "editExperience": "Edit Experience",
+    "addExperience": "Add Experience",
+    "updateThisWorkExperienceOn": "Update this work experience on your resume.",
+    "addAWorkExperienceTo": "Add a work experience to your resume.",
+    "currentJob": "Current Job",
+    "jobEnded": "Job Ended"
   },
   "AddJob": {
     "trackANewJobApplication": "Track a new job application. Fields marked",
@@ -215,7 +240,10 @@
     "resumesAreBuiltOnYour": "· Resumes are built on your Profile",
     "coverLetter": "Cover Letter",
     "jobDescription": "Job Description",
-    "pasteTheFullPostingPowers": "Paste the full posting · powers Job Match"
+    "pasteTheFullPostingPowers": "Paste the full posting · powers Job Match",
+    "editJob": "Edit Job",
+    "addJob": "Add Job",
+    "updateTheDetailsOfThis": "Update the details of this job application."
   },
   "AddJobBody": {
     "company": "Company",
@@ -261,7 +289,9 @@
     "parentStatus": "Parent Status",
     "status": "status",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editStage": "Edit Stage",
+    "addNewStage": "Add New Stage"
   },
   "AddPrepQuestionsDialog": {
     "addQuestionsToPrepList": "Add Questions to Prep List",
@@ -274,7 +304,8 @@
     "newQuestion": "New question",
     "skillTags": "Skill Tags",
     "addQuestion": "Add Question",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "done": "Done"
   },
   "AddQuestionResult": {
     "saved": "Saved",
@@ -283,7 +314,9 @@
     "waitingOnYourReply": "Waiting on your reply",
     "notSaved": "Not saved",
     "repeated": "repeated",
-    "combined": "combined"
+    "combined": "combined",
+    "answerReplaced": "Answer replaced",
+    "answerAdded": "Answer added"
   },
   "AddResumeSection": {
     "addSection": "Add Section",
@@ -297,7 +330,11 @@
   "AddResumeSummary": {
     "sectionTitle": "Section Title",
     "exSummary": "Ex: Summary",
-    "resumeSummary": "Resume Summary"
+    "resumeSummary": "Resume Summary",
+    "editSummary": "Edit Summary",
+    "addSummary": "Add Summary",
+    "updateTheProfessionalSummaryOn": "Update the professional summary on your resume.",
+    "addAProfessionalSummaryTo": "Add a professional summary to your resume."
   },
   "AddSkills": {
     "failedToLoadSkillsPlease": "Failed to load skills. Please close and reopen the dialog.",
@@ -308,7 +345,9 @@
     "searchOrAddASkill": "Search or add a skill…",
     "addCategory": "Add category",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editSkills": "Edit Skills",
+    "addSkills": "Add Skills"
   },
   "AddStageDialog": {
     "stage": "STAGE",
@@ -330,7 +369,10 @@
     "addAnyContextForThis": "Add any context for this stage…",
     "setAsCurrentStage": "Set as current stage",
     "thisIsTheCurrentStage": "This is the current stage — tick the box on another stage to move it.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "editStage": "Edit Stage",
+    "addStage": "Add Stage",
+    "saveChanges": "Save Changes"
   },
   "AddTag": {
     "skillTagHasBeenAdded": "Skill tag has been added successfully.",
@@ -363,7 +405,8 @@
     "cancel": "Cancel"
   },
   "AgentAgentResultCardIndex": {
-    "cancelledNothingWasSaved": "Cancelled — nothing was saved."
+    "cancelledNothingWasSaved": "Cancelled — nothing was saved.",
+    "thatCouldNotBeCompleted": "That could not be completed. Try asking again."
   },
   "AgentChatEmptyState": {
     "iCanAddAJob": "I can add a job to your tracker — paste a posting or type the details, and I'll show you what I extracted before anything is saved. I can also read and review your resumes, and while you're looking at a job I can score how well one of them matches it or write you a cover letter. I can also save interview questions, and your answers, to your question bank. I can't search your existing jobs or read your tasks yet."
@@ -372,7 +415,12 @@
     "dismissError": "Dismiss error",
     "removeFromQueue": "Remove from queue",
     "removePastedContent": "Remove pasted content",
-    "askOrPasteAJob": "Ask or paste a job posting…"
+    "askOrPasteAJob": "Ask or paste a job posting…",
+    "queuedWaitingOnYourApproval": "Queued — waiting on your approval above",
+    "queuedSendsWhenTheCurrent": "Queued — sends when the current reply finishes",
+    "waitingOnYourApprovalAbove": "Waiting on your approval above",
+    "stopResponse": "Stop response",
+    "send": "Send"
   },
   "AgentChatMessages": {
     "pastedPosting": "Pasted posting ·",
@@ -387,15 +435,22 @@
   "AgentChatPanel": {
     "aiAgent": "AI AGENT",
     "clearSession": "Clear Session",
-    "closeChat": "Close chat"
+    "closeChat": "Close chat",
+    "restorePanel": "Restore panel",
+    "expandPanel": "Expand panel"
   },
   "AgentChatTrigger": {
     "chatAi": "Chat AI",
-    "approvalPending": "Approval pending"
+    "approvalPending": "Approval pending",
+    "closeAssistant": "Close assistant"
   },
   "AgentResumePicker": {
     "selectAResume": "Select a resume",
     "pickAResume": "Pick a resume"
+  },
+  "AgentReviewScoreCard": {
+    "impact": "Impact",
+    "clarity": "Clarity"
   },
   "AiSettings": {
     "pleaseSelectAModelTo": "Please select a model to save.",
@@ -436,7 +491,19 @@
     "verifySave": "Verify & Save",
     "cancel": "Cancel",
     "areYouSureYouWant": "Are you sure you want to delete your",
-    "keyTheSystemWillFall": "key? The system will fall back to the server environment variable if available."
+    "keyTheSystemWillFall": "key? The system will fall back to the server environment variable if available.",
+    "verificationFailed": "Verification failed",
+    "baseUrl": "Base URL",
+    "updateKey": "Update Key",
+    "addKey": "Add Key",
+    "resetToDefault": "Reset to default",
+    "remove": "Remove",
+    "deleteApiKey": "Delete API Key",
+    "reset": "Reset",
+    "delete": "Delete"
+  },
+  "Attachments": {
+    "noAttachments": "No attachments"
   },
   "AuthCard": {
     "jobsync": "JobSync",
@@ -465,7 +532,9 @@
     "abortRun": "Abort run",
     "deleteAutomation": "Delete Automation",
     "areYouSureYouWant": "Are you sure you want to delete this automation? This action cannot be undone. Discovered jobs will remain but lose their automation reference.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "delete": "Delete"
   },
   "AutomationDetailHeader": {
     "backToAutomations": "Back to automations",
@@ -474,7 +543,11 @@
     "refresh": "Refresh",
     "edit": "Edit",
     "delete": "Delete",
-    "runNow": "Run Now"
+    "runNow": "Run Now",
+    "pause": "Pause",
+    "resume": "Resume",
+    "abortRun": "Abort Run",
+    "waitForTheInProgress": "Wait for the in-progress job analysis to finish"
   },
   "AutomationList": {
     "automationPaused": "Automation paused",
@@ -503,7 +576,11 @@
     "delete": "Delete",
     "deleteAutomation": "Delete Automation",
     "areYouSureYouWant": "Are you sure you want to delete this automation? This action cannot be undone. Discovered jobs will remain but lose their automation reference.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "notSet": "Not set",
+    "any": "Any",
+    "anyLocation": "Any location",
+    "deleting": "Deleting..."
   },
   "AutomationSearchConfig": {
     "companies": "Companies",
@@ -512,7 +589,14 @@
     "keywords": "Keywords",
     "locations": "Locations",
     "jobsAnalyzedPerRun": "Jobs analyzed per run",
-    "extraListings": "Extra listings"
+    "extraListings": "Extra listings",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "any": "Any",
+    "none": "None",
+    "anyLocation": "Any location",
+    "saved": "Saved",
+    "notSaved": "Not saved"
   },
   "AutomationSummaryCard": {
     "status": "Status",
@@ -527,7 +611,8 @@
     "lastRun": "Last Run",
     "discoveredJobs": "Discovered Jobs",
     "total": "total",
-    "new": "{newJobsCount} new"
+    "new": "{newJobsCount} new",
+    "never": "Never"
   },
   "AutomationWizard": {
     "step": "Step",
@@ -535,7 +620,11 @@
     "validationError": "Validation Error",
     "back": "Back",
     "next": "Next",
-    "automation": "Automation"
+    "automation": "Automation",
+    "editAutomation": "Edit Automation",
+    "createAutomation": "Create Automation",
+    "update": "Update",
+    "create": "Create"
   },
   "BoardCell": {
     "openJobBoard": "Open job board"
@@ -556,7 +645,15 @@
     "decreaseBreakLength": "Decrease break length",
     "min": "{preset} min",
     "increaseBreakLength": "Increase break length",
-    "stopActivity": "Stop Activity"
+    "stopActivity": "Stop Activity",
+    "resumeActivity": "Resume activity",
+    "startBreak": "Start break",
+    "resume": "Resume",
+    "start": "Start",
+    "breakOver": "Break over",
+    "break": "Break",
+    "resumeActivity2": "Resume Activity",
+    "startBreak2": "Start Break"
   },
   "CertificationCard": {
     "edit": "Edit",
@@ -584,7 +681,8 @@
     "callbackAddress": "Callback address",
     "http127001": "http://127.0.0.1:1455/auth/callback?code=…",
     "finishSignIn": "Finish sign-in",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "signedIn": "Signed in"
   },
   "ClearAllDataButton": {
     "clearAllData": "Clear all data",
@@ -600,7 +698,8 @@
     "thisActionCannotBeUndone": ". This action cannot be undone.",
     "alsoDelete": "Also delete",
     "unreviewedNewJobS": "unreviewed new job(s)",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "delete": "Delete"
   },
   "CodeLanguageSelect": {
     "codeLanguage": "Code language",
@@ -641,7 +740,10 @@
     "viewDetails": "View details",
     "viewJobs": "View Jobs",
     "editCompany": "Edit Company",
-    "delete": "Delete"
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!",
+    "unwatch": "Unwatch",
+    "watch": "Watch"
   },
   "CompanyContactsTab": {
     "addContact": "Add Contact",
@@ -653,7 +755,8 @@
   "CompanyDetails": {
     "companyHasBeenDeletedSuccessfully": "Company has been deleted successfully",
     "jobs": "Jobs",
-    "contacts": "Contacts"
+    "contacts": "Contacts",
+    "associatedJobsExist": "Associated jobs exist!"
   },
   "CompanyDetailsHeader": {
     "goBack": "Go Back",
@@ -661,7 +764,13 @@
     "edit": "Edit",
     "delete": "Delete",
     "moreLinks": "More links",
-    "links": "Links"
+    "links": "Links",
+    "openWebsite": "Open website",
+    "openCareersPage": "Open careers page",
+    "openLinkedin": "Open LinkedIn",
+    "openJobBoard": "Open job board",
+    "unwatch": "Unwatch",
+    "watch": "Watch"
   },
   "CompanyJobsTab": {
     "noJobsAtThisCompany": "No jobs at this company yet",
@@ -671,7 +780,8 @@
     "location": "Location",
     "applied": "Applied",
     "match": "Match",
-    "source": "Source"
+    "source": "Source",
+    "notApplied": "Not applied"
   },
   "CompanyLogo": {
     "companyLogo": "Company logo"
@@ -700,7 +810,8 @@
     "jobs": "Jobs",
     "applied": "Applied",
     "contacts": "Contacts",
-    "notes": "Notes"
+    "notes": "Notes",
+    "notWatched": "Not watched"
   },
   "ContactInfoCard": {
     "edit": "Edit"
@@ -712,7 +823,9 @@
   "ContactRolesContainer": {
     "contactRoles": "Contact Roles",
     "roles": "roles",
-    "searchRoles": "Search roles..."
+    "searchRoles": "Search roles...",
+    "loading": "Loading...",
+    "loadMore": "Load More"
   },
   "ContactRolesTable": {
     "contactRoleHasBeenDeleted": "Contact role has been deleted successfully",
@@ -721,7 +834,8 @@
     "contactsLinked": "Contacts Linked",
     "actions": "Actions",
     "toggleMenu": "Toggle menu",
-    "delete": "Delete"
+    "delete": "Delete",
+    "associatedContactsExist": "Associated contacts exist!"
   },
   "ContactRow": {
     "toggleMenu": "Toggle menu",
@@ -746,7 +860,8 @@
     "roles": "Roles",
     "jobs": "Jobs",
     "lastContacted": "Last contacted",
-    "actions": "Actions"
+    "actions": "Actions",
+    "deleteThisContact": "Delete this contact?"
   },
   "CopyResumeDialog": {
     "createACopy": "Create a copy",
@@ -794,7 +909,11 @@
     "content": "Content",
     "exportToPdf": "Export to PDF",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editCoverLetter": "Edit Cover Letter",
+    "createCoverLetter": "Create Cover Letter",
+    "updateThisCoverLetter": "Update this cover letter.",
+    "createANewCoverLetter": "Create a new cover letter for your profile."
   },
   "CreateResume": {
     "resumeTitle": "Resume Title",
@@ -804,7 +923,11 @@
     "aiUnavailable": "AI unavailable —",
     "configureAiUnderSettings": "Configure AI under Settings",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editResumeTitle": "Edit Resume Title",
+    "createResume": "Create Resume",
+    "updateTheTitleOfThis": "Update the title of this resume.",
+    "createANewResumeFor": "Create a new resume for your profile."
   },
   "DailyTokensChart": {
     "dailyTokensByProvider": "Daily tokens by provider"
@@ -815,6 +938,10 @@
   "DashboardDeveloperPage": {
     "developerOptions": "Developer Options",
     "toolsForDevelopmentAndTesting": "Tools for development and testing. Only available in development mode."
+  },
+  "DashboardPage": {
+    "jobs": "Jobs",
+    "activities": "Activities"
   },
   "DashboardSettingsPage": {
     "settings": "Settings"
@@ -915,7 +1042,8 @@
   },
   "DiscoveredJobRow": {
     "internalLexicalRelevanceScoreNot": "Internal lexical relevance score (not an AI match)",
-    "analyze": "Analyze"
+    "analyze": "Analyze",
+    "aRunIsInProgress": "A run is in progress. Wait until it completes."
   },
   "DiscoveredJobsHeader": {
     "discoveredJobs": "Discovered Jobs",
@@ -952,7 +1080,8 @@
     "save": "Save"
   },
   "EducationCard": {
-    "edit": "Edit"
+    "edit": "Edit",
+    "present": "Present"
   },
   "EntityStringChipInput": {
     "loading": "Loading...",
@@ -962,7 +1091,8 @@
     "text": "\""
   },
   "ExperienceCard": {
-    "edit": "Edit"
+    "edit": "Edit",
+    "present": "Present"
   },
   "ExportPdfDialog": {
     "exportToPdf": "Export to PDF",
@@ -1046,7 +1176,9 @@
   "InterviewsContainer": {
     "interviews": "Interviews",
     "interviews2": "interviews",
-    "searchInterviews": "Search interviews..."
+    "searchInterviews": "Search interviews...",
+    "noInterviewsMatchTheseFilters": "No interviews match these filters.",
+    "noInterviewsYetAddAn": "No interviews yet. Add an interview stage on a job's Timeline tab and it appears here."
   },
   "InterviewsTable": {
     "expand": "Expand",
@@ -1068,7 +1200,9 @@
   },
   "JobCard": {
     "editJob": "Edit Job",
-    "deleteJob": "Delete Job"
+    "deleteJob": "Delete Job",
+    "applied": "Applied",
+    "notApplied": "Not applied"
   },
   "JobContactsTab": {
     "addContact": "Add Contact",
@@ -1101,7 +1235,10 @@
     "toggleMenu": "Toggle menu",
     "actions": "Actions",
     "editJob": "Edit Job",
-    "addANote": "Add a Note"
+    "addANote": "Add a Note",
+    "theAssistantIsBusy": "The assistant is busy",
+    "regenerateLetter": "Regenerate Letter",
+    "coverLetter": "Cover Letter"
   },
   "JobLocationsContainer": {
     "jobLocations": "Job Locations",
@@ -1116,11 +1253,14 @@
     "actions": "Actions",
     "toggleMenu": "Toggle menu",
     "viewJobs": "View Jobs",
-    "delete": "Delete"
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
   },
   "JobSourcesContainer": {
     "jobSources": "Job Sources",
-    "jobSources2": "job sources"
+    "jobSources2": "job sources",
+    "loading": "Loading...",
+    "loadMore": "Load More"
   },
   "JobSourcesTable": {
     "jobSourceHasBeenDeleted": "Job source has been deleted successfully",
@@ -1131,13 +1271,16 @@
     "actions": "Actions",
     "toggleMenu": "Toggle menu",
     "viewJobs": "View Jobs",
-    "delete": "Delete"
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
   },
   "JobStagesContainer": {
     "jobStages": "Job Stages",
     "stages": "stages",
     "searchStages": "Search stages...",
-    "newStage": "New Stage"
+    "newStage": "New Stage",
+    "loading": "Loading...",
+    "loadMore": "Load More"
   },
   "JobStagesTable": {
     "stageTypeHasBeenDeleted": "Stage type has been deleted successfully",
@@ -1150,7 +1293,8 @@
     "edit": "Edit",
     "moveUp": "Move Up",
     "moveDown": "Move Down",
-    "delete": "Delete"
+    "delete": "Delete",
+    "stageTypeIsInUse": "Stage type is in use!"
   },
   "JobStatusBadge": {
     "dismissed": "Dismissed",
@@ -1170,7 +1314,9 @@
     "notMatched": "Not matched",
     "resume": "Resume",
     "added": "Added",
-    "via": "via"
+    "via": "via",
+    "yesNoDate": "Yes, no date",
+    "notApplied": "Not applied"
   },
   "JobTimelineTab": {
     "noStagesRecordedYet": "No stages recorded yet",
@@ -1190,11 +1336,13 @@
     "actions": "Actions",
     "toggleMenu": "Toggle menu",
     "viewJobs": "View Jobs",
-    "delete": "Delete"
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
   },
   "JobsActivityCard": {
     "jobsActivity": "Jobs & Activity",
-    "noActivitiesRecorded": "No activities recorded"
+    "noActivitiesRecorded": "No activities recorded",
+    "jobsCount": "{count, plural, one {# job} other {# jobs}}"
   },
   "JobsAppliedCard": {
     "dashboard": "Dashboard",
@@ -1223,7 +1371,10 @@
     "region": "Region",
     "usesTheHomeCountrySet": "Uses the home country set in Settings > Region.",
     "includeDismissedDiscoveredJobs": "Include dismissed discovered jobs",
-    "clearAll": "Clear all"
+    "clearAll": "Clear all",
+    "showJobs": "Show jobs",
+    "clear": "Clear",
+    "selectAll": "Select all"
   },
   "JobsToolbar": {
     "jobs": "Jobs",
@@ -1303,7 +1454,8 @@
     "roleTitle": "Role / title",
     "email": "Email",
     "addContact": "Add Contact",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "done": "Done"
   },
   "LogsTab": {
     "automationLogs": "Automation Logs",
@@ -1317,7 +1469,9 @@
     "clearLogs": "Clear logs?",
     "thisWillPermanentlyRemoveAll": "This will permanently remove all current logs. This action cannot be undone.",
     "cancel": "Cancel",
-    "clearLogs2": "Clear logs"
+    "clearLogs2": "Clear logs",
+    "noLogsYetRunThe": "No logs yet. Run the automation to see logs.",
+    "noLogsMatchTheSelected": "No logs match the selected filter."
   },
   "MatchDetails": {
     "scoredFromAnIncompleteJob": "Scored from an incomplete job description — re-run the match after adding the full posting.",
@@ -1382,7 +1536,8 @@
     "actions": "Actions",
     "added": "Added",
     "editJob": "Edit Job",
-    "deleteJob": "Delete Job"
+    "deleteJob": "Delete Job",
+    "notApplied": "Not Applied"
   },
   "NoResumesNotice": {
     "youDonTHaveAny": "You don't have any resumes yet — create one on the Profile page."
@@ -1399,7 +1554,11 @@
   },
   "NoteDialog": {
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editNote": "Edit Note",
+    "addNote": "Add Note",
+    "updateThisNoteOnThe": "Update this note on the job application.",
+    "addANoteToThis": "Add a note to this job application."
   },
   "NotesCollapsibleSection": {
     "noteDeletedSuccessfully": "Note deleted successfully",
@@ -1410,11 +1569,14 @@
     "noNotesYet": "No notes yet.",
     "areYouSureYouWant": "Are you sure you want to delete this note?",
     "thisActionCannotBeUndone": "This action cannot be undone.",
-    "delete": "Delete"
+    "delete": "Delete",
+    "editNote": "Edit Note",
+    "addNote": "Add Note"
   },
   "NotesSection": {
     "newNote": "New Note",
-    "noNotesYet": "No notes yet."
+    "noNotesYet": "No notes yet.",
+    "notes": "Notes"
   },
   "NotificationBell": {
     "notifications": "Notifications",
@@ -1425,7 +1587,11 @@
     "kept30Days": "Kept 30 days"
   },
   "NotificationRow": {
-    "unread": "Unread"
+    "unread": "Unread",
+    "deleteNotification": "Delete notification",
+    "dismissNotification": "Dismiss notification",
+    "delete": "Delete",
+    "dismiss": "Dismiss"
   },
   "NotificationsContainer": {
     "notifications": "Notifications",
@@ -1472,14 +1638,18 @@
   "PrerankBreakdown": {
     "lexicalPreRank": "Lexical pre-rank",
     "internalRelevanceScoreUsedTo": "Internal relevance score used to pick which jobs get AI-analyzed. Each hit is weighted by how rare the term is across the board. Not an AI match — compare it against the % above to gauge pre-rank accuracy.",
-    "location": "Location:"
+    "location": "Location:",
+    "title": "Title",
+    "keywords": "Keywords"
   },
   "ProfileContainer": {
     "profile": "Profile",
     "documents": "documents",
     "new": "New",
     "addNewResume": "Add New Resume",
-    "addNewCoverLetter": "Add New Cover Letter"
+    "addNewCoverLetter": "Add New Cover Letter",
+    "loading": "Loading...",
+    "loadMore": "Load More"
   },
   "ProfileDropdown": {
     "userMenu": "User menu,",
@@ -1490,10 +1660,16 @@
     "aiUsage": "AI Usage",
     "support": "Support",
     "wiki": "Wiki",
-    "logout": "Logout"
+    "logout": "Logout",
+    "myAccount": "My Account"
   },
   "PromptInput": {
-    "uploadFiles": "Upload files"
+    "uploadFiles": "Upload files",
+    "noFilesMatchTheAccepted": "No files match the accepted types.",
+    "allFilesExceedTheMaximum": "All files exceed the maximum size.",
+    "tooManyFilesSomeWere": "Too many files. Some were not added.",
+    "stop": "Stop",
+    "submit": "Submit"
   },
   "ProviderModelTable": {
     "byProviderAndModel": "By provider and model",
@@ -1513,7 +1689,9 @@
     "deleteQuestion2": "Delete Question",
     "areYouSureYouWant": "Are you sure you want to delete this question? This action cannot be undone.",
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "showLess": "Show less",
+    "showMore": "Show more"
   },
   "QuestionForm": {
     "question": "Question *",
@@ -1521,7 +1699,11 @@
     "skillTags": "Skill Tags",
     "answer": "Answer *",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "editQuestion": "Edit Question",
+    "addQuestion": "Add Question",
+    "updateThisQuestionInYour": "Update this question in your question bank.",
+    "addAQuestionToYour": "Add a question to your question bank."
   },
   "QuestionList": {
     "noQuestionsFoundCreateYour": "No questions found. Create your first question to get started."
@@ -1537,7 +1719,9 @@
   },
   "QuestionsSidebar": {
     "skillTags": "Skill Tags",
-    "all": "{totalQuestions} All"
+    "all": "{totalQuestions} All",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
   },
   "RadialChartSvg": {
     "score": "Score"
@@ -1557,7 +1741,8 @@
     "recent": "Recent {value}",
     "avatar": "Avatar",
     "js": "JS",
-    "startActivity": "Start Activity"
+    "startActivity": "Start Activity",
+    "unknown": "Unknown"
   },
   "RecordsCount": {
     "showing": "Showing",
@@ -1611,11 +1796,16 @@
     "setAsDefault": "Set as default",
     "editCoverLetter": "Edit Cover Letter",
     "exportToPdf": "Export to PDF",
-    "delete": "Delete"
+    "delete": "Delete",
+    "resume": "Resume",
+    "coverLetter": "Cover letter",
+    "coverLetter2": "Cover Letter"
   },
   "ReviewDetails": {
     "reviewedOn": "Reviewed on",
-    "via": "via"
+    "via": "via",
+    "hideFullReview": "Hide full review",
+    "showFullReview": "Show full review"
   },
   "ReviewResumeResult": {
     "couldnTReview": "Couldn't review",
@@ -1653,17 +1843,27 @@
   "Sidebar": {
     "jobsync": "JobSync"
   },
+  "SidebarToggle": {
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
   "SigninForm": {
     "email": "Email",
     "idExampleCom": "id@example.com",
-    "password": "Password"
+    "password": "Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "login": "Login"
   },
   "SignupForm": {
     "fullName": "Full Name",
     "yourName": "Your Name",
     "email": "Email",
     "idExampleCom": "id@example.com",
-    "password": "Password"
+    "password": "Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "createAnAccount": "Create an account"
   },
   "SkillsSectionCard": {
     "edit": "Edit",
@@ -1688,7 +1888,10 @@
     "overview": "Overview",
     "interviewer": "Interviewer",
     "prepList": "Prep List",
-    "of": "{asked} of {total}"
+    "of": "{asked} of {total}",
+    "nothingIsRemovedFromThe": "Nothing is removed from the job's Contacts tab or your question bank.",
+    "nothingIsRemovedFromThe2": "Nothing is removed from the job's Contacts tab.",
+    "nothingIsRemovedFromYour": "Nothing is removed from your question bank."
   },
   "StageHistoryList": {
     "stageHistory": "STAGE HISTORY",
@@ -1719,14 +1922,17 @@
     "addQuestions": "Add Questions",
     "noQuestionsOnThisPrep": "No questions on this prep list yet.",
     "noAnswerYet": "No answer yet",
-    "asked": "Asked"
+    "asked": "Asked",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all"
   },
   "StaleSessionSignOut": {
     "yourSessionIsNoLonger": "Your session is no longer valid. Signing you out…"
   },
   "StatusSegment": {
     "status": "Status",
-    "selected": ", selected"
+    "selected": ", selected",
+    "more": "More"
   },
   "StepBasics": {
     "automationName": "Automation Name",
@@ -1750,7 +1956,8 @@
     "noResumesFoundPleaseCreate": "No resumes found. Please create a resume with enough content in your profile first.",
     "aResumeNeedsAtLeast": "A resume needs at least",
     "sectionsAnAttachedFileDoes": "sections — an attached file does not count. Fill it in under",
-    "profile": "Profile"
+    "profile": "Profile",
+    "noneOfYourResumesCan": "None of your resumes can be used yet."
   },
   "StepReview": {
     "name": "Name",
@@ -1763,7 +1970,12 @@
     "resume": "Resume",
     "matchThreshold": "Match Threshold",
     "schedule": "Schedule",
-    "dailyAt": "Daily at"
+    "dailyAt": "Daily at",
+    "any": "Any",
+    "anyLocation": "Any location",
+    "yes": "Yes",
+    "no": "No",
+    "notSelected": "Not selected"
   },
   "StepSchedule": {
     "dailyRunTime": "Daily Run Time",
@@ -1772,7 +1984,8 @@
     "theAutomationWillRunDaily": "The automation will run daily at this time (server timezone)"
   },
   "StructureWithAiCard": {
-    "aFileIsAttachedStructure": "A file is attached. Structure it into sections using AI."
+    "aFileIsAttachedStructure": "A file is attached. Structure it into sections using AI.",
+    "structureWithAi": "Structure with AI"
   },
   "SummarySectionCard": {
     "edit": "Edit"
@@ -1808,7 +2021,8 @@
     "questions": "# Questions",
     "actions": "Actions",
     "toggleMenu": "Toggle menu",
-    "delete": "Delete"
+    "delete": "Delete",
+    "skillIsInUse": "Skill is in use!"
   },
   "TargetingFields": {
     "targetJobTitles": "Target job titles",
@@ -1840,14 +2054,20 @@
     "description": "Description",
     "cancel": "Cancel",
     "saveStart": "Save & Start",
-    "save": "Save"
+    "save": "Save",
+    "editTask": "Edit Task",
+    "addTask": "Add Task",
+    "updateTheDetailsOfThis": "Update the details of this task.",
+    "addANewTaskTo": "Add a new task to track."
   },
   "TasksContainer": {
     "noTasksFoundCreateYour": "No tasks found. Create your first task to get started."
   },
   "TasksSidebar": {
     "activityTypes": "Activity Types",
-    "all": "All"
+    "all": "All",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
   },
   "TasksTable": {
     "hasDescription": "Has description",
@@ -1863,7 +2083,9 @@
     "status": "Status",
     "priority": "Priority",
     "progress": "Progress",
-    "noTasksFoundCreateYour": "No tasks found. Create your first task to get started."
+    "noTasksFoundCreateYour": "No tasks found. Create your first task to get started.",
+    "markAsInProgress": "Mark as in progress",
+    "markAsComplete": "Mark as complete"
   },
   "TasksToolbar": {
     "tasks": "Tasks",
@@ -1886,7 +2108,10 @@
   },
   "UpdateStatusMenu": {
     "updateStatus": "Update Status",
-    "changeStatus": "Change status"
+    "changeStatus": "Change status",
+    "addStage": "Add Stage",
+    "addInterviewers": "Add Interviewers",
+    "addToPrepList": "Add to Prep List"
   },
   "UsageSummaryCards": {
     "totalTokens": "Total tokens",

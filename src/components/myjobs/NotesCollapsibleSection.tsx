@@ -114,7 +114,7 @@ export function NotesCollapsibleSection({
   const inlineEditor = (
     <div className="border rounded-lg p-4 space-y-3">
       <p className="text-sm font-medium">
-        {editingNote ? "Edit Note" : "Add Note"}
+        {editingNote ? t("editNote") : t("addNote")}
       </p>
       <TiptapEditor
         field={

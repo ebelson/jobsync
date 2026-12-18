@@ -206,13 +206,13 @@ export function AutomationList({
                         <span className="font-medium text-foreground">
                           {t("titles")}
                         </span>{" "}
-                        {atsTitles.length ? atsTitles.join(", ") : "Not set"}
+                        {atsTitles.length ? atsTitles.join(", ") : t("notSet")}
                       </span>
                       <span>
                         <span className="font-medium text-foreground">
                           {t("keywords")}
                         </span>{" "}
-                        {atsKeywords.length ? atsKeywords.join(", ") : "Any"}
+                        {atsKeywords.length ? atsKeywords.join(", ") : t("any")}
                       </span>
                       <span>
                         <span className="font-medium text-foreground">
@@ -220,7 +220,7 @@ export function AutomationList({
                         </span>{" "}
                         {atsLocations.length
                           ? atsLocations.join(", ")
-                          : "Any location"}
+                          : t("anyLocation")}
                       </span>
                       <span>
                         <span className="font-medium text-foreground">
@@ -339,7 +339,7 @@ export function AutomationList({
               disabled={isDeleting}
               className="bg-destructive-bg text-destructive-foreground hover:bg-destructive-bg/90"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? t("deleting") : t("delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

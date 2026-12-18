@@ -84,7 +84,7 @@ export function AddQuestionResult({ output }: { output: AgentAddQuestionResult }
             <li key={item.index}>
               {storedQuestion(item)}{" "}
               <span className="text-xs text-muted-foreground">
-                · {item.mode === "replace" ? "Answer replaced" : "Answer added"}
+                · {item.mode === "replace" ? t("answerReplaced") : t("answerAdded")}
               </span>
             </li>
           ))}

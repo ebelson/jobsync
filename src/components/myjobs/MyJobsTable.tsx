@@ -127,7 +127,7 @@ function MyJobsTable({
                 <TableCell className="hidden md:table-cell w-[120px] whitespace-nowrap">
                   {job.appliedDate
                     ? format(job.appliedDate, "PP")
-                    : "Not Applied"}
+                    : t("notApplied")}
                   {job.createdAt && (
                     <span className="block text-xs text-muted-foreground">
                       {t("added")} {format(job.createdAt, "PP")}

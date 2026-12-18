@@ -306,7 +306,7 @@ function AiSettings() {
                       {t("loadingModels")}
                     </span>
                   ) : (
-                    "Select Model"
+                    t("selectModel")
                   )
                 }
               />

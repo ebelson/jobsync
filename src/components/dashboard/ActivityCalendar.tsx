@@ -78,8 +78,8 @@ export default function ActivityCalendar({
                 }}
               >
                 <div><strong>{format(parseISO(day.day), "EEE MMM d, yyyy")}</strong></div>
-                <div>{day.value} {t("job")}{Number(day.value) === 1 ? "" : "s"} {t("applied")}</div>
-                <div>{hours} {t("hr")}{hours === 1 ? "" : "s"} {t("activity")}</div>
+                <div>{t("jobsApplied", { count: Number(day.value) })}</div>
+                <div>{t("hoursActivity", { count: hours })}</div>
               </div>
             );
           }}

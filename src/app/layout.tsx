@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { NextIntlClientProvider } from "next-intl";
+import { DateLocale } from "@/components/DateLocale";
 import { getLocale, getMessages, getTimeZone } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: Readonly<Props>) {
           disableTransitionOnChange
         >
           <NextIntlClientProvider locale={locale} messages={messages} timeZone={timeZone}>
+            <DateLocale />
             {children}
             <Toaster />
           </NextIntlClientProvider>

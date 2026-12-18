@@ -170,8 +170,8 @@ export function AgentChatInput() {
           <div className="min-w-0 flex-1">
             <p className="text-xs text-muted-foreground">
               {approvalPending
-                ? "Queued — waiting on your approval above"
-                : "Queued — sends when the current reply finishes"}
+                ? t("queuedWaitingOnYourApproval")
+                : t("queuedSendsWhenTheCurrent")}
             </p>
             <p className="truncate">{queuedText(queued.parts)}</p>
           </div>
@@ -229,10 +229,10 @@ export function AgentChatInput() {
         />
         <PromptInputFooter>
           <span className="text-xs text-muted-foreground">
-            {approvalPending && !queued ? "Waiting on your approval above" : ""}
+            {approvalPending && !queued ? t("waitingOnYourApprovalAbove") : ""}
           </span>
           <PromptInputSubmit
-            aria-label={isGenerating ? "Stop response" : "Send"}
+            aria-label={isGenerating ? t("stopResponse") : t("send")}
             disabled={!isGenerating && !canSend}
             className="[&_svg]:size-3.5"
             onStop={onStop}

@@ -3,6 +3,7 @@
 import { RadialChartComponent } from "@/components/RadialChartSvg";
 import type { ResumeScores } from "@/models/ai.schemas";
 import { TL } from "@/components/TL";
+import { useTranslations } from "next-intl";
 
 // Started as a copy of the retired review sheet's ScoresSection, kept
 // separate so that surface could be deleted without touching this one.
@@ -14,9 +15,10 @@ export function AgentReviewScoreCard({
   scores: ResumeScores;
   size?: number;
 }) {
+  const t = useTranslations("AgentReviewScoreCard");
   const items = [
-    { label: "Impact", value: scores.impact },
-    { label: "Clarity", value: scores.clarity },
+    { label: t("impact"), value: scores.impact },
+    { label: t("clarity"), value: scores.clarity },
     { label: "ATS", value: scores.atsCompatibility },
   ];
 

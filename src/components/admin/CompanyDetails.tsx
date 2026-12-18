@@ -92,7 +92,7 @@ function CompanyDetails({ details }: CompanyDetailsProps) {
       setAlert({
         openState: true,
         deleteAction: false,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: blockedDescription(total, dismissedJobsCount),
       });
     } else {

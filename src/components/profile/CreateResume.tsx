@@ -62,10 +62,10 @@ function CreateResume({
   const [selectedModel, setSelectedModel] = useState<AiModel>(defaultModel);
   const router = useRouter();
 
-  const pageTitle = resumeToEdit ? "Edit Resume Title" : "Create Resume";
+  const pageTitle = resumeToEdit ? t("editResumeTitle") : t("createResume");
   const pageDescription = resumeToEdit
-    ? "Update the title of this resume."
-    : "Create a new resume for your profile.";
+    ? t("updateTheTitleOfThis")
+    : t("createANewResumeFor");
 
   const form = useForm<z.infer<typeof CreateResumeFormSchema>>({
     resolver: zodResolver(CreateResumeFormSchema),

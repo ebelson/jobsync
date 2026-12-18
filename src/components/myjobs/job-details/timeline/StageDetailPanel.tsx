@@ -95,10 +95,10 @@ export function StageDetailPanel({
             </ul>
             <p className="mt-2">
               {interviewerCount > 0 && prepCount > 0
-                ? "Nothing is removed from the job's Contacts tab or your question bank."
+                ? t("nothingIsRemovedFromThe")
                 : interviewerCount > 0
-                  ? "Nothing is removed from the job's Contacts tab."
-                  : "Nothing is removed from your question bank."}
+                  ? t("nothingIsRemovedFromThe2")
+                  : t("nothingIsRemovedFromYour")}
             </p>
           </>
         )}

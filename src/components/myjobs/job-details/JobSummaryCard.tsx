@@ -76,8 +76,8 @@ export function JobSummaryCard({
               {job.appliedDate
                 ? format(new Date(job.appliedDate), "PP")
                 : job.applied
-                  ? "Yes, no date"
-                  : "Not applied"}
+                  ? t("yesNoDate")
+                  : t("notApplied")}
             </p>
           </div>
           <div>

@@ -113,7 +113,7 @@ export function DiscoveredJobRow({
             disabled={isLoading || runInProgress}
             title={
               runInProgress
-                ? "A run is in progress. Wait until it completes."
+                ? t("aRunIsInProgress")
                 : undefined
             }
           >

@@ -95,7 +95,7 @@ export function StagePrepList({
                   allExpanded && "rotate-180",
                 )}
               />
-              {allExpanded ? "Collapse all" : "Expand all"}
+              {allExpanded ? t("collapseAll") : t("expandAll")}
             </Button>
           )}
           <Button

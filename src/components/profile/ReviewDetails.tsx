@@ -66,7 +66,7 @@ export function ReviewDetails({ reviewData }: ReviewDetailsProps) {
 
       <CollapsibleTrigger asChild>
         <Button variant="ghost" size="sm" className="mt-2 h-7 px-2 text-xs">
-          {expanded ? "Hide full review" : "Show full review"}
+          {expanded ? t("hideFullReview") : t("showFullReview")}
           <ChevronDown
             className={`ml-1 h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`}
           />

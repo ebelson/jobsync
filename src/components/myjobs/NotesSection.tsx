@@ -89,7 +89,7 @@ export function NotesSection({
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted-foreground">
             {notes.length === 0
-              ? "Notes"
+              ? t("notes")
               : notes.length === 1
                 ? "1 note on this job"
                 : `${notes.length} notes on this job`}

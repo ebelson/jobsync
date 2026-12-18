@@ -105,7 +105,7 @@ function AddJobStageType({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {type ? "Edit Stage" : "Add New Stage"}
+            {type ? t("editStage") : t("addNewStage")}
           </DialogTitle>
           <DialogDescription>
             {t("stagesAreTheStepsA")}

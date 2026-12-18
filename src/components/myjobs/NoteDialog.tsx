@@ -82,11 +82,11 @@ export function NoteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{editNote ? "Edit Note" : "Add Note"}</DialogTitle>
+          <DialogTitle>{editNote ? t("editNote") : t("addNote")}</DialogTitle>
           <DialogDescription>
             {editNote
-              ? "Update this note on the job application."
-              : "Add a note to this job application."}
+              ? t("updateThisNoteOnThe")
+              : t("addANoteToThis")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>

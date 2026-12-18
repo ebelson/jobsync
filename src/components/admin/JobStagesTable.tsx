@@ -49,7 +49,7 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
     if (stages > 0) {
       setAlert({
         openState: true,
-        title: "Stage type is in use!",
+        title: t("stageTypeIsInUse"),
         description: `This stage type is used by ${stages} job stage${
           stages === 1 ? "" : "s"
         }. Change or remove those stages before deleting the type.`,

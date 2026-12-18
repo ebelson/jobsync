@@ -94,7 +94,7 @@ export function AutomationSummaryCard({
             <p className="text-sm font-medium">
               {automation.lastRunAt
                 ? format(new Date(automation.lastRunAt), "MMM d, h:mm a")
-                : "Never"}
+                : t("never")}
             </p>
           </div>
           <div>

@@ -120,8 +120,8 @@ export function NotificationRow({ item, variant, onRemove, onOpenLink }: Notific
       <Button
         variant="ghost"
         size="icon"
-        aria-label={isPage ? "Delete notification" : "Dismiss notification"}
-        title={isPage ? "Delete" : "Dismiss"}
+        aria-label={isPage ? t("deleteNotification") : t("dismissNotification")}
+        title={isPage ? t("delete") : t("dismiss")}
         className="h-7 w-7 shrink-0 text-muted-foreground"
         onClick={() => onRemove(item.id)}
       >

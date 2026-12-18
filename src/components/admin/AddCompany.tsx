@@ -51,7 +51,7 @@ function AddCompany({
   const t = useTranslations("AddCompany");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = editCompany ? "Edit Company" : "Add Company";
+  const pageTitle = editCompany ? t("editCompany") : t("addCompany");
 
   const form = useForm<z.infer<typeof AddCompanyFormSchema>>({
     resolver: zodResolver(AddCompanyFormSchema),

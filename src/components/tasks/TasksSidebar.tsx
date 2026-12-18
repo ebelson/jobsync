@@ -38,7 +38,7 @@ function TasksSidebar({
       <button
         onClick={() => setCollapsed((prev) => !prev)}
         className="absolute -right-3 top-4 z-10 flex items-center justify-center w-6 h-6 rounded-full border bg-background text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
       >
         {collapsed ? (
           <ChevronRight className="h-3.5 w-3.5" />

@@ -41,7 +41,7 @@ export function StepReview({
         <span className="font-medium text-right">
           {atsConfig.targetTitles?.length
             ? atsConfig.targetTitles.join(", ")
-            : "Any"}
+            : t("any")}
         </span>
       </div>
       <div className="flex justify-between gap-4">
@@ -51,7 +51,7 @@ export function StepReview({
             ? `${atsConfig.locations.join(", ")}${
                 atsConfig.strictLocation ? " (strict)" : ""
               }`
-            : "Any location"}
+            : t("anyLocation")}
         </span>
       </div>
       <div className="flex justify-between gap-4">
@@ -63,13 +63,13 @@ export function StepReview({
       <div className="flex justify-between gap-4">
         <span className="text-muted-foreground">{t("saveAdditionalListings")}</span>
         <span className="font-medium text-right">
-          {atsConfig.saveUnanalyzed !== false ? "Yes" : "No"}
+          {atsConfig.saveUnanalyzed !== false ? t("yes") : t("no")}
         </span>
       </div>
       <div className="flex justify-between">
         <span className="text-muted-foreground">{t("resume")}</span>
         <span className="font-medium">
-          {selectedResume?.title || "Not selected"}
+          {selectedResume?.title || t("notSelected")}
         </span>
       </div>
       <div className="flex justify-between">

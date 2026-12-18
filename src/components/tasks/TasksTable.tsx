@@ -234,8 +234,8 @@ function TasksTable({
           )}
           aria-label={
             task.status === "complete"
-              ? "Mark as in progress"
-              : "Mark as complete"
+              ? t("markAsInProgress")
+              : t("markAsComplete")
           }
         >
           {task.status === "complete" && <Check className="h-3 w-3" />}

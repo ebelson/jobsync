@@ -99,7 +99,7 @@ function AddContact({
   const t = useTranslations("AddContact");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = editContact ? "Edit Contact" : "Add Contact";
+  const pageTitle = editContact ? t("editContact") : t("addContact");
 
   const prefilled: ContactFormValues = {
     ...EMPTY_CONTACT,

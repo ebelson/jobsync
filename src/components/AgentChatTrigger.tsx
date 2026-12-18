@@ -13,7 +13,7 @@ export function AgentChatTrigger() {
     <Button
       variant="outline"
       className="relative"
-      aria-label={isOpen ? "Close assistant" : undefined}
+      aria-label={isOpen ? t("closeAssistant") : undefined}
       onClick={() => (isOpen ? close() : open())}
     >
       {isOpen ? (

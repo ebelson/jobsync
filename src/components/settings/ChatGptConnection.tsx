@@ -103,7 +103,7 @@ export default function ChatGptConnection() {
         ) : status.connected && !waitingForCallback ? (
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span className="text-muted-foreground">
-              {status.email ? `Signed in as ${status.email}` : "Signed in"}
+              {status.email ? `Signed in as ${status.email}` : t("signedIn")}
             </span>
             <div className="flex gap-2">
               <Button size="sm" variant="outline" onClick={start} disabled={busy}>

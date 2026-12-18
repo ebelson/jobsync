@@ -10,9 +10,11 @@ import {
 } from "@/components/ui/tooltip";
 import { useSidebar } from "@/context/SidebarContext";
 import { APP_CONSTANTS } from "@/lib/constants";
+import { useTranslations } from "next-intl";
 
 // Desktop counterpart to the mobile Sheet trigger in Header.
 function SidebarToggle() {
+  const t = useTranslations("SidebarToggle");
   const { expanded, toggle } = useSidebar();
 
   return (
@@ -25,14 +27,14 @@ function SidebarToggle() {
             onClick={toggle}
             aria-expanded={expanded}
             aria-controls={APP_CONSTANTS.SIDEBAR_DOM_ID}
-            aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+            aria-label={expanded ? t("collapseSidebar") : t("expandSidebar")}
             className="hidden sm:inline-flex"
           >
             <PanelLeft className="h-5 w-5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom">
-          {expanded ? "Collapse sidebar" : "Expand sidebar"}
+          {expanded ? t("collapseSidebar") : t("expandSidebar")}
           <kbd className="ml-2 rounded-sm border px-1 text-[10px]">⌘B</kbd>
         </TooltipContent>
       </Tooltip>

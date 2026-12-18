@@ -236,9 +236,9 @@ export function AddJob({
     });
   }
 
-  const pageTitle = editJob ? "Edit Job" : "Add Job";
+  const pageTitle = editJob ? tr("editJob") : tr("addJob");
   const pageDescription = editJob ? (
-    "Update the details of this job application."
+    tr("updateTheDetailsOfThis")
   ) : (
     <>
       {tr("trackANewJobApplication")}{" "}

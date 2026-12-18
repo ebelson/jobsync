@@ -305,7 +305,7 @@ const ProfileContainer = () => {
               disabled={loading}
               className="btn btn-primary"
             >
-              {loading ? "Loading..." : "Load More"}
+              {loading ? t("loading") : t("loadMore")}
             </Button>
           </div>
         )}

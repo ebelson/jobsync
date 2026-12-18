@@ -54,10 +54,10 @@ export function CompanyDetailsHeader({
         })
       : null;
   const links = [
-    { label: "Open website", href: company.websiteUrl ? formatUrl(company.websiteUrl) : null },
-    { label: "Open careers page", href: company.careersUrl ? formatUrl(company.careersUrl) : null },
-    { label: "Open LinkedIn", href: company.linkedinUrl ? formatUrl(company.linkedinUrl) : null },
-    { label: "Open job board", href: boardUrl },
+    { label: t("openWebsite"), href: company.websiteUrl ? formatUrl(company.websiteUrl) : null },
+    { label: t("openCareersPage"), href: company.careersUrl ? formatUrl(company.careersUrl) : null },
+    { label: t("openLinkedin"), href: company.linkedinUrl ? formatUrl(company.linkedinUrl) : null },
+    { label: t("openJobBoard"), href: boardUrl },
   ].filter((link): link is { label: string; href: string } => !!link.href);
 
   return (
@@ -89,7 +89,7 @@ export function CompanyDetailsHeader({
             <Eye className="h-4 w-4 sm:mr-2" />
           )}
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            {company.watched ? "Unwatch" : "Watch"}
+            {company.watched ? t("unwatch") : t("watch")}
           </span>
         </Button>
         <Button variant="outline" className="cursor-pointer" onClick={onEdit}>

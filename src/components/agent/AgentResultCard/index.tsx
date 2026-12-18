@@ -24,7 +24,7 @@ export function AgentResultCard({ part }: { part: ToolUIPart }) {
   if (part.state === "output-error") {
     return (
       <div className="rounded-sm border p-3 text-sm">
-        {knownError(part) ?? "That could not be completed. Try asking again."}
+        {knownError(part) ?? t("thatCouldNotBeCompleted")}
       </div>
     );
   }

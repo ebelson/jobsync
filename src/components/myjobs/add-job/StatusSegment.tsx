@@ -51,7 +51,7 @@ export function StatusSegment({
                 moreSelected && SEGMENT_CHECKED_CLASS,
               )}
             >
-              {moreSelected?.label ?? "More"}
+              {moreSelected?.label ?? t("more")}
               {moreSelected && <span className="sr-only">{t("selected")}</span>}
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

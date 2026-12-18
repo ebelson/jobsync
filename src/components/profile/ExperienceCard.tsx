@@ -57,7 +57,7 @@ function ExperienceCard({
               <h3><TL>{Company.label}</TL></h3>
               <CardDescription>
                 {format(startDate, "MMM yyyy")} -{" "}
-                {endDate ? format(endDate, "MMM yyyy") : "Present"}
+                {endDate ? format(endDate, "MMM yyyy") : t("present")}
                 <br />
                 <TL>{location.label}</TL>
               </CardDescription>

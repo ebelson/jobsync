@@ -19,12 +19,14 @@ import RecentCardToggle from "@/components/dashboard/RecentCardToggle";
 import WeeklyBarChartToggle from "@/components/dashboard/WeeklyBarChartToggle";
 
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Dashboard",
 };
 
 export default async function Dashboard() {
+  const t = await getTranslations("DashboardPage");
   // Server-computed so server and browser agree on "today"
   const today = format(new Date(), "yyyy-MM-dd");
   const [
@@ -65,13 +67,13 @@ export default async function Dashboard() {
           <WeeklyBarChartToggle
             charts={[
               {
-                label: "Jobs",
+                label: t("jobs"),
                 data: weeklyData,
                 keys: ["value"],
                 axisLeftLegend: "JOBS APPLIED",
               },
               {
-                label: "Activities",
+                label: t("activities"),
                 data: activitiesData.data,
                 keys: activitiesData.keys,
                 groupMode: "stacked",

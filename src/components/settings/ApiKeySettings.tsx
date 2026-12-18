@@ -148,7 +148,7 @@ function ApiKeySettings() {
         const title =
           verifyData.reason === "unreachable"
             ? `Cannot reach ${PROVIDERS.find((p) => p.id === provider)?.name ?? provider}`
-            : "Verification failed";
+            : t("verificationFailed");
         toastError(verifyData.error || "Could not verify the key", title);
         return;
       }
@@ -303,7 +303,7 @@ function ApiKeySettings() {
                   <div className="space-y-3">
                     <div>
                       <Label htmlFor={`key-${provider.id}`}>
-                        {isBaseUrl ? "Base URL" : "API Key"}
+                        {isBaseUrl ? t("baseUrl") : "API Key"}
                       </Label>
                       <Input
                         id={`key-${provider.id}`}
@@ -349,7 +349,7 @@ function ApiKeySettings() {
                       }}
                     >
                       <Plus className="h-3 w-3 mr-1" />
-                      {existingKey ? "Update Key" : "Add Key"}
+                      {existingKey ? t("updateKey") : t("addKey")}
                     </Button>
                     {existingKey && (
                       <AlertDialog>
@@ -366,7 +366,7 @@ function ApiKeySettings() {
                               <Trash2 className="h-3 w-3" />
                             )}
                             {isBaseUrl && (
-                              <span className="ml-1">{defaultUrl ? "Reset to default" : "Remove"}</span>
+                              <span className="ml-1">{defaultUrl ? t("resetToDefault") : t("remove")}</span>
                             )}
                           </Button>
                         </AlertDialogTrigger>
@@ -375,7 +375,7 @@ function ApiKeySettings() {
                             <AlertDialogTitle>
                               {isBaseUrl
                                 ? `${defaultUrl ? "Reset" : "Remove"} ${provider.name} Base URL`
-                                : "Delete API Key"}
+                                : t("deleteApiKey")}
                             </AlertDialogTitle>
                             <AlertDialogDescription>
                               {isBaseUrl ? (
@@ -395,7 +395,7 @@ function ApiKeySettings() {
                             <AlertDialogAction
                               onClick={() => handleDelete(provider.id)}
                             >
-                              {isBaseUrl ? (defaultUrl ? "Reset" : "Remove") : "Delete"}
+                              {isBaseUrl ? (defaultUrl ? t("reset") : t("remove")) : t("delete")}
                             </AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>

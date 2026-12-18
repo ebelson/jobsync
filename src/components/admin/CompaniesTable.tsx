@@ -60,7 +60,7 @@ function CompaniesTable({
     if (totalJobs > 0) {
       setAlert({
         openState: true,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: `This company has ${totalJobs} associated job${
           totalJobs === 1 ? "" : "s"
         } (applied or not). Remove or reassign them before deleting this company.`,
@@ -267,7 +267,7 @@ function CompaniesTable({
                         ) : (
                           <Eye className="mr-2 h-4 w-4" />
                         )}
-                        {company.watched ? "Unwatch" : "Watch"}
+                        {company.watched ? t("unwatch") : t("watch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-red-600 cursor-pointer"

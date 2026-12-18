@@ -91,7 +91,7 @@ export function ClearJobsDialog({
             {clearing ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              "Delete"
+              t("delete")
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

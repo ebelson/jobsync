@@ -149,7 +149,7 @@ export function AddStageDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[480px] max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{stage ? "Edit Stage" : "Add Stage"}</DialogTitle>
+          <DialogTitle>{stage ? tr("editStage") : tr("addStage")}</DialogTitle>
           <DialogDescription>{jobLabel}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -367,7 +367,7 @@ export function AddStageDialog({
                 {tr("cancel")}
               </Button>
               <Button type="submit" disabled={isPending}>
-                {stage ? "Save Changes" : "Add Stage"}
+                {stage ? tr("saveChanges") : tr("addStage")}
                 {isPending && <Loader className="h-4 w-4 shrink-0 spinner" />}
               </Button>
             </DialogFooter>

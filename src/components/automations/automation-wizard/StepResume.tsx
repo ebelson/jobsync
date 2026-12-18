@@ -82,7 +82,7 @@ export function StepResume({
       {resumes.length > 0 && incompleteCount > 0 && (
         <p className="text-sm text-orange-600 dark:text-orange-500">
           {incompleteCount === resumes.length
-            ? "None of your resumes can be used yet."
+            ? t("noneOfYourResumesCan")
             : `${incompleteCount} of your resumes can't be selected.`}{" "}
           {t("aResumeNeedsAtLeast")} {min} {t("sectionsAnAttachedFileDoes")}{" "}
           <Link href="/dashboard/profile" className="underline">

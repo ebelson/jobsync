@@ -136,7 +136,7 @@ export function AddPrepQuestionsDialog({
 
   const doneLabel =
     selected.length === 0
-      ? "Done"
+      ? t("done")
       : `Done — ${selected.length} question${
           selected.length === 1 ? "" : "s"
         } added to prep list`;

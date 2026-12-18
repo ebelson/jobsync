@@ -53,10 +53,10 @@ function AddExperience({
   const [companies, setCompanies] = useState<Company[]>([]);
   const [locations, setLocations] = useState<JobLocation[]>([]);
   const [jobTitles, setJobTitles] = useState<JobTitle[]>([]);
-  const pageTitle = experienceToEdit ? "Edit Experience" : "Add Experience";
+  const pageTitle = experienceToEdit ? t("editExperience") : t("addExperience");
   const pageDescription = experienceToEdit
-    ? "Update this work experience on your resume."
-    : "Add a work experience to your resume.";
+    ? t("updateThisWorkExperienceOn")
+    : t("addAWorkExperienceTo");
   const [isPending, startTransition] = useTransition();
   const form = useForm<z.infer<typeof AddExperienceFormSchema>>({
     resolver: zodResolver(AddExperienceFormSchema),
@@ -257,7 +257,7 @@ function AddExperience({
                       }}
                     />
                     <FormLabel className="flex items-center ml-4 mb-2">
-                      {field.value ? "Current Job" : "Job Ended"}
+                      {field.value ? t("currentJob") : t("jobEnded")}
                     </FormLabel>
 
                     <FormMessage />

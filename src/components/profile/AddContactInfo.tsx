@@ -46,11 +46,11 @@ function AddContactInfo({
   const [showLink2, setShowLink2] = useState(false);
 
   const pageTitle = contactInfoToEdit
-    ? "Edit Contact Info"
-    : "Add Contact Info";
+    ? t("editContactInfo")
+    : t("addContactInfo");
   const pageDescription = contactInfoToEdit
-    ? "Update your contact information on your resume."
-    : "Add your contact information to your resume.";
+    ? t("updateYourContactInformationOn")
+    : t("addYourContactInformationTo");
 
   const form = useForm<z.infer<typeof AddContactInfoFormSchema>>({
     resolver: zodResolver(AddContactInfoFormSchema),

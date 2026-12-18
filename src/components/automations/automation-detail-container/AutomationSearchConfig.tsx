@@ -57,7 +57,7 @@ export function AutomationSearchConfig({
         ) : (
           <ChevronDown className="h-4 w-4 mr-1" />
         )}
-        {showSearchConfig ? "Show less" : "Show more"}
+        {showSearchConfig ? t("showLess") : t("showMore")}
       </Button>
 
       {showSearchConfig && (
@@ -91,7 +91,7 @@ export function AutomationSearchConfig({
             <p className="text-sm font-medium">
               {greenhouseConfig.targetTitles?.length
                 ? greenhouseConfig.targetTitles.join(", ")
-                : "Any"}
+                : t("any")}
             </p>
           </div>
           <div>
@@ -99,7 +99,7 @@ export function AutomationSearchConfig({
             <p className="text-sm font-medium">
               {greenhouseConfig.keywords?.length
                 ? greenhouseConfig.keywords.join(", ")
-                : "None"}
+                : t("none")}
             </p>
           </div>
           <div>
@@ -109,7 +109,7 @@ export function AutomationSearchConfig({
                 ? `${greenhouseConfig.locations.join(", ")}${
                     greenhouseConfig.strictLocation ? " (strict)" : ""
                   }`
-                : "Any location"}
+                : t("anyLocation")}
             </p>
           </div>
           <div>
@@ -124,8 +124,8 @@ export function AutomationSearchConfig({
             <p className="text-sm text-muted-foreground">{t("extraListings")}</p>
             <p className="text-sm font-medium">
               {greenhouseConfig.saveUnanalyzed !== false
-                ? "Saved"
-                : "Not saved"}
+                ? t("saved")
+                : t("notSaved")}
             </p>
           </div>
         </div>

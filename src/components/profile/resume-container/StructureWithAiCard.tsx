@@ -50,7 +50,7 @@ export function StructureWithAiCard({
           ) : (
             <Sparkles className="h-4 w-4 mr-2" />
           )}
-          {isStructuring ? "Structuring…" : "Structure with AI"}
+          {isStructuring ? "Structuring…" : t("structureWithAi")}
         </Button>
       </ResponsiveCardHeader>
     </Card>

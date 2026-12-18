@@ -103,8 +103,8 @@ export function JobCard({
           {job.appliedDate
             ? format(job.appliedDate, "PP")
             : job.applied
-              ? "Applied"
-              : "Not applied"}
+              ? t("applied")
+              : t("notApplied")}
         </span>
         {job.JobSource?.label && (
           <span className="flex min-w-0 items-center gap-1">

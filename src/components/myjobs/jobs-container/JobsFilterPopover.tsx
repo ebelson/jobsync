@@ -88,7 +88,7 @@ export function JobsFilterPopover({
   const total = counts?.total;
   const applyLabel =
     total === undefined
-      ? "Show jobs"
+      ? t("showJobs")
       : `Show ${total} ${total === 1 ? "job" : "jobs"}`;
 
   const segmented = (
@@ -141,7 +141,7 @@ export function JobsFilterPopover({
           size="sm"
           variant="outline"
           data-testid="job-filter-button"
-          aria-label={active ? `Filter jobs, ${active} active` : "Filter jobs"}
+          aria-label={active ? `Filter jobs, ${active} active` : t("filterJobs")}
           className={cn(
             "relative h-8 w-8 p-0",
             active > 0 && "border-foreground ring-2 ring-foreground/10",
@@ -170,7 +170,7 @@ export function JobsFilterPopover({
                 className="text-xs text-muted-foreground hover:text-foreground"
                 onClick={toggleAllStatuses}
               >
-                {allStatusesPicked ? "Clear" : "Select all"}
+                {allStatusesPicked ? t("clear") : t("selectAll")}
               </button>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">

@@ -30,6 +30,7 @@ import {
   createJobStageType,
   updateJobStageType,
 } from "@/actions/jobStageType.actions";
+import { useTranslations } from "next-intl";
 
 const AddJobStageTypeFormSchema = z.object({
   label: z
@@ -56,6 +57,7 @@ function AddJobStageType({
   statuses,
   reloadTypes,
 }: AddJobStageTypeProps) {
+  const t = useTranslations("AddJobStageType");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof AddJobStageTypeFormSchema>>({
@@ -103,11 +105,10 @@ function AddJobStageType({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {type ? "Edit Stage" : "Add New Stage"}
+            {type ? t("editStage") : t("addNewStage")}
           </DialogTitle>
           <DialogDescription>
-            Stages are the steps a job moves through — each one belongs to a
-            status, which the job takes on when the stage becomes current.
+            {t("stagesAreTheStepsA")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -117,10 +118,10 @@ function AddJobStageType({
               name="label"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Stage Name</FormLabel>
+                  <FormLabel>{t("stageName")}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="e.g. Take-home Exercise"
+                      placeholder={t("eGTakeHomeExercise")}
                       {...field}
                     />
                   </FormControl>
@@ -133,9 +134,9 @@ function AddJobStageType({
               name="statusId"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Parent Status</FormLabel>
+                  <FormLabel>{t("parentStatus")}</FormLabel>
                   <SelectFormCtrl
-                    label="status"
+                    label={t("status")}
                     options={statuses}
                     field={field}
                   />
@@ -149,10 +150,10 @@ function AddJobStageType({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t("cancel")}
               </Button>
               <Button type="submit" disabled={isPending}>
-                Save
+                {t("save")}
                 {isPending && (
                   <Loader className="ml-2 h-4 w-4 shrink-0 spinner" />
                 )}

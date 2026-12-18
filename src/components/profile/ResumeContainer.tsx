@@ -33,6 +33,7 @@ import {
 import { useResumeImport } from "./resume-container/useResumeImport";
 import { useResumePdfExport } from "./resume-container/useResumePdfExport";
 import { directInvokeParts } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 function ResumeContainer({
   resume,
@@ -41,6 +42,7 @@ function ResumeContainer({
   resume: Resume;
   defaultResumeId?: string | null;
 }) {
+  const t = useTranslations("ResumeContainer");
   const router = useRouter();
   const goBack = () => router.back();
   const isDefault = !!resume?.id && resume.id === defaultResumeId;
@@ -188,7 +190,7 @@ function ResumeContainer({
     if (!resume?.id) return;
     const { success, message } = await setDefaultResume(resume.id);
     if (success) {
-      toastSuccess("This resume is now your default.");
+      toastSuccess(t("thisResumeIsNowYour"));
       router.refresh();
     } else {
       toastError(message);
@@ -224,7 +226,7 @@ function ResumeContainer({
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <Sparkles className="h-4 w-4" />
-              AI Review
+              {t("aiReview")}
             </CardTitle>
             <ReviewDetails reviewData={parsedReviewData} />
           </CardHeader>

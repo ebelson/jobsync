@@ -11,8 +11,10 @@ import Loading from "../Loading";
 import { Button } from "../ui/button";
 import { RecordsCount } from "../RecordsCount";
 import { SearchInput } from "../SearchInput";
+import { useTranslations } from "next-intl";
 
 function ContactRolesContainer() {
+  const t = useTranslations("ContactRolesContainer");
   const [roles, setRoles] = useState<ContactRole[]>([]);
   const [totalRoles, setTotalRoles] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
@@ -54,12 +56,12 @@ function ContactRolesContainer() {
       <Card x-chunk="dashboard-06-chunk-0">
         <ResponsiveCardHeader>
           <div className="flex items-baseline gap-2">
-            <CardTitle>Contact Roles</CardTitle>
+            <CardTitle>{t("contactRoles")}</CardTitle>
             {!loading && totalRoles > 0 && (
               <RecordsCount
                 count={roles.length}
                 total={totalRoles}
-                label="roles"
+                label={t("roles")}
               />
             )}
           </div>
@@ -67,7 +69,7 @@ function ContactRolesContainer() {
             <SearchInput
               value={searchTerm}
               onChange={setSearchTerm}
-              placeholder="Search roles..."
+              placeholder={t("searchRoles")}
             />
             <AddContactRole reloadRoles={reloadRoles} />
           </div>
@@ -86,7 +88,7 @@ function ContactRolesContainer() {
                 disabled={loading}
                 className="btn btn-primary"
               >
-                {loading ? "Loading..." : "Load More"}
+                {loading ? t("loading") : t("loadMore")}
               </Button>
             </div>
           )}

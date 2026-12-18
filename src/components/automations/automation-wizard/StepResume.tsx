@@ -22,6 +22,7 @@ import Link from "next/link";
 import { hasMinResumeSections } from "@/lib/resumeSections";
 import { APP_CONSTANTS } from "@/lib/constants";
 import { IncompleteResumeHint } from "@/components/IncompleteResumeHint";
+import { useTranslations } from "next-intl";
 
 export function StepResume({
   form,
@@ -30,6 +31,7 @@ export function StepResume({
   form: UseFormReturn<CreateAutomationInput>;
   resumes: WizardResume[];
 }) {
+  const t = useTranslations("StepResume");
   const selectableCount = resumes.filter((r) =>
     hasMinResumeSections(r.sectionCount),
   ).length;
@@ -43,11 +45,11 @@ export function StepResume({
         name="resumeId"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Resume for Matching</FormLabel>
+            <FormLabel>{t("resumeForMatching")}</FormLabel>
             <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="[&_[data-incomplete-hint]]:pointer-events-none">
-                  <SelectValue placeholder="Select a resume" />
+                  <SelectValue placeholder={t("selectAResume")} />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -66,7 +68,7 @@ export function StepResume({
               </SelectContent>
             </Select>
             <FormDescription>
-              Jobs will be matched against this resume
+              {t("jobsWillBeMatchedAgainst")}
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -74,19 +76,17 @@ export function StepResume({
       />
       {resumes.length === 0 && (
         <p className="text-sm text-orange-600 dark:text-orange-500">
-          No resumes found. Please create a resume with enough content in your
-          profile first.
+          {t("noResumesFoundPleaseCreate")}
         </p>
       )}
       {resumes.length > 0 && incompleteCount > 0 && (
         <p className="text-sm text-orange-600 dark:text-orange-500">
           {incompleteCount === resumes.length
-            ? "None of your resumes can be used yet."
+            ? t("noneOfYourResumesCan")
             : `${incompleteCount} of your resumes can't be selected.`}{" "}
-          A resume needs at least {min} sections — an attached file does not
-          count. Fill it in under{" "}
+          {t("aResumeNeedsAtLeast")} {min} {t("sectionsAnAttachedFileDoes")}{" "}
           <Link href="/dashboard/profile" className="underline">
-            Profile
+            {t("profile")}
           </Link>
           .
         </p>

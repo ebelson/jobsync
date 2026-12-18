@@ -10,6 +10,7 @@ import {
   getFromLocalStorage,
   saveToLocalStorage,
 } from "@/utils/localstorage.utils";
+import { useTranslations } from "next-intl";
 
 const PREVIEW_RESIZE_DEBOUNCE_MS = 250;
 const MAX_CANVAS_SCALE = 2;
@@ -67,6 +68,7 @@ export function PdfPreviewPane({
   onPageCountChange,
   className,
 }: PdfPreviewPaneProps) {
+  const t = useTranslations("PdfPreviewPane");
   const scrollRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
@@ -247,7 +249,7 @@ export function PdfPreviewPane({
   return (
     <div className={cn("flex min-h-0 flex-col gap-2", className)}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-medium">Preview</span>
+        <span className="text-sm font-medium">{t("preview")}</span>
         <div className="flex items-center gap-2">
           {hasPages && (
             <div className="flex items-center rounded-md border p-0.5">
@@ -255,19 +257,19 @@ export function PdfPreviewPane({
                 size="sm"
                 pressed={fitMode === "page"}
                 onPressedChange={() => onChangeFitMode("page")}
-                aria-label="Fit whole page"
+                aria-label={t("fitWholePage")}
                 className="h-6 px-2 text-xs"
               >
-                Fit page
+                {t("fitPage")}
               </Toggle>
               <Toggle
                 size="sm"
                 pressed={fitMode === "width"}
                 onPressedChange={() => onChangeFitMode("width")}
-                aria-label="Fit page width"
+                aria-label={t("fitPageWidth")}
                 className="h-6 px-2 text-xs"
               >
-                Fit width
+                {t("fitWidth")}
               </Toggle>
             </div>
           )}

@@ -29,6 +29,7 @@ import { COMPANY_SIZES } from "@/lib/constants";
 import { toastActionResult } from "@/lib/toast";
 import { addCompany, updateCompany } from "@/actions/company.actions";
 import { Company } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 type AddCompanyProps = {
   reloadCompanies: () => void;
@@ -47,9 +48,10 @@ function AddCompany({
   setDialogOpen,
   hideTrigger,
 }: AddCompanyProps) {
+  const t = useTranslations("AddCompany");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = editCompany ? "Edit Company" : "Add Company";
+  const pageTitle = editCompany ? t("editCompany") : t("addCompany");
 
   const form = useForm<z.infer<typeof AddCompanyFormSchema>>({
     resolver: zodResolver(AddCompanyFormSchema),
@@ -129,7 +131,7 @@ function AddCompany({
         >
           <PlusCircle className="h-3.5 w-3.5" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            New Company
+            {t("newCompany")}
           </span>
         </Button>
       )}
@@ -139,8 +141,7 @@ function AddCompany({
             <DialogTitle>{pageTitle}</DialogTitle>
             {editCompany && (
               <DialogDescription className="text-orange-600 dark:text-orange-500">
-                Caution: Editing name of the company will affect all the
-                related job records including your resume.
+                {t("cautionEditingNameOfThe")}
               </DialogDescription>
             )}
           </DialogHeader>
@@ -156,7 +157,7 @@ function AddCompany({
                   name="company"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Company Name</FormLabel>
+                      <FormLabel>{t("companyName")}</FormLabel>
                       <FormControl>
                         <Input {...field} />
                       </FormControl>
@@ -173,7 +174,7 @@ function AddCompany({
                   name="logoUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Company Logo URL</FormLabel>
+                      <FormLabel>{t("companyLogoUrl")}</FormLabel>
                       <FormControl>
                         <Input {...field} />
                       </FormControl>
@@ -188,9 +189,9 @@ function AddCompany({
                 name="websiteUrl"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Website</FormLabel>
+                    <FormLabel>{t("website")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://example.com" {...field} />
+                      <Input placeholder={t("httpsExampleCom")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -203,10 +204,10 @@ function AddCompany({
                 name="careersUrl"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Careers Page</FormLabel>
+                    <FormLabel>{t("careersPage")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="https://example.com/careers"
+                        placeholder={t("httpsExampleComCareers")}
                         {...field}
                       />
                     </FormControl>
@@ -221,9 +222,9 @@ function AddCompany({
                 name="industry"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Industry</FormLabel>
+                    <FormLabel>{t("industry")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Financial Services" {...field} />
+                      <Input placeholder={t("financialServices")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -236,9 +237,9 @@ function AddCompany({
                 name="size"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Size</FormLabel>
+                    <FormLabel>{t("size")}</FormLabel>
                     <SelectFormCtrl
-                      label="size"
+                      label={t("size2")}
                       options={COMPANY_SIZES.map((s) => ({ id: s, label: s }))}
                       field={field}
                     />
@@ -254,10 +255,10 @@ function AddCompany({
                   name="linkedinUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>LinkedIn</FormLabel>
+                      <FormLabel>{t("linkedin")}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="https://www.linkedin.com/company/example"
+                          placeholder={t("httpsWwwLinkedinComCompany")}
                           {...field}
                         />
                       </FormControl>
@@ -274,11 +275,11 @@ function AddCompany({
                   name="notes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Notes</FormLabel>
+                      <FormLabel>{t("notes")}</FormLabel>
                       <FormControl>
                         <Textarea
                           className="min-h-24"
-                          placeholder="Culture, red flags, what you learned on calls..."
+                          placeholder={t("cultureRedFlagsWhatYou")}
                           {...field}
                         />
                       </FormControl>
@@ -299,11 +300,11 @@ function AddCompany({
                       className="mt-2 md:mt-0 w-full"
                       onClick={closeDialog}
                     >
-                      Cancel
+                      {t("cancel")}
                     </Button>
                   </div>
                   <Button type="submit" disabled={!formState.isDirty}>
-                    Save
+                    {t("save")}
                     {isPending && (
                       <Loader className="h-4 w-4 shrink-0 spinner" />
                     )}

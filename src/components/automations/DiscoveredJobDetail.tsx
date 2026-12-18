@@ -34,6 +34,8 @@ import { MatchDetails } from "./MatchDetails";
 import { PrerankBreakdown } from "./PrerankBreakdown";
 import { TipTapContentViewer } from "@/components/TipTapContentViewer";
 import { CircularScore } from "@/components/CircularScore";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface DiscoveredJobDetailProps {
   job: DiscoveredJob | null;
@@ -50,6 +52,7 @@ export function DiscoveredJobDetail({
   onOpenChange,
   onRefresh,
 }: DiscoveredJobDetailProps) {
+  const t = useTranslations("DiscoveredJobDetail");
   const [loadingAction, setLoadingAction] = useState<
     "accept" | "dismiss" | "analyze" | null
   >(null);
@@ -63,14 +66,14 @@ export function DiscoveredJobDetail({
     try {
       const result = await analyzeDiscoveredJob(job.id);
       if (result.success) {
-        toastSuccess("AI match score is ready.", "Match analyzed");
+        toastSuccess(t("aiMatchScoreIsReady"), t("matchAnalyzed"));
         onOpenChange(false);
         onRefresh();
       } else {
         toastError(result.message);
       }
     } catch {
-      toastError("Failed to analyze job");
+      toastError(t("failedToAnalyzeJob"));
     } finally {
       setLoadingAction(null);
     }
@@ -81,14 +84,14 @@ export function DiscoveredJobDetail({
     try {
       const result = await acceptDiscoveredJob(job.id);
       if (result.success) {
-        toastSuccess("The job has been added to your tracked jobs.", "Job accepted");
+        toastSuccess(t("theJobHasBeenAdded"), t("jobAccepted"));
         onOpenChange(false);
         onRefresh();
       } else {
         toastError(result.message);
       }
     } catch {
-      toastError("Failed to accept job");
+      toastError(t("failedToAcceptJob"));
     } finally {
       setLoadingAction(null);
     }
@@ -99,14 +102,14 @@ export function DiscoveredJobDetail({
     try {
       const result = await dismissDiscoveredJob(job.id);
       if (result.success) {
-        toastSuccess("Job dismissed");
+        toastSuccess(t("jobDismissed"));
         onOpenChange(false);
         onRefresh();
       } else {
         toastError(result.message);
       }
     } catch {
-      toastError("Failed to dismiss job");
+      toastError(t("failedToDismissJob"));
     } finally {
       setLoadingAction(null);
     }
@@ -118,11 +121,11 @@ export function DiscoveredJobDetail({
         <DialogHeader>
           <div className="flex items-start justify-between gap-4 pr-8">
             <div className="min-w-0 space-y-1.5">
-              <DialogTitle>{job.JobTitle.label}</DialogTitle>
+              <DialogTitle><TL>{job.JobTitle.label}</TL></DialogTitle>
               <DialogDescription className="flex flex-wrap items-start gap-x-4 gap-y-1">
                 <span className="flex items-start gap-1">
                   <Building2 className="h-4 w-4 shrink-0 mt-0.5" />
-                  {job.Company.label}
+                  <TL>{job.Company.label}</TL>
                 </span>
                 <span className="flex items-start gap-1">
                   <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
@@ -139,7 +142,7 @@ export function DiscoveredJobDetail({
               job.matchScore != null && (
                 <div className="flex flex-col items-center gap-1 shrink-0">
                   <CircularScore score={job.matchScore} size="md" />
-                  <span className="text-xs text-muted-foreground">AI Match</span>
+                  <span className="text-xs text-muted-foreground">{t("aiMatch")}</span>
                 </div>
               )
             ) : (
@@ -154,7 +157,7 @@ export function DiscoveredJobDetail({
                 ) : (
                   <Sparkles className="h-4 w-4 mr-2" />
                 )}
-                Analyze match
+                {t("analyzeMatch")}
               </Button>
             )}
           </div>
@@ -164,7 +167,7 @@ export function DiscoveredJobDetail({
           <div className="space-y-4 pr-4">
             {job.jobUrl && (
               <div>
-                <span className="font-semibold mr-2">Job URL:</span>
+                <span className="font-semibold mr-2">{t("jobUrl")}</span>
                 <a
                   href={formatUrl(job.jobUrl)}
                   target="_blank"
@@ -179,8 +182,7 @@ export function DiscoveredJobDetail({
               <Badge variant="outline">{job.discoveryStatus}</Badge>
               {job.automation && (
                 <span className="text-sm text-muted-foreground">
-                  from {job.automation.name}
-                </span>
+                  {t("from", { name: job.automation.name })}</span>
               )}
             </div>
 
@@ -192,7 +194,7 @@ export function DiscoveredJobDetail({
             )}
 
             <div>
-              <h4 className="font-medium mb-2">Description</h4>
+              <h4 className="font-medium mb-2">{t("description")}</h4>
               <div className="text-sm text-muted-foreground">
                 <TipTapContentViewer content={job.description ?? ""} />
               </div>
@@ -214,7 +216,7 @@ export function DiscoveredJobDetail({
               ) : (
                 <X className="h-4 w-4 mr-2" />
               )}
-              Dismiss
+              {t("dismiss")}
             </Button>
             <Button onClick={handleAccept} disabled={loadingAction !== null}>
               {loadingAction === "accept" ? (
@@ -222,7 +224,7 @@ export function DiscoveredJobDetail({
               ) : (
                 <Check className="h-4 w-4 mr-2" />
               )}
-              Accept
+              {t("accept")}
             </Button>
           </DialogFooter>
         )}

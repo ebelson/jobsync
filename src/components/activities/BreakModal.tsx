@@ -9,6 +9,7 @@ import { BreakRing } from "./BreakRing";
 import { useActivity } from "@/context/ActivityContext";
 import { APP_CONSTANTS } from "@/lib/constants";
 import { toastSuccess } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 const formatClock = (totalSeconds: number) => {
   const safe = Math.max(totalSeconds, 0);
@@ -23,6 +24,7 @@ interface BreakModalProps {
 }
 
 export function BreakModal({ open, onClose }: BreakModalProps) {
+  const t = useTranslations("BreakModal");
   const {
     currentActivity,
     isOnBreak,
@@ -80,7 +82,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
   useEffect(() => {
     if (!isOver || overtimeWarnedRef.current || !breakStartedMs) return;
     overtimeWarnedRef.current = true;
-    toastSuccess("Break time is up");
+    toastSuccess(t("breakTimeIsUp"));
   }, [isOver, breakStartedMs]);
 
   if (!open || !currentActivity) return null;
@@ -129,7 +131,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
           onInteractOutside={(e) => e.preventDefault()}
           className="fixed left-[50%] top-[50%] z-50 w-full max-w-sm translate-x-[-50%] translate-y-[-50%] rounded-lg border bg-background p-6 shadow-lg"
         >
-          <DialogTitle className="sr-only">Break in progress</DialogTitle>
+          <DialogTitle className="sr-only">{t("breakInProgress")}</DialogTitle>
 
           {/* Only an unstarted break can be walked away from; once it is
               running the pause button is the way out. */}
@@ -140,7 +142,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
               className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2"
             >
               <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{t("close")}</span>
             </button>
           )}
 
@@ -150,8 +152,8 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
               <button
                 type="button"
                 disabled={pending}
-                aria-label={isOnBreak ? "Resume activity" : "Start break"}
-                title={isOnBreak ? "Resume activity" : "Start break"}
+                aria-label={isOnBreak ? t("resumeActivity") : t("startBreak")}
+                title={isOnBreak ? t("resumeActivity") : t("startBreak")}
                 onClick={isOnBreak ? handleResume : handleStart}
                 className="absolute inset-0 m-auto flex size-20 flex-col items-center justify-center gap-1 rounded-full bg-background text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
@@ -161,7 +163,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                   <Play className="size-8" />
                 )}
                 <span className="text-xs font-medium">
-                  {isOnBreak ? "Resume" : "Start"}
+                  {isOnBreak ? t("resume") : t("start")}
                 </span>
               </button>
             </div>
@@ -173,7 +175,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                   : formatClock(Math.ceil((plannedMs - elapsedMs) / 1000))}
               </div>
               <div className="text-sm text-muted-foreground">
-                {isOver ? "Break over" : "Break"}
+                {isOver ? t("breakOver") : t("break")}
               </div>
             </div>
 
@@ -181,7 +183,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Decrease break length"
+                aria-label={t("decreaseBreakLength")}
                 disabled={
                   plannedMinutes <= APP_CONSTANTS.ACTIVITY_BREAK_MIN_MINUTES
                 }
@@ -201,14 +203,13 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                   variant={preset === plannedMinutes ? "default" : "outline"}
                   onClick={() => changeLength(preset)}
                 >
-                  {preset} min
-                </Button>
+                  {t("min", { preset: preset })}</Button>
               ))}
 
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Increase break length"
+                aria-label={t("increaseBreakLength")}
                 disabled={
                   plannedMinutes >= APP_CONSTANTS.ACTIVITY_BREAK_MAX_MINUTES
                 }
@@ -234,7 +235,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                 ) : (
                   <Play className="mr-2 size-4" />
                 )}
-                {isOnBreak ? "Resume Activity" : "Start Break"}
+                {isOnBreak ? t("resumeActivity2") : t("startBreak2")}
               </Button>
               <Button
                 variant="outline"
@@ -242,7 +243,7 @@ export function BreakModal({ open, onClose }: BreakModalProps) {
                 onClick={() => setConfirmStopOpen(true)}
               >
                 <CircleStop className="mr-2 size-4 text-red-500 dark:text-red-400" />
-                Stop Activity
+                {t("stopActivity")}
               </Button>
             </div>
           </div>

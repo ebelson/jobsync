@@ -10,6 +10,7 @@ import {
 import { Star } from "lucide-react";
 import { AppVersionInfo } from "@/models/version.model";
 import packageJson from "../../package.json";
+import { useTranslations } from "next-intl";
 
 interface SupportDialogProps {
   open: boolean;
@@ -22,6 +23,7 @@ export function SupportDialog({
   onOpenChange,
   version,
 }: SupportDialogProps) {
+  const t = useTranslations("SupportDialog");
   const appVersion = packageJson.version;
   const currentYear = new Date().getFullYear();
 
@@ -29,7 +31,7 @@ export function SupportDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Support</DialogTitle>
+          <DialogTitle>{t("support")}</DialogTitle>
           <DialogDescription className="space-y-1">
             <a
               href="https://github.com/Gsync/jobsync/issues"
@@ -37,7 +39,7 @@ export function SupportDialog({
               rel="noopener noreferrer"
               className="block text-primary hover:underline"
             >
-              https://github.com/Gsync/jobsync/issues
+              {t("httpsGithubComGsyncJobsync")}
             </a>
             <a
               href="https://github.com/Gsync/jobsync/discussions"
@@ -45,7 +47,7 @@ export function SupportDialog({
               rel="noopener noreferrer"
               className="block text-primary hover:underline"
             >
-              https://github.com/Gsync/jobsync/discussions
+              {t("httpsGithubComGsyncJobsync2")}
             </a>
           </DialogDescription>
         </DialogHeader>
@@ -59,15 +61,15 @@ export function SupportDialog({
             <Star className="h-5 w-5 shrink-0 fill-amber-400 text-amber-500 transition-transform group-hover:scale-110" />
             <span className="space-y-0.5">
               <span className="block text-sm font-semibold">
-                Is JobSync helping your search? Give it a star
+                {t("isJobsyncHelpingYourSearch")}
               </span>
               <span className="block text-xs text-muted-foreground">
-                It takes one click and helps other job seekers find it.
+                {t("itTakesOneClickAnd")}
               </span>
             </span>
           </a>
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold">Version</h3>
+            <h3 className="text-sm font-semibold">{t("version")}</h3>
             <p className="text-sm text-muted-foreground">v{appVersion}</p>
             {version?.updateAvailable && (
               <p className="text-sm">
@@ -77,23 +79,21 @@ export function SupportDialog({
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
                 >
-                  {version.latest} is available
-                </a>
+                  {t("isAvailable", { latest: version.latest ?? "" })}</a>
               </p>
             )}
           </div>
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold">Copyright</h3>
+            <h3 className="text-sm font-semibold">{t("copyright")}</h3>
             <p className="text-sm text-muted-foreground">
-              © {currentYear} JobSync. All rights reserved.
-            </p>
+              {t("jobsyncAllRightsReserved", { currentYear: currentYear })}</p>
             <a
               href="https://jobsync.ca/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-primary hover:underline"
             >
-              https://jobsync.ca/
+              {t("httpsJobsyncCa")}
             </a>
           </div>
         </div>

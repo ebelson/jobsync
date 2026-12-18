@@ -29,6 +29,7 @@ import { downloadJobsList } from "./jobs-container/downloadJobsCsv";
 import { JobsToolbar } from "./jobs-container/JobsToolbar";
 import { EMPTY_JOB_FACETS, hasJobFacets } from "@/lib/jobs/jobFacets";
 import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
 
 type MyJobsProps = {
   statuses: JobStatus[];
@@ -47,6 +48,7 @@ function JobsContainer({
   sources,
   tags,
 }: MyJobsProps) {
+  const t = useTranslations("JobsContainer");
   const router = useRouter();
   const [editJob, setEditJob] = useState(null);
   const [noteDialogOpen, setNoteDialogOpen] = useState(false);
@@ -99,7 +101,7 @@ function JobsContainer({
   const onDeleteJob = async (jobId: string) => {
     const { res, success, message } = await deleteJobById(jobId);
     if (success) {
-      toastSuccess(`Job has been deleted successfully`);
+      toastSuccess(t("jobHasBeenDeletedSuccessfully"));
     } else {
       toastError(message);
     }
@@ -119,7 +121,7 @@ function JobsContainer({
     const { success, message } = await updateJobStatus(jobId, jobStatus);
     if (success) {
       router.refresh();
-      toastSuccess(`Job has been updated successfully`);
+      toastSuccess(t("jobHasBeenUpdatedSuccessfully"));
     } else {
       toastError(message);
     }
@@ -182,13 +184,13 @@ function JobsContainer({
             jobs.length === 0 &&
             hasJobFacets(facets) && (
             <div className="flex flex-col items-center gap-2 py-10 text-sm text-muted-foreground">
-              <p>No jobs match these filters.</p>
+              <p>{t("noJobsMatchTheseFilters")}</p>
               <Button
                 size="sm"
                 variant="outline"
                 onClick={() => applyFacets(EMPTY_JOB_FACETS)}
               >
-                Clear all
+                {t("clearAll")}
               </Button>
             </div>
           )}

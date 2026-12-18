@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/tooltip";
 import { LucideProps } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TL } from "@/components/TL";
 
 interface NavLinkProps {
   label: string;
@@ -52,7 +53,7 @@ function NavLink({ label, Icon, route, pathname, expanded }: NavLinkProps) {
           expanded ? "opacity-100 delay-100" : "opacity-0"
         )}
       >
-        {label}
+        <TL>{label}</TL>
       </span>
     </Link>
   );
@@ -63,7 +64,7 @@ function NavLink({ label, Icon, route, pathname, expanded }: NavLinkProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>{link}</TooltipTrigger>
-      {!expanded && <TooltipContent side="right">{label}</TooltipContent>}
+      {!expanded && <TooltipContent side="right"><TL>{label}</TL></TooltipContent>}
     </Tooltip>
   );
 }

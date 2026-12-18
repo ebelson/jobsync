@@ -17,6 +17,8 @@ import {
 import { StageOverviewTab } from "./StageOverviewTab";
 import { StageInterviewersTab } from "./StageInterviewersTab";
 import { StagePrepList } from "./StagePrepList";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 // Underline tabs rather than the app's filled pills: this row sits inside the
 // job's own pill tab bar, and two nested pill bars read as competing controls.
@@ -40,6 +42,7 @@ export function StageDetailPanel({
   onAddPrepQuestions,
   onChanged,
 }: StageDetailPanelProps) {
+  const t = useTranslations("StageDetailPanel");
   const [, startTransition] = useTransition();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [tab, setTab] = useState("overview");
@@ -64,39 +67,38 @@ export function StageDetailPanel({
       <>
         {isCurrent && (
           <p>
-            This is the current stage. Deleting it makes the furthest-along
-            dated stage current, and the job&apos;s status follows that stage.
+            {t("thisIsTheCurrentStage")}
           </p>
         )}
         {hasLinks && (
           <>
-            <p className={cn(isCurrent && "mt-2")}>Deleting it also removes:</p>
+            <p className={cn(isCurrent && "mt-2")}>{t("deletingItAlsoRemoves")}</p>
             <ul className="mt-1.5 list-disc space-y-1 pl-5">
               {interviewerCount > 0 && (
                 <li>
                   <span className="font-semibold text-foreground">
-                    {interviewerCount} linked{" "}
+                    {interviewerCount} {t("linked")}{" "}
                     {interviewerCount === 1 ? "interviewer" : "interviewers"}
                   </span>{" "}
-                  on this stage
+                  {t("onThisStage")}
                 </li>
               )}
               {prepCount > 0 && (
                 <li>
                   <span className="font-semibold text-foreground">
-                    {prepCount} prep{" "}
+                    {prepCount} {t("prep")}{" "}
                     {prepCount === 1 ? "question" : "questions"}
                   </span>{" "}
-                  on this stage, and which of them were asked
+                  {t("onThisStageAndWhich")}
                 </li>
               )}
             </ul>
             <p className="mt-2">
               {interviewerCount > 0 && prepCount > 0
-                ? "Nothing is removed from the job's Contacts tab or your question bank."
+                ? t("nothingIsRemovedFromThe")
                 : interviewerCount > 0
-                  ? "Nothing is removed from the job's Contacts tab."
-                  : "Nothing is removed from your question bank."}
+                  ? t("nothingIsRemovedFromThe2")
+                  : t("nothingIsRemovedFromYour")}
             </p>
           </>
         )}
@@ -118,10 +120,10 @@ export function StageDetailPanel({
     <div className="flex-1 rounded-lg border bg-card p-6">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h3 className="text-lg font-bold">{stage.StageType.label}</h3>
+          <h3 className="text-lg font-bold"><TL>{stage.StageType.label}</TL></h3>
           {isCurrent && (
             <StatusBadge
-              label="CURRENT STAGE"
+              label={t("currentStage")}
               color="emerald"
               className="text-[11px] font-bold"
             />
@@ -163,10 +165,10 @@ export function StageDetailPanel({
         <Tabs value={tab} onValueChange={setTab} className="mt-4">
           <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b bg-transparent p-0">
             <TabsTrigger value="overview" className={TAB_TRIGGER}>
-              Overview
+              {t("overview")}
             </TabsTrigger>
             <TabsTrigger value="interviewer" className={TAB_TRIGGER}>
-              Interviewer{" "}
+              {t("interviewer")}{" "}
               {stage.interviewers.length > 0 && (
                 <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                   {stage.interviewers.length}
@@ -174,11 +176,10 @@ export function StageDetailPanel({
               )}
             </TabsTrigger>
             <TabsTrigger value="prep" className={TAB_TRIGGER}>
-              Prep List{" "}
+              {t("prepList")}{" "}
               {total > 0 && (
                 <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                  {asked} of {total}
-                </span>
+                  {t("of", { asked: asked, total: total })}</span>
               )}
             </TabsTrigger>
           </TabsList>

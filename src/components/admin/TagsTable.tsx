@@ -22,6 +22,8 @@ import { deleteTagById } from "@/actions/tag.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { AlertDialog } from "@/models/alertDialog.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type TagsTableProps = {
   tags: Tag[];
@@ -29,6 +31,7 @@ type TagsTableProps = {
 };
 
 function TagsTable({ tags, reloadTags }: TagsTableProps) {
+  const t = useTranslations("TagsTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -50,7 +53,7 @@ function TagsTable({ tags, reloadTags }: TagsTableProps) {
 
       setAlert({
         openState: true,
-        title: "Skill is in use!",
+        title: t("skillIsInUse"),
         description: `This skill is linked to ${links} and cannot be deleted.`,
         deleteAction: false,
       });
@@ -67,7 +70,7 @@ function TagsTable({ tags, reloadTags }: TagsTableProps) {
     if (!tagId) return;
     const { success, message } = await deleteTagById(tagId);
     if (success) {
-      toastSuccess("Skill tag has been deleted successfully");
+      toastSuccess(t("skillTagHasBeenDeleted"));
       reloadTags();
     } else {
       toastError(message);
@@ -79,17 +82,17 @@ function TagsTable({ tags, reloadTags }: TagsTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Skill Label</TableHead>
-            <TableHead className="hidden sm:table-cell">Value</TableHead>
-            <TableHead># Jobs</TableHead>
-            <TableHead># Questions</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("skillLabel")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+            <TableHead>{t("jobs")}</TableHead>
+            <TableHead>{t("questions")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {tags.map((tag: Tag) => (
             <TableRow key={tag.id}>
-              <TableCell className="font-medium">{tag.label}</TableCell>
+              <TableCell className="font-medium"><TL>{tag.label}</TL></TableCell>
               <TableCell className="font-medium hidden sm:table-cell">
                 {tag.value}
               </TableCell>
@@ -104,17 +107,17 @@ function TagsTable({ tags, reloadTags }: TagsTableProps) {
                   <DropdownMenuTrigger asChild>
                     <Button aria-haspopup="true" size="icon" variant="ghost">
                       <MoreVertical className="h-4 w-4" />
-                      <span className="sr-only">Toggle menu</span>
+                      <span className="sr-only">{t("toggleMenu")}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                     <DropdownMenuItem
                       className="text-red-600 cursor-pointer"
                       onClick={() => onDeleteTag(tag)}
                     >
                       <Trash className="mr-2 h-4 w-4" />
-                      Delete
+                      {t("delete")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

@@ -18,12 +18,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import type { CreateAutomationInput } from "@/models/automation.schema";
+import { useTranslations } from "next-intl";
 
 export function StepBasics({
   form,
 }: {
   form: UseFormReturn<CreateAutomationInput>;
 }) {
+  const t = useTranslations("StepBasics");
   return (
     <>
       <FormField
@@ -31,12 +33,12 @@ export function StepBasics({
         name="name"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Automation Name</FormLabel>
+            <FormLabel>{t("automationName")}</FormLabel>
             <FormControl>
-              <Input placeholder="e.g., Full Stack Jobs Calgary" {...field} />
+              <Input placeholder={t("eGFullStackJobs")} {...field} />
             </FormControl>
             <FormDescription>
-              A descriptive name to identify this automation
+              {t("aDescriptiveNameToIdentify")}
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -47,23 +49,23 @@ export function StepBasics({
         name="jobBoard"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Job Board</FormLabel>
+            <FormLabel>{t("jobBoard")}</FormLabel>
             <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select a job board" />
+                  <SelectValue placeholder={t("selectAJobBoard")} />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
                 <SelectItem value="greenhouse">
-                  Greenhouse (company boards)
+                  {t("greenhouseCompanyBoards")}
                 </SelectItem>
-                <SelectItem value="lever">Lever (company boards)</SelectItem>
-                <SelectItem value="ashby">Ashby (company boards)</SelectItem>
+                <SelectItem value="lever">{t("leverCompanyBoards")}</SelectItem>
+                <SelectItem value="ashby">{t("ashbyCompanyBoards")}</SelectItem>
               </SelectContent>
             </Select>
             <FormDescription>
-              Track specific companies&apos; job boards
+              {t("trackSpecificCompaniesJobBoards")}
             </FormDescription>
             <FormMessage />
           </FormItem>

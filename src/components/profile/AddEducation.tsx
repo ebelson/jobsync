@@ -30,6 +30,7 @@ import { Combobox } from "../ComboBox";
 import { JobLocation } from "@/models/job.model";
 import { addEducation, updateEducation } from "@/actions/profile.actions";
 import { getAllJobLocations } from "@/actions/jobLocation.actions";
+import { useTranslations } from "next-intl";
 
 type AddEducationProps = {
   resumeId: string | undefined;
@@ -46,10 +47,11 @@ function AddEducation({
   setDialogOpen,
   educationToEdit,
 }: AddEducationProps) {
-  const pageTitle = educationToEdit ? "Edit Education" : "Add Education";
+  const t = useTranslations("AddEducation");
+  const pageTitle = educationToEdit ? t("editEducation") : t("addEducation");
   const pageDescription = educationToEdit
-    ? "Update this education entry on your resume."
-    : "Add an education entry to your resume.";
+    ? t("updateThisEducationEntryOn")
+    : t("addAnEducationEntryTo");
   const [isPending, startTransition] = useTransition();
   const [locations, setLocations] = useState<JobLocation[]>([]);
 
@@ -159,9 +161,9 @@ function AddEducation({
                     name="sectionTitle"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Section Title</FormLabel>
+                        <FormLabel>{t("sectionTitle")}</FormLabel>
                         <FormControl>
-                          <Input {...field} placeholder="Ex: Education" />
+                          <Input {...field} placeholder={t("exEducation")} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -179,9 +181,9 @@ function AddEducation({
                 name="institution"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>School</FormLabel>
+                    <FormLabel>{t("school")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Ex: Stanford" />
+                      <Input {...field} placeholder={t("exStanford")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -196,7 +198,7 @@ function AddEducation({
                 name="location"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Location</FormLabel>
+                    <FormLabel>{t("location")}</FormLabel>
                     <FormControl>
                       <Combobox options={locations!} field={field} creatable />
                     </FormControl>
@@ -213,9 +215,9 @@ function AddEducation({
                 name="degree"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Degree</FormLabel>
+                    <FormLabel>{t("degree")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Ex: Bachelor's" />
+                      <Input {...field} placeholder={t("exBachelorS")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -229,9 +231,9 @@ function AddEducation({
                 name="fieldOfStudy"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Field of study</FormLabel>
+                    <FormLabel>{t("fieldOfStudy")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Ex: Computer Science" />
+                      <Input {...field} placeholder={t("exComputerScience")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -246,7 +248,7 @@ function AddEducation({
                 name="startDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Start Date</FormLabel>
+                    <FormLabel>{t("startDate")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -266,7 +268,7 @@ function AddEducation({
                 name="endDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>End Date</FormLabel>
+                    <FormLabel>{t("endDate")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -294,7 +296,7 @@ function AddEducation({
                       }}
                     />
                     <FormLabel className="flex items-center ml-4 mb-2">
-                      {field.value ? "Degree Completed" : "Currently Studying"}
+                      {field.value ? t("degreeCompleted") : t("currentlyStudying")}
                     </FormLabel>
 
                     <FormMessage />
@@ -310,7 +312,7 @@ function AddEducation({
                 name="description"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Description</FormLabel>
+                    <FormLabel>{t("description")}</FormLabel>
                     <FormControl>
                       <TiptapEditor field={field} />
                     </FormControl>

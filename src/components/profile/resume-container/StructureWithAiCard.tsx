@@ -5,6 +5,7 @@ import type { AiModel } from "@/models/ai.model";
 import { ResponsiveCardHeader } from "../../ResponsiveCardHeader";
 import { Button } from "../../ui/button";
 import { Card } from "../../ui/card";
+import { useTranslations } from "next-intl";
 
 export function StructureWithAiCard({
   aiModel,
@@ -19,12 +20,13 @@ export function StructureWithAiCard({
   isStructuring: boolean;
   onStructure: () => void;
 }) {
+  const t = useTranslations("StructureWithAiCard");
   return (
     <Card className="border-dashed">
       <ResponsiveCardHeader>
         <div>
           <p className="text-sm text-muted-foreground">
-            A file is attached. Structure it into sections using AI.
+            {t("aFileIsAttachedStructure")}
           </p>
           {isLocalProvider(aiModel.provider) &&
             ollamaConnected === false &&
@@ -48,7 +50,7 @@ export function StructureWithAiCard({
           ) : (
             <Sparkles className="h-4 w-4 mr-2" />
           )}
-          {isStructuring ? "Structuring…" : "Structure with AI"}
+          {isStructuring ? "Structuring…" : t("structureWithAi")}
         </Button>
       </ResponsiveCardHeader>
     </Card>

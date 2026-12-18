@@ -9,8 +9,10 @@ import { AgentChatEmptyState } from "@/components/agent/AgentChatEmptyState";
 import { AgentChatInput } from "@/components/agent/AgentChatInput";
 import { AgentChatMessages } from "@/components/agent/AgentChatMessages";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
+import { useTranslations } from "next-intl";
 
 export function AgentChatPanel() {
+  const t = useTranslations("AgentChatPanel");
   const {
     isOpen,
     close,
@@ -40,7 +42,7 @@ export function AgentChatPanel() {
   const providerLabel = preflight.provider
     ? PROVIDER_REGISTRY[preflight.provider]?.displayName ?? preflight.provider
     : "";
-  const expandLabel = isPanelExpanded ? "Restore panel" : "Expand panel";
+  const expandLabel = isPanelExpanded ? t("restorePanel") : t("expandPanel");
   const ExpandIcon = isPanelExpanded ? Minimize : Maximize;
 
   return (
@@ -84,7 +86,7 @@ export function AgentChatPanel() {
 
         <div className="flex items-center gap-3 px-4 py-2.5 border-b bg-muted/20 shrink-0">
           <SheetTitle className="text-[11px] font-bold tracking-[0.15em] uppercase text-foreground leading-none shrink-0 m-0">
-            AI AGENT
+            {t("aiAgent")}
           </SheetTitle>
           <span className="text-muted-foreground/30 text-xs select-none">
             ···
@@ -103,7 +105,7 @@ export function AgentChatPanel() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  aria-label="Clear Session"
+                  aria-label={t("clearSession")}
                   className="ml-auto h-6 w-6 shrink-0 rounded-sm opacity-70 hover:opacity-100"
                   onClick={() => void clear()}
                   size="icon"
@@ -112,7 +114,7 @@ export function AgentChatPanel() {
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="bottom">Clear Session</TooltipContent>
+              <TooltipContent side="bottom">{t("clearSession")}</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -131,7 +133,7 @@ export function AgentChatPanel() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  aria-label="Close chat"
+                  aria-label={t("closeChat")}
                   className="h-6 w-6 shrink-0 rounded-sm opacity-70 hover:opacity-100"
                   onClick={close}
                   size="icon"
@@ -140,7 +142,7 @@ export function AgentChatPanel() {
                   <X className="h-3.5 w-3.5" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="bottom">Close chat</TooltipContent>
+              <TooltipContent side="bottom">{t("closeChat")}</TooltipContent>
             </Tooltip>
           </TooltipProvider>
         </div>

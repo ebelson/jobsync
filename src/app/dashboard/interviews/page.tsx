@@ -4,10 +4,12 @@ import InterviewsContainer from "@/components/interviews/InterviewsContainer";
 import { getInterviewFilterOptions } from "@/actions/interview.actions";
 import { getAllJobStageTypes } from "@/actions/jobStageType.actions";
 import { getStatusList } from "@/actions/job.actions";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Interviews | JobSync",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+  return { title: t("interviews") };
+}
 
 async function Interviews() {
   const [filters, stageTypes, statuses] = await Promise.all([

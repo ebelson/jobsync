@@ -7,6 +7,7 @@ import {
   getJobTypeLabel,
   getWorkplaceTypeLabel,
 } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 // "Filtered by" row for the popover facets; deep-link chips stay in the
 // header (D6), so Clear all here leaves company/title/location/source alone.
@@ -19,6 +20,7 @@ export function JobsFilterChips({
   facets: JobFacets;
   onChange: (facets: JobFacets) => void;
 }) {
+  const t = useTranslations("JobsFilterChips");
   if (!hasJobFacets(facets)) return null;
 
   const statusLabels = [
@@ -53,7 +55,7 @@ export function JobsFilterChips({
 
   return (
     <div className="flex w-full flex-wrap items-center gap-2">
-      <span className="mr-0.5 text-xs text-muted-foreground">Filtered by</span>
+      <span className="mr-0.5 text-xs text-muted-foreground">{t("filteredBy")}</span>
       {chips.map((chip) => (
         <button
           key={chip.name}
@@ -73,7 +75,7 @@ export function JobsFilterChips({
         className="h-7 px-2 text-[13px] text-muted-foreground underline hover:text-foreground"
         onClick={() => onChange(EMPTY_JOB_FACETS)}
       >
-        Clear all
+        {t("clearAll")}
       </button>
     </div>
   );

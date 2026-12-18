@@ -5,6 +5,8 @@ import type { ImportCardPayload } from "@/actions/resumeImport.actions";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";
 import type { PendingCard } from "./pendingCards";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 function cardSectionLabel(type: ImportCardPayload["type"]): string {
   const map: Record<string, string> = {
@@ -32,16 +34,17 @@ function DetailRow({ label, value }: { label: string; value?: unknown }) {
 }
 
 function PendingCardDetail({ card }: { card: ImportCardPayload }) {
+  const t = useTranslations("PendingCardRow");
   if (card.type === "contactInfo") {
     const d = card.data;
     const name = `${d.firstName ?? ""} ${d.lastName ?? ""}`.trim();
     return (
       <div className="space-y-1 mt-1">
-        {name && <DetailRow label="Name" value={name} />}
-        <DetailRow label="Headline" value={d.headline} />
-        <DetailRow label="Email" value={d.email} />
-        <DetailRow label="Phone" value={d.phone} />
-        <DetailRow label="Address" value={d.address} />
+        {name && <DetailRow label={t("name")} value={name} />}
+        <DetailRow label={t("headline")} value={d.headline} />
+        <DetailRow label={t("email")} value={d.email} />
+        <DetailRow label={t("phone")} value={d.phone} />
+        <DetailRow label={t("address")} value={d.address} />
       </div>
     );
   }
@@ -59,10 +62,10 @@ function PendingCardDetail({ card }: { card: ImportCardPayload }) {
     const dates = [d.startDate, d.endDate].filter(Boolean).join(" – ");
     return (
       <div className="space-y-1 mt-1">
-        <DetailRow label="Title" value={d.jobTitle} />
-        <DetailRow label="Company" value={d.company} />
-        <DetailRow label="Location" value={d.location} />
-        {dates && <DetailRow label="Dates" value={dates} />}
+        <DetailRow label={t("title")} value={d.jobTitle} />
+        <DetailRow label={t("company")} value={d.company} />
+        <DetailRow label={t("location")} value={d.location} />
+        {dates && <DetailRow label={t("dates")} value={dates} />}
         {typeof d.description === "string" && d.description && (
           <p className="text-xs text-foreground mt-1 whitespace-pre-wrap pl-[5.5rem]">
             {d.description}
@@ -77,11 +80,11 @@ function PendingCardDetail({ card }: { card: ImportCardPayload }) {
     const dates = [d.startDate, d.endDate].filter(Boolean).join(" – ");
     return (
       <div className="space-y-1 mt-1">
-        <DetailRow label="Institution" value={d.institution} />
-        <DetailRow label="Degree" value={d.degree} />
-        <DetailRow label="Field" value={d.fieldOfStudy} />
-        <DetailRow label="Location" value={d.location} />
-        {dates && <DetailRow label="Dates" value={dates} />}
+        <DetailRow label={t("institution")} value={d.institution} />
+        <DetailRow label={t("degree")} value={d.degree} />
+        <DetailRow label={t("field")} value={d.fieldOfStudy} />
+        <DetailRow label={t("location")} value={d.location} />
+        {dates && <DetailRow label={t("dates")} value={dates} />}
         {typeof d.description === "string" && d.description && (
           <p className="text-xs text-foreground mt-1 whitespace-pre-wrap pl-[5.5rem]">
             {d.description}
@@ -95,11 +98,11 @@ function PendingCardDetail({ card }: { card: ImportCardPayload }) {
     const d = card.data;
     return (
       <div className="space-y-1 mt-1">
-        <DetailRow label="Title" value={d.title} />
-        <DetailRow label="Issuer" value={d.organization} />
-        <DetailRow label="Issued" value={d.issueDate} />
-        <DetailRow label="Expires" value={d.expirationDate} />
-        <DetailRow label="URL" value={d.credentialUrl} />
+        <DetailRow label={t("title")} value={d.title} />
+        <DetailRow label={t("issuer")} value={d.organization} />
+        <DetailRow label={t("issued")} value={d.issueDate} />
+        <DetailRow label={t("expires")} value={d.expirationDate} />
+        <DetailRow label={t("url")} value={d.credentialUrl} />
       </div>
     );
   }
@@ -117,7 +120,7 @@ function PendingCardDetail({ card }: { card: ImportCardPayload }) {
             <div key={i} className="space-y-1">
               {typeof cat.label === "string" && cat.label && (
                 <span className="text-xs font-medium text-muted-foreground">
-                  {cat.label}
+                  <TL>{cat.label}</TL>
                 </span>
               )}
               <div className="flex flex-wrap gap-1">
@@ -149,6 +152,7 @@ export function PendingCardRow({
   onDiscard: (id: string) => void;
   locked?: boolean;
 }) {
+  const t = useTranslations("PendingCardRow");
   const [isSaving, startSaving] = useTransition();
 
   return (
@@ -174,7 +178,7 @@ export function PendingCardRow({
             ) : (
               <Check className="h-3 w-3" />
             )}
-            <span className="ml-1">Accept</span>
+            <span className="ml-1">{t("accept")}</span>
           </Button>
           <Button
             size="sm"

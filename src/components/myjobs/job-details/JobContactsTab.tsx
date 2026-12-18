@@ -20,6 +20,8 @@ import type {
 import type { Company, JobLocation } from "@/models/job.model";
 import { JobTabEmptyState } from "./JobTabEmptyState";
 import { AddJobContactForm } from "./AddJobContactForm";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobContactsTabProps = {
   jobId: string;
@@ -36,6 +38,7 @@ export function JobContactsTab({
   companies = [],
   locations = [],
 }: JobContactsTabProps) {
+  const t = useTranslations("JobContactsTab");
   const [showForm, setShowForm] = useState(false);
   const [contacts, setContacts] = useState<ContactRef[]>([]);
   const [roles, setRoles] = useState<ContactRole[]>([]);
@@ -82,7 +85,7 @@ export function JobContactsTab({
             onClick={openForm}
           >
             <PlusCircle className="h-3.5 w-3.5" />
-            Add Contact
+            {t("addContact")}
           </Button>
         </div>
       )}
@@ -106,8 +109,8 @@ export function JobContactsTab({
       {links.length === 0 && !showForm && (
         <JobTabEmptyState
           icon={Users}
-          title="No contacts on this job"
-          description="Link the recruiter, the panel, or a reference you named for this application."
+          title={t("noContactsOnThisJob")}
+          description={t("linkTheRecruiterThePanel")}
           actionLabel="Add Contact"
           onAction={openForm}
         />
@@ -128,10 +131,10 @@ export function JobContactsTab({
               )}
               {row.Contact?.Company && (
                 <span className="text-muted-foreground">
-                  {row.Contact.Company.label}
+                  <TL>{row.Contact.Company.label}</TL>
                 </span>
               )}
-              <Badge variant="secondary">{row.Role.label}</Badge>
+              <Badge variant="secondary"><TL>{row.Role.label}</TL></Badge>
               {row.Contact?.email && (
                 <a
                   href={`mailto:${row.Contact.email}`}
@@ -155,12 +158,12 @@ export function JobContactsTab({
                   rel="noopener noreferrer"
                   className="text-primary underline-offset-4 hover:underline"
                 >
-                  LinkedIn
+                  {t("linkedin")}
                 </a>
               )}
               {row.Contact?.lastContactedAt && (
                 <span className="text-muted-foreground">
-                  Last contacted {format(row.Contact.lastContactedAt, "PP")}
+                  {t("lastContacted")} {format(row.Contact.lastContactedAt, "PP")}
                 </span>
               )}
               <Button

@@ -29,6 +29,8 @@ import { TooltipProvider } from "../ui/tooltip";
 import { JobActionsMenu } from "./JobActionsMenu";
 import { MatchJobButton } from "./MatchJobButton";
 import { CompanyLogo } from "./CompanyLogo";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type MyJobsTableProps = {
   jobs: JobResponse[];
@@ -51,6 +53,7 @@ function MyJobsTable({
   sort,
   onSort,
 }: MyJobsTableProps) {
+  const t = useTranslations("MyJobsTable");
   const [alertOpen, setAlertOpen] = useState(false);
   const [jobIdToDelete, setJobIdToDelete] = useState("");
 
@@ -65,7 +68,7 @@ function MyJobsTable({
         <TableHeader>
           <TableRow>
             <TableHead className="hidden w-[100px] sm:table-cell">
-              <span className="sr-only">Company Logo</span>
+              <span className="sr-only">{t("companyLogo")}</span>
             </TableHead>
             <SortableTableHead
               field="appliedDate"
@@ -73,13 +76,13 @@ function MyJobsTable({
               onSort={onSort}
               className="hidden md:table-cell"
             >
-              Applied
+              {t("applied")}
             </SortableTableHead>
             <SortableTableHead field="title" sort={sort} onSort={onSort}>
-              Title
+              {t("title")}
             </SortableTableHead>
             <SortableTableHead field="company" sort={sort} onSort={onSort}>
-              Company
+              {t("company")}
             </SortableTableHead>
             <SortableTableHead
               field="location"
@@ -87,16 +90,16 @@ function MyJobsTable({
               onSort={onSort}
               className="hidden md:table-cell"
             >
-              Location
+              {t("location")}
             </SortableTableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>{t("status")}</TableHead>
             <SortableTableHead
               field="matchScore"
               sort={sort}
               onSort={onSort}
               className="hidden md:table-cell text-center"
             >
-              Match
+              {t("match")}
             </SortableTableHead>
             <SortableTableHead
               field="source"
@@ -104,10 +107,10 @@ function MyJobsTable({
               onSort={onSort}
               className="hidden md:table-cell"
             >
-              Source
+              {t("source")}
             </SortableTableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -124,10 +127,10 @@ function MyJobsTable({
                 <TableCell className="hidden md:table-cell w-[120px] whitespace-nowrap">
                   {job.appliedDate
                     ? format(job.appliedDate, "PP")
-                    : "Not Applied"}
+                    : t("notApplied")}
                   {job.createdAt && (
                     <span className="block text-xs text-muted-foreground">
-                      Added {format(job.createdAt, "PP")}
+                      {t("added")} {format(job.createdAt, "PP")}
                     </span>
                   )}
                 </TableCell>
@@ -137,7 +140,7 @@ function MyJobsTable({
                       href={`/dashboard/myjobs/${job?.id}`}
                       className="block truncate text-primary underline-offset-4 hover:underline"
                     >
-                      {job.JobTitle?.label}
+                      <TL>{job.JobTitle?.label}</TL>
                     </Link>
                     {(job._count?.Notes ?? 0) > 0 && (
                       <Badge
@@ -166,14 +169,14 @@ function MyJobsTable({
                       href={`/dashboard/admin/companies/${job.Company.id}`}
                       className="block truncate text-teal-600 underline-offset-4 hover:underline"
                     >
-                      {job.Company.label}
+                      <TL>{job.Company.label}</TL>
                     </Link>
                   ) : (
-                    <span className="block truncate">{job.Company?.label}</span>
+                    <span className="block truncate"><TL>{job.Company?.label}</TL></span>
                   )}
                 </TableCell>
                 <TableCell className="hidden md:table-cell whitespace-nowrap max-w-[120px]">
-                  <span className="block truncate">{job.Location?.label}</span>
+                  <span className="block truncate"><TL>{job.Location?.label}</TL></span>
                 </TableCell>
                 <TableCell>
                   <JobStatusBadgeMenu
@@ -196,15 +199,15 @@ function MyJobsTable({
                   )}
                 </TableCell>
                 <TableCell className="hidden md:table-cell">
-                  {job.JobSource?.label}
+                  <TL>{job.JobSource?.label}</TL>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"
                       size="icon"
-                      title="Edit Job"
-                      aria-label="Edit Job"
+                      title={t("editJob")}
+                      aria-label={t("editJob")}
                       onClick={() => editJob(job.id)}
                     >
                       <Pencil className="h-4 w-4" />
@@ -212,8 +215,8 @@ function MyJobsTable({
                     <Button
                       variant="ghost"
                       size="icon"
-                      title="Delete Job"
-                      aria-label="Delete Job"
+                      title={t("deleteJob")}
+                      aria-label={t("deleteJob")}
                       className="text-destructive hover:text-destructive"
                       onClick={() => onDeleteJob(job.id)}
                     >

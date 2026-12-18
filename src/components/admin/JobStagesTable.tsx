@@ -28,6 +28,8 @@ import {
   updateJobStageType,
 } from "@/actions/jobStageType.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobStagesTableProps = {
   types: JobStageTypeRef[];
@@ -36,6 +38,7 @@ type JobStagesTableProps = {
 };
 
 function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
+  const t = useTranslations("JobStagesTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -46,7 +49,7 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
     if (stages > 0) {
       setAlert({
         openState: true,
-        title: "Stage type is in use!",
+        title: t("stageTypeIsInUse"),
         description: `This stage type is used by ${stages} job stage${
           stages === 1 ? "" : "s"
         }. Change or remove those stages before deleting the type.`,
@@ -61,7 +64,7 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
     if (typeId) {
       const { success, message } = await deleteJobStageTypeById(typeId);
       if (success) {
-        toastSuccess("Stage type has been deleted successfully");
+        toastSuccess(t("stageTypeHasBeenDeleted"));
         reloadTypes();
       } else {
         toastError(message);
@@ -102,12 +105,12 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Stage</TableHead>
-            <TableHead>Parent Status</TableHead>
-            <TableHead className="hidden sm:table-cell">Order</TableHead>
-            <TableHead>Stages</TableHead>
+            <TableHead>{t("stage")}</TableHead>
+            <TableHead>{t("parentStatus")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("order")}</TableHead>
+            <TableHead>{t("stages")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -115,7 +118,7 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
           {types.map((type: JobStageTypeRef, index: number) => {
             return (
               <TableRow key={type.id}>
-                <TableCell className="font-medium">{type.label}</TableCell>
+                <TableCell className="font-medium"><TL>{type.label}</TL></TableCell>
                 <TableCell>
                   {type.Status && (
                     <StatusBadge
@@ -135,17 +138,17 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       <DropdownMenuItem
                         className="cursor-pointer"
                         onClick={() => onEdit(type)}
                       >
                         <Pencil className="mr-2 h-4 w-4" />
-                        Edit
+                        {t("edit")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="cursor-pointer"
@@ -153,7 +156,7 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
                         onClick={() => move(index, -1)}
                       >
                         <ArrowUp className="mr-2 h-4 w-4" />
-                        Move Up
+                        {t("moveUp")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="cursor-pointer"
@@ -161,14 +164,14 @@ function JobStagesTable({ types, reloadTypes, onEdit }: JobStagesTableProps) {
                         onClick={() => move(index, 1)}
                       >
                         <ArrowDown className="mr-2 h-4 w-4" />
-                        Move Down
+                        {t("moveDown")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-red-600 cursor-pointer"
                         onClick={() => onDeleteType(type)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

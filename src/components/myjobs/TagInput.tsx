@@ -21,6 +21,8 @@ import { createTag } from "@/actions/tag.actions";
 import { toastError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { APP_CONSTANTS } from "@/lib/constants";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface TagInputProps {
   availableTags: Tag[];
@@ -41,6 +43,7 @@ export function TagInput({
   noun = "skills",
   onTagCreated,
 }: TagInputProps) {
+  const tr = useTranslations("TagInput");
   const [open, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [localTags, setLocalTags] = useState<Tag[]>(availableTags);
@@ -143,13 +146,13 @@ export function TagInput({
         <PopoverContent className="w-full p-0" align="start">
           <Command shouldFilter={false}>
             <CommandInput
-              placeholder="Type a skill..."
+              placeholder={tr("typeASkill")}
               value={inputValue}
               onValueChange={setInputValue}
             />
             <CommandList>
               {filteredOptions.length === 0 && !inputValue && (
-                <CommandEmpty>No skills found.</CommandEmpty>
+                <CommandEmpty>{tr("noSkillsFound")}</CommandEmpty>
               )}
               {filteredOptions.length > 0 && (
                 <CommandGroup>
@@ -158,7 +161,7 @@ export function TagInput({
                       key={tag.id}
                       onSelect={() => handleSelect(tag.id)}
                     >
-                      {tag.label}
+                      <TL>{tag.label}</TL>
                     </CommandItem>
                   ))}
                 </CommandGroup>
@@ -175,7 +178,7 @@ export function TagInput({
                     ) : (
                       <CirclePlus className="mr-2 h-4 w-4" />
                     )}
-                    Create &quot;{inputValue.trim()}&quot;
+                    {tr("create")}{inputValue.trim()}{tr("text")}
                   </CommandItem>
                 </CommandGroup>
               )}
@@ -188,7 +191,7 @@ export function TagInput({
         <div className="flex flex-wrap gap-1.5">
           {selectedTags.map((tag) => (
             <Badge key={tag.id} variant="secondary" className="gap-1 pr-1">
-              {tag.label}
+              <TL>{tag.label}</TL>
               <button
                 type="button"
                 onClick={() => removeTagById(tag.id)}

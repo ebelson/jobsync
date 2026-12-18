@@ -13,6 +13,8 @@ import {
 import type { JobStage } from "@/models/jobStage.model";
 import { hasAnswer } from "@/lib/questions/answer";
 import { askedTally } from "./stageDisplay";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type StagePrepListProps = {
   stage: JobStage;
@@ -25,6 +27,7 @@ export function StagePrepList({
   onAddPrepQuestions,
   onChanged,
 }: StagePrepListProps) {
+  const t = useTranslations("StagePrepList");
   const [, startTransition] = useTransition();
   // Optimistic so the checkbox never lags the click; the reload below is what
   // makes it durable.
@@ -76,7 +79,7 @@ export function StagePrepList({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          Check off a question once your interviewer actually asks it.
+          {t("checkOffAQuestionOnce")}
         </p>
         <div className="flex items-center gap-2">
           {answerable.length > 0 && (
@@ -92,7 +95,7 @@ export function StagePrepList({
                   allExpanded && "rotate-180",
                 )}
               />
-              {allExpanded ? "Collapse all" : "Expand all"}
+              {allExpanded ? t("collapseAll") : t("expandAll")}
             </Button>
           )}
           <Button
@@ -102,14 +105,14 @@ export function StagePrepList({
             onClick={onAddPrepQuestions}
           >
             <Plus className="h-3 w-3" />
-            Add Questions
+            {t("addQuestions")}
           </Button>
         </div>
       </div>
 
       {total === 0 ? (
         <p className="mt-2.5 rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
-          No questions on this prep list yet.
+          {t("noQuestionsOnThisPrep")}
         </p>
       ) : (
         <ul className="mt-2.5 overflow-hidden rounded-lg border">
@@ -134,12 +137,12 @@ export function StagePrepList({
                       variant="secondary"
                       className="text-[11px]"
                     >
-                      {tag.label}
+                      <TL>{tag.label}</TL>
                     </Badge>
                   ))}
                   {!answered && (
                     <span className="text-[11px] italic text-muted-foreground">
-                      No answer yet
+                      {t("noAnswerYet")}
                     </span>
                   )}
                 </span>
@@ -177,7 +180,7 @@ export function StagePrepList({
                   )}
                   {isAsked && (
                     <span className="shrink-0 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                      Asked
+                      {t("asked")}
                     </span>
                   )}
                   {answered && (

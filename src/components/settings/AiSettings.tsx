@@ -28,8 +28,10 @@ import { XCircle, Loader2, RefreshCw } from "lucide-react";
 import { checkLocalProviderConnection } from "@/utils/ai.utils";
 import { getUserSettings, updateAiSettings } from "@/actions/userSettings.actions";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
+import { useTranslations } from "next-intl";
 
 function AiSettings() {
+  const t = useTranslations("AiSettings");
   const { isOpen: isAgentChatOpen, refreshPreflight } = useAgentChat();
   const [selectedModel, setSelectedModel] = useState<AiModel>(defaultModel);
   const [fetchedModels, setFetchedModels] = useState<string[]>([]);
@@ -194,7 +196,7 @@ function AiSettings() {
 
   const saveModelSettings = async () => {
     if (!selectedModel.model) {
-      toastError("Please select a model to save.");
+      toastError(t("pleaseSelectAModelTo"));
       return;
     }
     setIsSaving(true);
@@ -204,14 +206,14 @@ function AiSettings() {
         model: selectedModel.model,
       });
       if (result.success) {
-        toastSuccess("AI Settings saved successfully.", "Saved!");
+        toastSuccess(t("aiSettingsSavedSuccessfully"), t("saved"));
         if (isAgentChatOpen) void refreshPreflight();
       } else {
         toastError(result.message || "Failed to save AI settings.");
       }
     } catch (error) {
       console.error("Error saving AI settings:", error);
-      toastError("Failed to save AI settings.");
+      toastError(t("failedToSaveAiSettings"));
     } finally {
       setIsSaving(false);
     }
@@ -229,14 +231,14 @@ function AiSettings() {
     return (
       <div className="space-y-4">
         <div>
-          <h3 className="text-lg font-medium">AI Provider</h3>
+          <h3 className="text-lg font-medium">{t("aiProvider")}</h3>
           <p className="text-sm text-muted-foreground">
-            Configure your AI service provider and model.
+            {t("configureYourAiServiceProvider")}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span>Loading settings...</span>
+          <span>{t("loadingSettings")}</span>
         </div>
       </div>
     );
@@ -245,14 +247,14 @@ function AiSettings() {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-lg font-medium">AI Provider</h3>
+        <h3 className="text-lg font-medium">{t("aiProvider")}</h3>
         <p className="text-sm text-muted-foreground">
-          Configure your AI service provider and model.
+          {t("configureYourAiServiceProvider")}
         </p>
       </div>
       <div>
         <Label className="my-4" htmlFor="ai-provider">
-          AI Service Provider
+          {t("aiServiceProvider")}
         </Label>
         <Select
           value={selectedModel.provider}
@@ -260,10 +262,10 @@ function AiSettings() {
         >
           <SelectTrigger
             id="ai-provider"
-            aria-label="Select AI provider"
+            aria-label={t("selectAiProvider")}
             className="w-[180px]"
           >
-            <SelectValue placeholder="Select AI Service Provider" />
+            <SelectValue placeholder={t("selectAiServiceProvider")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -281,7 +283,7 @@ function AiSettings() {
       </div>
       <div>
         <Label className="my-4" htmlFor="ai-model">
-          Model
+          {t("model")}
         </Label>
         <div className="flex flex-wrap items-start gap-2">
           <Select
@@ -291,7 +293,7 @@ function AiSettings() {
           >
             <SelectTrigger
               id="ai-model"
-              aria-label="Select Model"
+              aria-label={t("selectModel")}
               className="w-[180px]"
             >
               {/* a flex row here must nest inside SelectValue's span, which the
@@ -301,10 +303,10 @@ function AiSettings() {
                   isLoadingModels ? (
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      Loading models...
+                      {t("loadingModels")}
                     </span>
                   ) : (
-                    "Select Model"
+                    t("selectModel")
                   )
                 }
               />
@@ -335,7 +337,7 @@ function AiSettings() {
                 disabled={isLoadingModels}
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isLoadingModels ? "animate-spin" : ""}`} />
-                Retry
+                {t("retry")}
               </Button>
               <div className="flex items-start gap-1 text-red-600 text-sm">
                 <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -351,7 +353,7 @@ function AiSettings() {
         disabled={!selectedModel.model || isLoadingModels || isSaving}
       >
         {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        Save
+        {t("save")}
       </Button>
     </div>
   );

@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { useTabQueryParam } from "@/hooks/useTabQueryParam";
 import { CompanyJobsTab } from "./company-details/CompanyJobsTab";
 import { CompanyContactsTab } from "./company-details/CompanyContactsTab";
+import { useTranslations } from "next-intl";
 
 const LIBRARY_COMPANIES = "/dashboard/admin?tab=companies";
 const COMPANY_DETAIL_TABS = ["jobs", "contacts"] as const;
@@ -37,6 +38,7 @@ function blockedDescription(total: number, dismissed: number) {
 }
 
 function CompanyDetails({ details }: CompanyDetailsProps) {
+  const t = useTranslations("CompanyDetails");
   const router = useRouter();
   const searchParams = useSearchParams();
   const backHref =
@@ -90,7 +92,7 @@ function CompanyDetails({ details }: CompanyDetailsProps) {
       setAlert({
         openState: true,
         deleteAction: false,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: blockedDescription(total, dismissedJobsCount),
       });
     } else {
@@ -101,7 +103,7 @@ function CompanyDetails({ details }: CompanyDetailsProps) {
   const deleteCompany = async () => {
     const { success, message } = await deleteCompanyById(details.id);
     if (success) {
-      toastSuccess("Company has been deleted successfully");
+      toastSuccess(t("companyHasBeenDeletedSuccessfully"));
       router.push(backHref);
     } else {
       toastError(message);
@@ -129,7 +131,7 @@ function CompanyDetails({ details }: CompanyDetailsProps) {
         <Tabs value={activeTab} onValueChange={handleTabChange}>
           <TabsList>
             <TabsTrigger value="jobs">
-              Jobs
+              {t("jobs")}
               {jobs.length > 0 && (
                 <Badge variant="secondary" className="ml-2">
                   {jobs.length}
@@ -137,7 +139,7 @@ function CompanyDetails({ details }: CompanyDetailsProps) {
               )}
             </TabsTrigger>
             <TabsTrigger value="contacts">
-              Contacts
+              {t("contacts")}
               {contactsCount > 0 && (
                 <Badge variant="secondary" className="ml-2">
                   {contactsCount}

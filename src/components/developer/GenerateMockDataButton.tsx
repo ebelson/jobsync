@@ -19,8 +19,10 @@ import {
   generateMockProfileDataAction,
 } from "@/actions/mock.actions";
 import { toastActionResult } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 export function GenerateMockDataButton() {
+  const t = useTranslations("GenerateMockDataButton");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -56,20 +58,18 @@ export function GenerateMockDataButton() {
         ) : (
           <DatabaseZap className="h-4 w-4" />
         )}
-        Generate mock data
+        {t("generateMockData")}
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Generate mock data?</AlertDialogTitle>
+            <AlertDialogTitle>{t("generateMockData2")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This runs three generators in order: mock profile data
-              (companies, titles, locations and resumes), mock activities, and
-              mock jobs. It stops if a step fails.
+              {t("thisRunsThreeGeneratorsIn")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isGenerating}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isGenerating}>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               disabled={isGenerating}
               onClick={(e) => {
@@ -77,7 +77,7 @@ export function GenerateMockDataButton() {
                 handleGenerate();
               }}
             >
-              Generate
+              {t("generate")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

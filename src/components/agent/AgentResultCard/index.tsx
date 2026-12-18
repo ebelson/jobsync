@@ -4,6 +4,7 @@ import { getToolName, type ToolUIPart } from "ai";
 import { isAgentToolName } from "@/lib/agent/registry";
 import { AGENT_TOOL_VIEWS } from "@/components/agent/AgentToolViews";
 import { HELD_CHOICE_FAILED_TEXT } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 // The one tool error written for the user; others may carry provider detail
 function knownError(part: ToolUIPart & { state: "output-error" }): string | undefined {
@@ -11,10 +12,11 @@ function knownError(part: ToolUIPart & { state: "output-error" }): string | unde
 }
 
 export function AgentResultCard({ part }: { part: ToolUIPart }) {
+  const t = useTranslations("AgentAgentResultCardIndex");
   if (part.state === "output-denied") {
     return (
       <div className="rounded-sm border p-3 text-sm text-muted-foreground">
-        Cancelled — nothing was saved.
+        {t("cancelledNothingWasSaved")}
       </div>
     );
   }
@@ -22,7 +24,7 @@ export function AgentResultCard({ part }: { part: ToolUIPart }) {
   if (part.state === "output-error") {
     return (
       <div className="rounded-sm border p-3 text-sm">
-        {knownError(part) ?? "That could not be completed. Try asking again."}
+        {knownError(part) ?? t("thatCouldNotBeCompleted")}
       </div>
     );
   }

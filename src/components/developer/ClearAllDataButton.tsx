@@ -15,8 +15,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { clearAllDataAction } from "@/actions/mock.actions";
 import { toastActionResult } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 export function ClearAllDataButton() {
+  const t = useTranslations("ClearAllDataButton");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
@@ -43,21 +45,18 @@ export function ClearAllDataButton() {
         ) : (
           <Trash2 className="h-4 w-4" />
         )}
-        Clear all data
+        {t("clearAllData")}
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete all data?</AlertDialogTitle>
+            <AlertDialogTitle>{t("deleteAllData")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes all your jobs, resumes, activities,
-              tasks, contacts, companies, questions, automations and chat
-              history, including uploaded resume files. Your account and
-              settings are kept. This cannot be undone.
+              {t("thisPermanentlyDeletesAllYour")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isClearing}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isClearing}>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               disabled={isClearing}
               onClick={(e) => {
@@ -65,7 +64,7 @@ export function ClearAllDataButton() {
                 handleClear();
               }}
             >
-              Delete everything
+              {t("deleteEverything")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

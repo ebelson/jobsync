@@ -24,6 +24,8 @@ import { AlertDialog } from "@/models/alertDialog.model";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { deleteJobSourceById } from "@/actions/jobSource.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobSourcesTableProps = {
   jobSources: JobSource[];
@@ -34,6 +36,7 @@ function JobSourcesTable({
   jobSources,
   reloadJobSources,
 }: JobSourcesTableProps) {
+  const t = useTranslations("JobSourcesTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -44,7 +47,7 @@ function JobSourcesTable({
     if (totalJobs > 0) {
       setAlert({
         openState: true,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: `This source has ${totalJobs} associated job${
           totalJobs === 1 ? "" : "s"
         } (applied or not). Remove or reassign them before deleting this source.`,
@@ -63,7 +66,7 @@ function JobSourcesTable({
     if (sourceId) {
       const { success, message } = await deleteJobSourceById(sourceId);
       if (success) {
-        toastSuccess(`Job source has been deleted successfully`);
+        toastSuccess(t("jobSourceHasBeenDeleted"));
         reloadJobSources();
       } else {
         toastError(message);
@@ -76,13 +79,13 @@ function JobSourcesTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Source</TableHead>
-            <TableHead className="hidden sm:table-cell">Value</TableHead>
-            <TableHead>Total Jobs</TableHead>
-            <TableHead>Jobs Applied</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("source")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+            <TableHead>{t("totalJobs")}</TableHead>
+            <TableHead>{t("jobsApplied")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -90,7 +93,7 @@ function JobSourcesTable({
           {jobSources.map((source: JobSource) => {
             return (
               <TableRow key={source.id}>
-                <TableCell className="font-medium">{source.label}</TableCell>
+                <TableCell className="font-medium"><TL>{source.label}</TL></TableCell>
                 <TableCell className="font-medium hidden sm:table-cell">
                   {source.value}
                 </TableCell>
@@ -123,18 +126,18 @@ function JobSourcesTable({
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       {source._count?.jobsApplied ? (
                         <DropdownMenuItem className="cursor-pointer" asChild>
                           <Link
                             href={`/dashboard/myjobs?source=${encodeURIComponent(source.value)}&applied=true`}
                           >
                             <Briefcase className="mr-2 h-4 w-4" />
-                            View Jobs
+                            {t("viewJobs")}
                           </Link>
                         </DropdownMenuItem>
                       ) : null}
@@ -143,7 +146,7 @@ function JobSourcesTable({
                         onClick={() => onDeleteJobSource(source)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

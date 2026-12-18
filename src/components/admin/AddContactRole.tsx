@@ -24,6 +24,7 @@ import {
 import { Input } from "../ui/input";
 import { toastActionResult } from "@/lib/toast";
 import { createContactRole } from "@/actions/contactRole.actions";
+import { useTranslations } from "next-intl";
 
 const AddContactRoleFormSchema = z.object({
   label: z
@@ -37,6 +38,7 @@ type AddContactRoleProps = {
 };
 
 function AddContactRole({ reloadRoles }: AddContactRoleProps) {
+  const t = useTranslations("AddContactRole");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -76,16 +78,15 @@ function AddContactRole({ reloadRoles }: AddContactRoleProps) {
       >
         <PlusCircle className="h-3.5 w-3.5" />
         <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-          New Role
+          {t("newRole")}
         </span>
       </Button>
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add New Contact Role</DialogTitle>
+            <DialogTitle>{t("addNewContactRole")}</DialogTitle>
             <DialogDescription>
-              Roles describe what a person was to you on one job — recruiter,
-              interviewer, reference.
+              {t("rolesDescribeWhatAPerson")}
             </DialogDescription>
           </DialogHeader>
           <Form {...form}>
@@ -95,9 +96,9 @@ function AddContactRole({ reloadRoles }: AddContactRoleProps) {
                 name="label"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Role Name</FormLabel>
+                    <FormLabel>{t("roleName")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Panel Lead, Referrer" {...field} />
+                      <Input placeholder={t("eGPanelLeadReferrer")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,10 +110,10 @@ function AddContactRole({ reloadRoles }: AddContactRoleProps) {
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
                 >
-                  Cancel
+                  {t("cancel")}
                 </Button>
                 <Button type="submit" disabled={isPending}>
-                  Save
+                  {t("save")}
                   {isPending && (
                     <Loader className="ml-2 h-4 w-4 shrink-0 spinner" />
                   )}

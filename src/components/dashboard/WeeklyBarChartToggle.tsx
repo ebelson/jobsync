@@ -13,6 +13,8 @@ import {
   OTHER_SLICE_ID,
   otherBucketLabel,
 } from "./jobsActivityChart";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 const SMALL_SCREEN_QUERY = "(max-width: 640px)";
 
@@ -38,6 +40,7 @@ type WeeklyBarChartToggleProps = {
 export default function WeeklyBarChartToggle({
   charts,
 }: WeeklyBarChartToggleProps) {
+  const t = useTranslations("WeeklyBarChartToggle");
   const [activeIndex, selectTab] = usePersistedTabIndex(
     APP_CONSTANTS.DASHBOARD_WEEKLY_CHART_STORAGE_KEY,
     charts.map((chart) => chart.label),
@@ -108,11 +111,10 @@ export default function WeeklyBarChartToggle({
         <div className="flex items-center justify-between gap-2 mb-1 mt-3">
           <div className="flex items-baseline gap-2 min-w-0">
             <CardTitle className="text-lg text-green-700 dark:text-green-600 truncate">
-              Weekly {current.label}
-            </CardTitle>
+              {t("weekly", { label: current.label })}</CardTitle>
             {totalHours !== null && (
               <span className="text-sm text-muted-foreground whitespace-nowrap">
-                {totalHours.toFixed(1)} hrs
+                {totalHours.toFixed(1)} {t("hrs")}
               </span>
             )}
           </div>
@@ -133,7 +135,7 @@ export default function WeeklyBarChartToggle({
                     : "hover:bg-muted",
                 )}
               >
-                {chart.label}
+                <TL>{chart.label}</TL>
               </button>
             ))}
           </div>

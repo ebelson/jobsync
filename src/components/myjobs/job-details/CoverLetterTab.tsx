@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TipTapContentViewer } from "@/components/TipTapContentViewer";
 import type { CoverLetter } from "@/models/profile.model";
 import { JobTabEmptyState } from "./JobTabEmptyState";
+import { useTranslations } from "next-intl";
 
 type CoverLetterTabProps = {
   letter?: CoverLetter;
@@ -18,12 +19,13 @@ export function CoverLetterTab({
   blockedReason,
   onGenerate,
 }: CoverLetterTabProps) {
+  const t = useTranslations("CoverLetterTab");
   if (!letter) {
     return (
       <JobTabEmptyState
         icon={FileText}
-        title="No cover letter yet"
-        description="Generate one from your resume and this posting. You can edit and export it afterwards from Profile."
+        title={t("noCoverLetterYet")}
+        description={t("generateOneFromYourResume")}
         actionLabel="Generate Cover Letter"
         onAction={onGenerate}
         actionDisabled={!!blockedReason}
@@ -51,7 +53,7 @@ export function CoverLetterTab({
           title={blockedReason}
         >
           <Sparkles className="h-4 w-4 mr-2" />
-          Regenerate
+          {t("regenerate")}
         </Button>
       </div>
       <TipTapContentViewer content={letter.content} />

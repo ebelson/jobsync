@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { PROVIDER_META } from "@/components/automations/ats-search-step/types";
 import type { JobBoard } from "@/models/automation.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 export type PendingMerge = {
   provider: JobBoard;
@@ -28,20 +30,20 @@ type Props = {
 // There is no "create a separate entry" option: @@unique([value, createdBy])
 // forbids a second row with the same canonical value.
 export function WatchMergeDialog({ pending, onConfirm, onCancel }: Props) {
+  const t = useTranslations("WatchMergeDialog");
   return (
     <AlertDialog open={!!pending} onOpenChange={(o) => !o && onCancel()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Link this board?</AlertDialogTitle>
+          <AlertDialogTitle>{t("linkThisBoard")}</AlertDialogTitle>
           <AlertDialogDescription>
-            You already track <strong>{pending?.existing.label}</strong>. Link
-            its {pending && PROVIDER_META[pending.provider].label} board{" "}
-            <code>{pending?.board.token}</code> to that company?
+            {t("youAlreadyTrack")} <strong><TL>{pending?.existing.label}</TL></strong>{t("linkIts")} {pending && PROVIDER_META[pending.provider].label} {t("board")}{" "}
+            <code>{pending?.board.token}</code> {t("toThatCompany")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm}>Link board</AlertDialogAction>
+          <AlertDialogCancel onClick={onCancel}>{t("cancel")}</AlertDialogCancel>
+          <AlertDialogAction onClick={onConfirm}>{t("linkBoard")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -14,6 +14,8 @@ import {
   SEGMENT_CLASS,
   SegmentedRadio,
 } from "./SegmentedRadio";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type StatusSegmentProps = {
   statuses: JobStatus[];
@@ -26,12 +28,13 @@ export function StatusSegment({
   value,
   onValueChange,
 }: StatusSegmentProps) {
+  const t = useTranslations("StatusSegment");
   const { primary, more } = splitStatuses(statuses);
   const moreSelected = more.find((s) => s.id === value);
 
   return (
     <SegmentedRadio
-      aria-label="Status"
+      aria-label={t("status")}
       options={primary.map((s) => ({ value: s.id, label: s.label }))}
       value={value}
       onValueChange={onValueChange}
@@ -48,15 +51,15 @@ export function StatusSegment({
                 moreSelected && SEGMENT_CHECKED_CLASS,
               )}
             >
-              {moreSelected?.label ?? "More"}
-              {moreSelected && <span className="sr-only">, selected</span>}
+              {moreSelected?.label ?? t("more")}
+              {moreSelected && <span className="sr-only">{t("selected")}</span>}
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {more.map((s) => (
               <DropdownMenuItem key={s.id} onSelect={() => onValueChange(s.id)}>
-                {s.label}
+                <TL>{s.label}</TL>
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

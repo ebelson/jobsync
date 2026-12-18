@@ -27,6 +27,7 @@ import {
   updateResumeSummary,
 } from "@/actions/profile.actions";
 import { ResumeSection } from "@/models/profile.model";
+import { useTranslations } from "next-intl";
 
 interface AddResumeSummaryProps {
   resumeId: string | undefined;
@@ -41,12 +42,13 @@ function AddResumeSummary({
   setDialogOpen,
   summaryToEdit,
 }: AddResumeSummaryProps) {
+  const t = useTranslations("AddResumeSummary");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = summaryToEdit ? "Edit Summary" : "Add Summary";
+  const pageTitle = summaryToEdit ? t("editSummary") : t("addSummary");
   const pageDescription = summaryToEdit
-    ? "Update the professional summary on your resume."
-    : "Add a professional summary to your resume.";
+    ? t("updateTheProfessionalSummaryOn")
+    : t("addAProfessionalSummaryTo");
 
   const form = useForm<z.infer<typeof AddSummarySectionFormSchema>>({
     resolver: zodResolver(AddSummarySectionFormSchema),
@@ -112,9 +114,9 @@ function AddResumeSummary({
                 name="sectionTitle"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Section Title</FormLabel>
+                    <FormLabel>{t("sectionTitle")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Ex: Summary" />
+                      <Input {...field} placeholder={t("exSummary")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -128,7 +130,7 @@ function AddResumeSummary({
                 name="content"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Resume Summary</FormLabel>
+                    <FormLabel>{t("resumeSummary")}</FormLabel>
                     <FormControl>
                       <TiptapEditor field={field} />
                     </FormControl>

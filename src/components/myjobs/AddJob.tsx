@@ -71,6 +71,7 @@ import {
   missingRequiredFields,
   RequiredField,
 } from "./add-job/addJobHints";
+import { useTranslations } from "next-intl";
 
 type AddJobProps = {
   jobStatuses: JobStatus[];
@@ -99,6 +100,7 @@ export function AddJob({
   hideTrigger,
   redirectPath,
 }: AddJobProps) {
+  const tr = useTranslations("AddJob");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [dialogOpen, setDialogOpen] = useState(initialOpen ?? false);
@@ -234,13 +236,13 @@ export function AddJob({
     });
   }
 
-  const pageTitle = editJob ? "Edit Job" : "Add Job";
+  const pageTitle = editJob ? tr("editJob") : tr("addJob");
   const pageDescription = editJob ? (
-    "Update the details of this job application."
+    tr("updateTheDetailsOfThis")
   ) : (
     <>
-      Track a new job application. Fields marked{" "}
-      <span className="text-destructive">*</span> are required.
+      {tr("trackANewJobApplication")}{" "}
+      <span className="text-destructive">*</span> {tr("areRequired")}
     </>
   );
 
@@ -297,7 +299,7 @@ export function AddJob({
   // Validation runs before the transition starts, so isPending alone is late
   const isSaving = form.formState.isSubmitting || isPending;
   const lastUsedHint = (
-    <span className="ml-auto text-xs leading-none text-muted-foreground">last used</span>
+    <span className="ml-auto text-xs leading-none text-muted-foreground">{tr("lastUsed")}</span>
   );
 
   // Combobox does not forward field.ref, so focus via the wrapper instead
@@ -336,7 +338,7 @@ export function AddJob({
         >
           <PlusCircle className="h-3.5 w-3.5" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            New Job
+            {tr("newJob")}
           </span>
         </Button>
       )}
@@ -356,7 +358,7 @@ export function AddJob({
                 className="flex min-h-0 flex-1 flex-col"
               >
                 <div className="flex-1 space-y-7 overflow-y-auto px-8 py-6">
-                  <FormSection id="add-job-role" title="Role details">
+                  <FormSection id="add-job-role" title={tr("roleDetails")}>
                     {/* Job URL */}
                     <FormField
                       control={form.control}
@@ -364,9 +366,9 @@ export function AddJob({
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
                           <div className="flex items-baseline gap-1">
-                            <FormLabel>Job URL</FormLabel>
+                            <FormLabel>{tr("jobUrl")}</FormLabel>
                             <span className="text-xs leading-none text-muted-foreground">
-                              · optional, keeps the posting one click away
+                              {tr("optionalKeepsThePostingOne")}
                             </span>
                           </div>
                           <InputGroup>
@@ -375,7 +377,7 @@ export function AddJob({
                             </InputGroupAddon>
                             <FormControl>
                               <InputGroupInput
-                                placeholder="Copy and paste job link here"
+                                placeholder={tr("copyAndPasteJobLink")}
                                 {...field}
                               />
                             </FormControl>
@@ -393,7 +395,7 @@ export function AddJob({
                           render={({ field }) => (
                             <FormItem className="flex flex-col">
                               <div className="flex items-baseline gap-1">
-                                <FormLabel>Job Title</FormLabel>
+                                <FormLabel>{tr("jobTitle")}</FormLabel>
                                 {requiredMark}
                               </div>
                               <FormControl>
@@ -417,7 +419,7 @@ export function AddJob({
                           render={({ field }) => (
                             <FormItem className="flex flex-col">
                               <div className="flex items-baseline gap-1">
-                                <FormLabel>Company</FormLabel>
+                                <FormLabel>{tr("company")}</FormLabel>
                                 {requiredMark}
                               </div>
                               <FormControl>
@@ -441,7 +443,7 @@ export function AddJob({
                           render={({ field }) => (
                             <FormItem className="flex flex-col">
                               <div className="flex items-baseline gap-1">
-                                <FormLabel>Job Location</FormLabel>
+                                <FormLabel>{tr("jobLocation")}</FormLabel>
                                 {requiredMark}
                                 {!editJob &&
                                   location &&
@@ -467,13 +469,13 @@ export function AddJob({
                         name="salaryRange"
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
-                            <FormLabel>Salary Range</FormLabel>
+                            <FormLabel>{tr("salaryRange")}</FormLabel>
                             <Combobox
                               options={SALARY_RANGES}
                               field={field}
                               creatable
                               freeText
-                              label="Salary Range"
+                              label={tr("salaryRange")}
                               fullWidth
                             />
                             <FormMessage />
@@ -486,9 +488,9 @@ export function AddJob({
                         name="workplaceType"
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
-                            <FormLabel>Workplace Type</FormLabel>
+                            <FormLabel>{tr("workplaceType")}</FormLabel>
                             <SegmentedRadio
-                              aria-label="Workplace Type"
+                              aria-label={tr("workplaceType")}
                               options={Object.entries(WORKPLACE_TYPES).map(
                                 ([value, label]) => ({ value, label }),
                               )}
@@ -506,11 +508,11 @@ export function AddJob({
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
                             <div className="flex items-baseline gap-1">
-                              <FormLabel>Job Type</FormLabel>
+                              <FormLabel>{tr("jobType")}</FormLabel>
                               {requiredMark}
                             </div>
                             <SegmentedRadio
-                              aria-label="Job Type"
+                              aria-label={tr("jobType")}
                               options={Object.entries(JOB_TYPES).map(
                                 ([value, label]) => ({ value, label }),
                               )}
@@ -524,7 +526,7 @@ export function AddJob({
                     </div>
                   </FormSection>
 
-                  <FormSection id="add-job-tracking" title="Tracking" muted>
+                  <FormSection id="add-job-tracking" title={tr("tracking")} muted>
                     {/* Status */}
                     <FormField
                       control={form.control}
@@ -532,7 +534,7 @@ export function AddJob({
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
                           <div className="flex items-baseline gap-1">
-                            <FormLabel>Status</FormLabel>
+                            <FormLabel>{tr("status")}</FormLabel>
                             {requiredMark}
                           </div>
                           <StatusSegment
@@ -554,7 +556,7 @@ export function AddJob({
                         name="dateApplied"
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
-                            <FormLabel>Date Applied</FormLabel>
+                            <FormLabel>{tr("dateApplied")}</FormLabel>
                             <DatePicker
                               field={{
                                 ...field,
@@ -569,7 +571,7 @@ export function AddJob({
                             />
                             {isAutoFilledDate && (
                               <p className="text-xs text-primary">
-                                Set to today when you marked it Applied
+                                {tr("setToTodayWhenYou")}
                               </p>
                             )}
                             <FormMessage />
@@ -583,7 +585,7 @@ export function AddJob({
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
                             <div className="flex items-baseline gap-1">
-                              <FormLabel>Due Date</FormLabel>
+                              <FormLabel>{tr("dueDate")}</FormLabel>
                               {requiredMark}
                             </div>
                             <DatePicker
@@ -609,7 +611,7 @@ export function AddJob({
                           render={({ field }) => (
                             <FormItem className="flex flex-col">
                               <div className="flex items-baseline gap-1">
-                                <FormLabel>Job Source</FormLabel>
+                                <FormLabel>{tr("jobSource")}</FormLabel>
                                 {requiredMark}
                                 {!editJob &&
                                   source &&
@@ -630,14 +632,14 @@ export function AddJob({
                     </div>
                   </FormSection>
 
-                  <FormSection id="add-job-docs" title="Skills & documents">
+                  <FormSection id="add-job-docs" title={tr("skillsDocuments")}>
                     {/* Add Skill Tags */}
                     <FormField
                       control={form.control}
                       name="tags"
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
-                          <FormLabel>Add Skill</FormLabel>
+                          <FormLabel>{tr("addSkill")}</FormLabel>
                           <FormControl>
                             <TagInput
                               availableTags={availableTags}
@@ -657,13 +659,13 @@ export function AddJob({
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
                             <div className="flex items-baseline gap-1">
-                              <FormLabel>Resume</FormLabel>
+                              <FormLabel>{tr("resume")}</FormLabel>
                               <span className="text-xs leading-none text-muted-foreground">
-                                · Resumes are built on your Profile
+                                {tr("resumesAreBuiltOnYour")}
                               </span>
                             </div>
                             <SelectFormCtrl
-                              label="Resume"
+                              label={tr("resume")}
                               fullWidth
                               options={resumes?.map((r) =>
                                 hasMinResumeSections(r._count?.ResumeSections)
@@ -686,9 +688,9 @@ export function AddJob({
                         name="coverLetter"
                         render={({ field }) => (
                           <FormItem className="flex flex-col">
-                            <FormLabel>Cover Letter</FormLabel>
+                            <FormLabel>{tr("coverLetter")}</FormLabel>
                             <SelectFormCtrl
-                              label="Cover Letter"
+                              label={tr("coverLetter")}
                               fullWidth
                               options={coverLetters}
                               field={field}
@@ -708,10 +710,10 @@ export function AddJob({
                       <FormItem className="flex flex-col">
                         <div className="flex items-baseline justify-between gap-2">
                           <FormLabel id="job-description-label">
-                            Job Description
+                            {tr("jobDescription")}
                           </FormLabel>
                           <span className="text-xs leading-none text-muted-foreground">
-                            Paste the full posting · powers Job Match
+                            {tr("pasteTheFullPostingPowers")}
                           </span>
                         </div>
                         <FormControl>

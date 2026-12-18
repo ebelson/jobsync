@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { isAgentToolName } from "@/lib/agent/registry";
 import { AGENT_TOOL_VIEWS } from "@/components/agent/AgentToolViews";
+import { useTranslations } from "next-intl";
 
 type Respond = (r: { id: string; approved: boolean; reason?: string }) => void;
 
@@ -26,6 +27,7 @@ export function AgentApprovalCard({
   progressStarted?: boolean;
   onRespond: Respond;
 }) {
+  const t = useTranslations("AgentAgentApprovalCardIndex");
   const [declining, setDeclining] = useState(false);
   const [reason, setReason] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);
@@ -53,14 +55,14 @@ export function AgentApprovalCard({
       className="rounded-sm p-3 outline-hidden"
     >
       <div className="flex items-center gap-2">
-        <Badge variant="secondary">Needs approval</Badge>
+        <Badge variant="secondary">{t("needsApproval")}</Badge>
         <span className="text-sm font-semibold">{toolName}</span>
       </div>
 
       {Approval && <Approval input={input} pastedText={pastedText} />}
 
       {part.state === "approval-responded" && !progressStarted && (
-        <p className="text-xs text-muted-foreground">Waiting…</p>
+        <p className="text-xs text-muted-foreground">{t("waiting")}</p>
       )}
 
       <ConfirmationRequest>
@@ -69,7 +71,7 @@ export function AgentApprovalCard({
             <Textarea
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="What was wrong? (optional)"
+              placeholder={t("whatWasWrongOptional")}
               rows={2}
             />
             <div className="flex gap-2">
@@ -79,7 +81,7 @@ export function AgentApprovalCard({
                   onRespond({ id: approvalId, approved: false, reason })
                 }
               >
-                Send
+                {t("send")}
               </ConfirmationAction>
               <ConfirmationAction
                 variant="ghost"
@@ -87,7 +89,7 @@ export function AgentApprovalCard({
                   approvalId && onRespond({ id: approvalId, approved: false })
                 }
               >
-                Skip
+                {t("skip")}
               </ConfirmationAction>
             </div>
           </div>
@@ -101,12 +103,12 @@ export function AgentApprovalCard({
               approvalId && onRespond({ id: approvalId, approved: true })
             }
           >
-            Confirm
+            {t("confirm")}
           </ConfirmationAction>
           {/* Client-side and always available — it must not depend on a
               server round-trip succeeding. */}
           <ConfirmationAction variant="outline" onClick={() => setDeclining(true)}>
-            Cancel
+            {t("cancel")}
           </ConfirmationAction>
         </ConfirmationActions>
       )}

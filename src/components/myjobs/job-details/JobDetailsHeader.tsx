@@ -27,6 +27,8 @@ import {
   getWorkplaceTypeLabel,
 } from "@/models/job.model";
 import { CompanyLogo } from "../CompanyLogo";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobDetailsHeaderProps = {
   job: JobResponse;
@@ -53,6 +55,7 @@ export function JobDetailsHeader({
   onDelete,
   onAddNote,
 }: JobDetailsHeaderProps) {
+  const t = useTranslations("JobDetailsHeader");
   const details = [
     job.Location?.label,
     getJobTypeLabel(job.jobType),
@@ -64,7 +67,7 @@ export function JobDetailsHeader({
   return (
     <div className="flex flex-col gap-4 @5xl/main:flex-row @5xl/main:items-center">
       <div className="flex flex-1 min-w-0 items-center gap-3">
-        <Button title="Go Back" variant="ghost" size="icon" onClick={onBack}>
+        <Button title={t("goBack")} variant="ghost" size="icon" onClick={onBack}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <CompanyLogo
@@ -72,14 +75,14 @@ export function JobDetailsHeader({
           className="h-8 w-8 min-w-8"
         />
         <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-semibold">{job.JobTitle?.label}</h1>
+          <h1 className="text-lg font-semibold"><TL>{job.JobTitle?.label}</TL></h1>
           <p className="text-sm text-muted-foreground">
             {job.Company?.label && (
               <Link
                 href={`/dashboard/admin/companies/${job.Company.id}`}
                 className="hover:text-foreground hover:underline underline-offset-4"
               >
-                {job.Company.label}
+                <TL>{job.Company.label}</TL>
               </Link>
             )}
             {job.Company?.label && details && " · "}
@@ -93,12 +96,12 @@ export function JobDetailsHeader({
           variant="outline"
           className="cursor-pointer"
           disabled={chatBusy}
-          title={chatBusy ? "The assistant is busy" : undefined}
+          title={chatBusy ? t("theAssistantIsBusy") : undefined}
           onClick={onMatch}
         >
           <Sparkles className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            AI Match
+            {t("aiMatch")}
           </span>
         </Button>
         <Button
@@ -111,21 +114,21 @@ export function JobDetailsHeader({
         >
           <FileText className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            {job.coverLetterId ? "Regenerate Letter" : "Cover Letter"}
+            {job.coverLetterId ? t("regenerateLetter") : t("coverLetter")}
           </span>
         </Button>
         <Button
-          title="Edit"
+          title={t("edit")}
           variant="outline"
           size="icon"
           onClick={onEdit}
           data-testid="job-details-edit-btn"
         >
           <Pencil className="h-4 w-4" />
-          <span className="sr-only">Edit</span>
+          <span className="sr-only">{t("edit")}</span>
         </Button>
         <Button
-          title="Delete"
+          title={t("delete")}
           variant="outline"
           size="icon"
           className="text-destructive hover:text-destructive"
@@ -133,7 +136,7 @@ export function JobDetailsHeader({
           data-testid="job-details-delete-btn"
         >
           <Trash2 className="h-4 w-4" />
-          <span className="sr-only">Delete</span>
+          <span className="sr-only">{t("delete")}</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -144,19 +147,19 @@ export function JobDetailsHeader({
               data-testid="job-details-actions-menu-btn"
             >
               <MoreVertical className="h-4 w-4" />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">{t("toggleMenu")}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-[200px]">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
             <DropdownMenuGroup>
               <DropdownMenuItem className="cursor-pointer" onClick={onEdit}>
                 <Pencil className="mr-2 h-4 w-4" />
-                Edit Job
+                {t("editJob")}
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer" onClick={onAddNote}>
                 <StickyNote className="mr-2 h-4 w-4" />
-                Add a Note
+                {t("addANote")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -164,7 +167,7 @@ export function JobDetailsHeader({
                 onClick={onDelete}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t("delete")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>

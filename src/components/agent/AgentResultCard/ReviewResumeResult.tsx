@@ -4,11 +4,13 @@ import { AgentReviewContent } from "@/components/agent/AgentReviewContent";
 import { NoResumesNotice } from "@/components/agent/AgentResultCard/NoResumesNotice";
 import { ResumeSelectionPrompt } from "@/components/agent/AgentResultCard/ResumeSelectionPrompt";
 import type { AgentReviewResumeResult } from "@/models/agent.model";
+import { useTranslations } from "next-intl";
 
 // The scores and body come from the tool output, not from parsed prose — the
 // review is a server-side generation now, so the card cannot disagree with
 // what was saved.
 export function ReviewResumeResult({ output }: { output: AgentReviewResumeResult }) {
+  const t = useTranslations("ReviewResumeResult");
   if (output.status === "no_resumes") {
     return <NoResumesNotice />;
   }
@@ -20,7 +22,7 @@ export function ReviewResumeResult({ output }: { output: AgentReviewResumeResult
   if (output.status === "unreadable" || output.status === "generation_failed") {
     return (
       <p className="text-sm">
-        Couldn&apos;t review <strong>{output.title}</strong> — {output.reason}
+        {t("couldnTReview")} <strong>{output.title}</strong> — {output.reason}
       </p>
     );
   }
@@ -30,8 +32,7 @@ export function ReviewResumeResult({ output }: { output: AgentReviewResumeResult
       <AgentReviewContent body={output.body} scores={output.scores} />
       {!output.saved && (
         <p className="mt-2 text-xs text-muted-foreground">
-          Review not saved — {output.saveError}
-        </p>
+          {t("reviewNotSaved", { saveError: output.saveError ?? "" })}</p>
       )}
     </div>
   );

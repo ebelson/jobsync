@@ -22,6 +22,7 @@ import {
   JobTitle,
   Tag,
 } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 // Presentational: the Jobs card header — title/count, active filter chips,
 // view toggle, search, filter popover, export and Add Job.
@@ -86,14 +87,15 @@ export function JobsToolbar({
   resetEditJob: () => void;
   addJobInitialOpen: boolean;
 }) {
+  const t = useTranslations("JobsToolbar");
   const [exportOpen, setExportOpen] = useState(false);
 
   return (
     <CardHeader className="flex-row flex-wrap justify-between items-center gap-3">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <CardTitle>Jobs</CardTitle>
+        <CardTitle>{t("jobs")}</CardTitle>
         {!initialLoading && totalJobs > 0 && (
-          <RecordsCount count={jobsCount} total={totalJobs} label="jobs" />
+          <RecordsCount count={jobsCount} total={totalJobs} label={t("jobs2")} />
         )}
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
@@ -139,18 +141,18 @@ export function JobsToolbar({
           variant="outline"
           className="h-8 w-8 p-0"
           disabled={initialLoading}
-          title="Reload jobs"
+          title={t("reloadJobs")}
           onClick={onReload}
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${initialLoading ? "animate-spin" : ""}`}
           />
-          <span className="sr-only">Reload jobs</span>
+          <span className="sr-only">{t("reloadJobs")}</span>
         </Button>
         <SearchInput
           value={searchTerm}
           onChange={onSearchTermChange}
-          placeholder="Search jobs..."
+          placeholder={t("searchJobs")}
         />
         <JobsFilterPopover
           statuses={statuses}
@@ -164,11 +166,11 @@ export function JobsToolbar({
           variant="outline"
           className="h-8 w-8 p-0"
           disabled={initialLoading}
-          title="Export jobs"
+          title={t("exportJobs")}
           onClick={() => setExportOpen(true)}
         >
           <Download className="h-3.5 w-3.5" />
-          <span className="sr-only">Export jobs</span>
+          <span className="sr-only">{t("exportJobs")}</span>
         </Button>
         <AddJob
           jobStatuses={statuses}

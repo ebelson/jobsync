@@ -1,0 +1,2159 @@
+{
+  "ActivitiesContainer": {
+    "failedToLoadActivitiesPlease": "Failed to load activities. Please try again.",
+    "activities": "Activities",
+    "activities2": "activities",
+    "searchActivities": "Search activities...",
+    "newActivity": "New Activity",
+    "addNewActivity": "Add New Activity",
+    "logANewActivityTo": "Log a new activity to track your time and progress."
+  },
+  "ActivitiesTable": {
+    "activityHasBeenDeletedSuccessfully": "Activity has been deleted successfully",
+    "date": "Date",
+    "activity": "Activity",
+    "typeProject": "Type (Project)",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "duration": "Duration",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "startActivity": "Start Activity",
+    "delete": "Delete"
+  },
+  "ActivityBanner": {
+    "takeABreak": "Take a break",
+    "break": "Break",
+    "stopActivity": "Stop Activity"
+  },
+  "ActivityCalendar": {
+    "activityCalendar": "Activity Calendar",
+    "selectYear": "Select year",
+    "jobsApplied": "{count, plural, one {# job applied} other {# jobs applied}}",
+    "hoursActivity": "{count, plural, one {# hr activity} other {# hrs activity}}"
+  },
+  "ActivityForm": {
+    "failedToCreateActivity": "Failed to create activity.",
+    "activityName": "Activity Name",
+    "exJobSearchLearningSkill": "Ex: Job Search, Learning skill, etc",
+    "activityType": "Activity Type",
+    "startDate": "Start Date",
+    "startTime": "Start Time",
+    "endDate": "End Date",
+    "endTime": "End Time",
+    "description": "Description",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "ActivityTypesContainer": {
+    "activityTypesProjects": "Activity Types / Projects",
+    "activityTypes": "activity types",
+    "loading": "Loading...",
+    "loadMore": "Load More"
+  },
+  "ActivityTypesTable": {
+    "activityTypeHasBeenDeleted": "Activity type has been deleted successfully",
+    "label": "Label",
+    "value": "Value",
+    "activities": "# Activities",
+    "tasks": "# Tasks",
+    "totalHours": "Total Hours",
+    "actions": "Actions",
+    "hrs": "hrs",
+    "toggleMenu": "Toggle menu",
+    "delete": "Delete",
+    "activityTypeIsInUse": "Activity type is in use!"
+  },
+  "AddActivityType": {
+    "activityTypeHasBeenAdded": "Activity type has been added successfully.",
+    "failedToCreateActivityType": "Failed to create activity type.",
+    "newActivityType": "New Activity Type",
+    "addNewActivityType": "Add New Activity Type",
+    "addANewActivityType": "Add a new activity type to categorize your activities and tasks.",
+    "activityTypeName": "Activity Type Name",
+    "eGNetworkingInterviewPrep": "e.g. Networking, Interview Prep",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "AddCertification": {
+    "sectionTitle": "Section Title",
+    "exCertifications": "Ex: Certifications",
+    "certificationLicenseName": "Certification / License Name",
+    "exAwsCertifiedSolutionsArchitect": "Ex: AWS Certified Solutions Architect",
+    "issuingOrganization": "Issuing Organization",
+    "exAmazonWebServices": "Ex: Amazon Web Services",
+    "issueDate": "Issue Date",
+    "expirationDate": "Expiration Date",
+    "credentialUrlOptional": "Credential URL (optional)",
+    "httpsWwwCredlyComBadges": "https://www.credly.com/badges/...",
+    "updateThisCertificationOrLicense": "Update this certification or license on your resume.",
+    "addACertificationOrLicense": "Add a certification or license to your resume.",
+    "noExpiration": "No Expiration",
+    "hasExpirationDate": "Has Expiration Date"
+  },
+  "AddCompany": {
+    "newCompany": "New Company",
+    "cautionEditingNameOfThe": "Caution: Editing name of the company will affect all the related job records including your resume.",
+    "companyName": "Company Name",
+    "companyLogoUrl": "Company Logo URL",
+    "website": "Website",
+    "httpsExampleCom": "https://example.com",
+    "careersPage": "Careers Page",
+    "httpsExampleComCareers": "https://example.com/careers",
+    "industry": "Industry",
+    "financialServices": "Financial Services",
+    "size": "Size",
+    "size2": "size",
+    "linkedin": "LinkedIn",
+    "httpsWwwLinkedinComCompany": "https://www.linkedin.com/company/example",
+    "notes": "Notes",
+    "cultureRedFlagsWhatYou": "Culture, red flags, what you learned on calls...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editCompany": "Edit Company",
+    "addCompany": "Add Company"
+  },
+  "AddContact": {
+    "newContact": "New Contact",
+    "name": "Name",
+    "eGDanaWhitfield": "e.g. Dana Whitfield",
+    "title": "Title",
+    "eGEngineeringManager": "e.g. Engineering Manager",
+    "email": "Email",
+    "nameCompanyCom": "name@company.com",
+    "phone": "Phone",
+    "linkedinUrl": "LinkedIn URL",
+    "httpsWwwLinkedinComIn": "https://www.linkedin.com/in/...",
+    "whereTheyWork": "Where they work",
+    "company": "Company",
+    "location": "Location",
+    "role": "Role",
+    "role2": "role",
+    "howYouKnowThem": "How you know them",
+    "relationship": "Relationship",
+    "eGMyManagerPeer": "e.g. my manager, peer",
+    "workedTogetherAt": "Worked together at",
+    "company2": "company",
+    "from": "From",
+    "to": "To",
+    "followUp": "Follow-up",
+    "lastContacted": "Last contacted",
+    "notes": "Notes",
+    "howYouMetWhatTo": "How you met, what to follow up on...",
+    "editContact": "Edit Contact",
+    "addContact": "Add Contact"
+  },
+  "AddContactInfo": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "headline": "Headline",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "link1": "Link 1",
+    "optionalPortfolioLinkedinGithubEtc": "(optional — portfolio, LinkedIn, GitHub, etc.)",
+    "label": "Label",
+    "eGLinkedin": "e.g. LinkedIn",
+    "url": "URL",
+    "https": "https://",
+    "link2": "Link 2",
+    "removeLink2": "Remove link 2",
+    "eGGithub": "e.g. GitHub",
+    "addAnotherLink": "+ Add another link",
+    "editContactInfo": "Edit Contact Info",
+    "addContactInfo": "Add Contact Info",
+    "updateYourContactInformationOn": "Update your contact information on your resume.",
+    "addYourContactInformationTo": "Add your contact information to your resume."
+  },
+  "AddContactRole": {
+    "newRole": "New Role",
+    "addNewContactRole": "Add New Contact Role",
+    "rolesDescribeWhatAPerson": "Roles describe what a person was to you on one job — recruiter, interviewer, reference.",
+    "roleName": "Role Name",
+    "eGPanelLeadReferrer": "e.g. Panel Lead, Referrer",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "AddContactShortcut": {
+    "addContact": "Add Contact"
+  },
+  "AddEducation": {
+    "sectionTitle": "Section Title",
+    "exEducation": "Ex: Education",
+    "school": "School",
+    "exStanford": "Ex: Stanford",
+    "location": "Location",
+    "degree": "Degree",
+    "exBachelorS": "Ex: Bachelor's",
+    "fieldOfStudy": "Field of study",
+    "exComputerScience": "Ex: Computer Science",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "description": "Description",
+    "editEducation": "Edit Education",
+    "addEducation": "Add Education",
+    "updateThisEducationEntryOn": "Update this education entry on your resume.",
+    "addAnEducationEntryTo": "Add an education entry to your resume.",
+    "degreeCompleted": "Degree Completed",
+    "currentlyStudying": "Currently Studying"
+  },
+  "AddExperience": {
+    "sectionTitle": "Section Title",
+    "exExperience": "Ex: Experience",
+    "jobTitle": "Job Title",
+    "company": "Company",
+    "jobLocation": "Job Location",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "jobDescription": "Job Description",
+    "editExperience": "Edit Experience",
+    "addExperience": "Add Experience",
+    "updateThisWorkExperienceOn": "Update this work experience on your resume.",
+    "addAWorkExperienceTo": "Add a work experience to your resume.",
+    "currentJob": "Current Job",
+    "jobEnded": "Job Ended"
+  },
+  "AddJob": {
+    "trackANewJobApplication": "Track a new job application. Fields marked",
+    "areRequired": "are required.",
+    "lastUsed": "last used",
+    "newJob": "New Job",
+    "roleDetails": "Role details",
+    "jobUrl": "Job URL",
+    "optionalKeepsThePostingOne": "· optional, keeps the posting one click away",
+    "copyAndPasteJobLink": "Copy and paste job link here",
+    "jobTitle": "Job Title",
+    "company": "Company",
+    "jobLocation": "Job Location",
+    "salaryRange": "Salary Range",
+    "workplaceType": "Workplace Type",
+    "jobType": "Job Type",
+    "tracking": "Tracking",
+    "status": "Status",
+    "dateApplied": "Date Applied",
+    "setToTodayWhenYou": "Set to today when you marked it Applied",
+    "dueDate": "Due Date",
+    "jobSource": "Job Source",
+    "skillsDocuments": "Skills & documents",
+    "addSkill": "Add Skill",
+    "resume": "Resume",
+    "resumesAreBuiltOnYour": "· Resumes are built on your Profile",
+    "coverLetter": "Cover Letter",
+    "jobDescription": "Job Description",
+    "pasteTheFullPostingPowers": "Paste the full posting · powers Job Match",
+    "editJob": "Edit Job",
+    "addJob": "Add Job",
+    "updateTheDetailsOfThis": "Update the details of this job application."
+  },
+  "AddJobBody": {
+    "company": "Company",
+    "jobTitle": "Job title",
+    "location": "Location",
+    "source": "Source",
+    "url": "URL",
+    "salary": "Salary",
+    "tags": "Tags",
+    "descriptionChars": "Description · {source} · {descriptionCount} chars",
+    "noDescriptionTheAssistantWill": "No description — the assistant will ask for one."
+  },
+  "AddJobContactForm": {
+    "contact": "Contact",
+    "contact2": "contact",
+    "role": "Role",
+    "role2": "role",
+    "save": "Save",
+    "cancel": "Cancel",
+    "newContact": "New contact"
+  },
+  "AddJobFooter": {
+    "requiredLeft": "required left:",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "AddJobResult": {
+    "couldNotAddTheJob": "Could not add the job —",
+    "alreadyTracked": "Already tracked:",
+    "at": "at",
+    "noSecondJobWasCreated": ". No second job was created.",
+    "openTheExistingJob": "Open the existing job",
+    "added": "Added",
+    "openTheJob": "Open the job",
+    "new": "New:",
+    "description": "Description ·",
+    "chars": "chars"
+  },
+  "AddJobStageType": {
+    "stagesAreTheStepsA": "Stages are the steps a job moves through — each one belongs to a status, which the job takes on when the stage becomes current.",
+    "stageName": "Stage Name",
+    "eGTakeHomeExercise": "e.g. Take-home Exercise",
+    "parentStatus": "Parent Status",
+    "status": "status",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editStage": "Edit Stage",
+    "addNewStage": "Add New Stage"
+  },
+  "AddPrepQuestionsDialog": {
+    "addQuestionsToPrepList": "Add Questions to Prep List",
+    "selectQuestionsYouExpectTo": "Select questions you expect to be asked. After the interview, check them off as \"asked\" from the Timeline tab.",
+    "searchQuestionBank": "Search question bank…",
+    "noQuestionsMatchThatSearch": "No questions match that search.",
+    "onPrepList": "On prep list",
+    "addANewQuestion": "Add a new question",
+    "typeANewInterviewQuestion": "Type a new interview question…",
+    "newQuestion": "New question",
+    "skillTags": "Skill Tags",
+    "addQuestion": "Add Question",
+    "cancel": "Cancel",
+    "done": "Done"
+  },
+  "AddQuestionResult": {
+    "saved": "Saved",
+    "updated": "Updated",
+    "alreadyInYourBank": "Already in your bank",
+    "waitingOnYourReply": "Waiting on your reply",
+    "notSaved": "Not saved",
+    "repeated": "repeated",
+    "combined": "combined",
+    "answerReplaced": "Answer replaced",
+    "answerAdded": "Answer added"
+  },
+  "AddResumeSection": {
+    "addSection": "Add Section",
+    "addContactInfo": "Add Contact Info",
+    "addSummary": "Add Summary",
+    "addSkills": "Add Skills",
+    "addExperience": "Add Experience",
+    "addEducation": "Add Education",
+    "addCertificationLicense": "Add Certification / License"
+  },
+  "AddResumeSummary": {
+    "sectionTitle": "Section Title",
+    "exSummary": "Ex: Summary",
+    "resumeSummary": "Resume Summary",
+    "editSummary": "Edit Summary",
+    "addSummary": "Add Summary",
+    "updateTheProfessionalSummaryOn": "Update the professional summary on your resume.",
+    "addAProfessionalSummaryTo": "Add a professional summary to your resume."
+  },
+  "AddSkills": {
+    "failedToLoadSkillsPlease": "Failed to load skills. Please close and reopen the dialog.",
+    "groupYourSkillsIntoCategories": "Group your skills into categories. Leave a name blank to list skills without a heading.",
+    "sectionHeading": "Section heading",
+    "eGCoreSkills": "e.g. Core Skills",
+    "categoryNameOptionalEG": "Category name (optional, e.g. Languages)",
+    "searchOrAddASkill": "Search or add a skill…",
+    "addCategory": "Add category",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editSkills": "Edit Skills",
+    "addSkills": "Add Skills"
+  },
+  "AddStageDialog": {
+    "stage": "STAGE",
+    "stage2": "stage",
+    "orEnterACustomStage": "OR ENTER A CUSTOM STAGE NAME",
+    "eGPanelInterviewReference": "e.g. Panel Interview, Reference Check…",
+    "parentStatus": "PARENT STATUS",
+    "status": "status",
+    "date": "DATE",
+    "time": "TIME",
+    "format": "FORMAT",
+    "eGVideoPhone": "e.g. Video, Phone",
+    "durationMin": "DURATION (MIN)",
+    "location": "LOCATION",
+    "eG200KingSt": "e.g. 200 King St W, or a meeting link",
+    "outcome": "OUTCOME",
+    "outcome2": "outcome",
+    "notesOptional": "NOTES (OPTIONAL)",
+    "addAnyContextForThis": "Add any context for this stage…",
+    "setAsCurrentStage": "Set as current stage",
+    "thisIsTheCurrentStage": "This is the current stage — tick the box on another stage to move it.",
+    "cancel": "Cancel",
+    "editStage": "Edit Stage",
+    "addStage": "Add Stage",
+    "saveChanges": "Save Changes"
+  },
+  "AddTag": {
+    "skillTagHasBeenAdded": "Skill tag has been added successfully.",
+    "newSkill": "New Skill",
+    "addNewSkill": "Add New Skill",
+    "addANewSkillTag": "Add a new skill tag to use across your job applications.",
+    "skillName": "Skill Name",
+    "eGReactAwsPython": "e.g. React, AWS, Python",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "AdminTabsContainer": {
+    "companies": "Companies",
+    "jobTitles": "Job Titles",
+    "locations": "Locations",
+    "sources": "Sources",
+    "skills": "Skills",
+    "activityTypes": "Activity Types",
+    "contacts": "Contacts",
+    "roles": "Roles",
+    "stages": "Stages"
+  },
+  "AgentAgentApprovalCardIndex": {
+    "needsApproval": "Needs approval",
+    "waiting": "Waiting…",
+    "whatWasWrongOptional": "What was wrong? (optional)",
+    "send": "Send",
+    "skip": "Skip",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "AgentAgentResultCardIndex": {
+    "cancelledNothingWasSaved": "Cancelled — nothing was saved.",
+    "thatCouldNotBeCompleted": "That could not be completed. Try asking again."
+  },
+  "AgentChatEmptyState": {
+    "iCanAddAJob": "I can add a job to your tracker — paste a posting or type the details, and I'll show you what I extracted before anything is saved. I can also read and review your resumes, and while you're looking at a job I can score how well one of them matches it or write you a cover letter. I can also save interview questions, and your answers, to your question bank. I can't search your existing jobs or read your tasks yet."
+  },
+  "AgentChatInput": {
+    "dismissError": "Dismiss error",
+    "removeFromQueue": "Remove from queue",
+    "removePastedContent": "Remove pasted content",
+    "askOrPasteAJob": "Ask or paste a job posting…",
+    "queuedWaitingOnYourApproval": "Queued — waiting on your approval above",
+    "queuedSendsWhenTheCurrent": "Queued — sends when the current reply finishes",
+    "waitingOnYourApprovalAbove": "Waiting on your approval above",
+    "stopResponse": "Stop response",
+    "send": "Send"
+  },
+  "AgentChatMessages": {
+    "pastedPosting": "Pasted posting ·",
+    "chars": "chars",
+    "selectedTool": "Selected tool",
+    "thisReplyWasInterrupted": "This reply was interrupted.",
+    "continue": "Continue",
+    "dismiss": "Dismiss",
+    "thinking": "Thinking…",
+    "scrollToBottom": "Scroll to bottom"
+  },
+  "AgentChatPanel": {
+    "aiAgent": "AI AGENT",
+    "clearSession": "Clear Session",
+    "closeChat": "Close chat",
+    "restorePanel": "Restore panel",
+    "expandPanel": "Expand panel"
+  },
+  "AgentChatTrigger": {
+    "chatAi": "Chat AI",
+    "approvalPending": "Approval pending",
+    "closeAssistant": "Close assistant"
+  },
+  "AgentResumePicker": {
+    "selectAResume": "Select a resume",
+    "pickAResume": "Pick a resume"
+  },
+  "AgentReviewScoreCard": {
+    "impact": "Impact",
+    "clarity": "Clarity"
+  },
+  "AiSettings": {
+    "pleaseSelectAModelTo": "Please select a model to save.",
+    "aiSettingsSavedSuccessfully": "AI Settings saved successfully.",
+    "saved": "Saved!",
+    "failedToSaveAiSettings": "Failed to save AI settings.",
+    "aiProvider": "AI Provider",
+    "configureYourAiServiceProvider": "Configure your AI service provider and model.",
+    "loadingSettings": "Loading settings...",
+    "aiServiceProvider": "AI Service Provider",
+    "selectAiProvider": "Select AI provider",
+    "selectAiServiceProvider": "Select AI Service Provider",
+    "model": "Model",
+    "selectModel": "Select Model",
+    "loadingModels": "Loading models...",
+    "retry": "Retry",
+    "save": "Save"
+  },
+  "AiUsageContainer": {
+    "aiUsage": "AI Usage",
+    "tokensResponseTimesAndFailures": "Tokens, response times and failures across your providers and models.",
+    "dateRange": "Date range",
+    "couldnTLoadAiUsage": "Couldn't load AI usage."
+  },
+  "ApiKeySettings": {
+    "apiKeySaved": "API key saved",
+    "saveFailed": "Save failed",
+    "anUnexpectedErrorOccurred": "An unexpected error occurred",
+    "apiKeyDeleted": "API key deleted",
+    "apiKeys": "API Keys",
+    "manageYourApiKeysFor": "Manage your API keys for AI providers and external services.",
+    "loadingKeys": "Loading keys...",
+    "manageYourApiKeysFor2": "Manage your API keys for AI providers and external services. Keys are encrypted and stored securely.",
+    "default": "Default:",
+    "notConfigured": "Not configured",
+    "checking": "Checking...",
+    "isRunning": "{name} is running",
+    "verifySave": "Verify & Save",
+    "cancel": "Cancel",
+    "areYouSureYouWant": "Are you sure you want to delete your",
+    "keyTheSystemWillFall": "key? The system will fall back to the server environment variable if available.",
+    "verificationFailed": "Verification failed",
+    "baseUrl": "Base URL",
+    "updateKey": "Update Key",
+    "addKey": "Add Key",
+    "resetToDefault": "Reset to default",
+    "remove": "Remove",
+    "deleteApiKey": "Delete API Key",
+    "reset": "Reset",
+    "delete": "Delete"
+  },
+  "Attachments": {
+    "noAttachments": "No attachments"
+  },
+  "AuthCard": {
+    "jobsync": "JobSync",
+    "trackYourJobSearchPowered": "Track your job search, powered by AI",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "welcomeBack": "Welcome back",
+    "enterYourCredentialsToAccess": "Enter your credentials to access your account",
+    "getStarted": "Get started",
+    "createAFreeAccountTo": "Create a free account to start tracking your applications"
+  },
+  "AutomationContainer": {
+    "automations": "Automations",
+    "refresh": "Refresh",
+    "createAutomation": "Create Automation"
+  },
+  "AutomationDetailContainer": {
+    "logs": "Logs",
+    "discoveredJobs": "Discovered Jobs",
+    "runHistory": "Run History"
+  },
+  "AutomationDetailDialogs": {
+    "abortThisRun": "Abort this run?",
+    "theRunWillStopAfter": "The run will stop after the current step. Jobs already discovered are kept; remaining jobs won't be processed.",
+    "keepRunning": "Keep running",
+    "abortRun": "Abort run",
+    "deleteAutomation": "Delete Automation",
+    "areYouSureYouWant": "Are you sure you want to delete this automation? This action cannot be undone. Discovered jobs will remain but lose their automation reference.",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "delete": "Delete"
+  },
+  "AutomationDetailHeader": {
+    "backToAutomations": "Back to automations",
+    "the": "The",
+    "jobBoardWasRemovedAnd": "job board was removed and no longer runs. Delete this automation.",
+    "refresh": "Refresh",
+    "edit": "Edit",
+    "delete": "Delete",
+    "runNow": "Run Now",
+    "pause": "Pause",
+    "resume": "Resume",
+    "abortRun": "Abort Run",
+    "waitForTheInProgress": "Wait for the in-progress job analysis to finish"
+  },
+  "AutomationList": {
+    "automationPaused": "Automation paused",
+    "automationResumed": "Automation resumed",
+    "automationDeleted": "Automation deleted",
+    "noAutomationsYet": "No automations yet",
+    "createYourFirstAutomationTo": "Create your first automation to start discovering jobs automatically.",
+    "retired": "Retired",
+    "thisJobBoardWasRemoved": "This job board was removed and no longer runs. Delete this automation.",
+    "resumeMissingSelectANew": "Resume missing - select a new one",
+    "more": "more",
+    "titles": "Titles:",
+    "keywords": "Keywords:",
+    "location": "Location:",
+    "analyzedRun": "Analyzed/run:",
+    "extraListings": "Extra listings:",
+    "resume": "Resume:",
+    "n00Daily": ":00 daily",
+    "threshold": "{matchThreshold}% threshold",
+    "next": "Next:",
+    "last": "Last:",
+    "moreActions": "More actions",
+    "pause": "Pause",
+    "resume2": "Resume",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteAutomation": "Delete Automation",
+    "areYouSureYouWant": "Are you sure you want to delete this automation? This action cannot be undone. Discovered jobs will remain but lose their automation reference.",
+    "cancel": "Cancel",
+    "notSet": "Not set",
+    "any": "Any",
+    "anyLocation": "Any location",
+    "deleting": "Deleting..."
+  },
+  "AutomationSearchConfig": {
+    "companies": "Companies",
+    "openJobBoard": "Open job board",
+    "targetTitles": "Target titles",
+    "keywords": "Keywords",
+    "locations": "Locations",
+    "jobsAnalyzedPerRun": "Jobs analyzed per run",
+    "extraListings": "Extra listings",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "any": "Any",
+    "none": "None",
+    "anyLocation": "Any location",
+    "saved": "Saved",
+    "notSaved": "Not saved"
+  },
+  "AutomationSummaryCard": {
+    "status": "Status",
+    "running": "Running",
+    "jobBoard": "Job Board",
+    "matchThreshold": "Match Threshold",
+    "schedule": "Schedule",
+    "n00Daily": ":00 daily",
+    "resume": "Resume",
+    "missing": "Missing",
+    "nextRun": "Next Run",
+    "lastRun": "Last Run",
+    "discoveredJobs": "Discovered Jobs",
+    "total": "total",
+    "new": "{newJobsCount} new",
+    "never": "Never"
+  },
+  "AutomationWizard": {
+    "step": "Step",
+    "of": "of",
+    "validationError": "Validation Error",
+    "back": "Back",
+    "next": "Next",
+    "automation": "Automation",
+    "editAutomation": "Edit Automation",
+    "createAutomation": "Create Automation",
+    "update": "Update",
+    "create": "Create"
+  },
+  "BoardCell": {
+    "openJobBoard": "Open job board"
+  },
+  "BoardsTable": {
+    "name": "Name",
+    "token": "Token",
+    "provider": "Provider",
+    "watch": "Watch",
+    "openJobBoard": "Open job board",
+    "watching": "Watching",
+    "unwatch": "Unwatch"
+  },
+  "BreakModal": {
+    "breakTimeIsUp": "Break time is up",
+    "breakInProgress": "Break in progress",
+    "close": "Close",
+    "decreaseBreakLength": "Decrease break length",
+    "min": "{preset} min",
+    "increaseBreakLength": "Increase break length",
+    "stopActivity": "Stop Activity",
+    "resumeActivity": "Resume activity",
+    "startBreak": "Start break",
+    "resume": "Resume",
+    "start": "Start",
+    "breakOver": "Break over",
+    "break": "Break",
+    "resumeActivity2": "Resume Activity",
+    "startBreak2": "Start Break"
+  },
+  "CertificationCard": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteCertification": "Delete certification?",
+    "thisWillRemoveFromThis": "This will remove \"{title}\" from this resume.",
+    "cancel": "Cancel",
+    "issued": "Issued:",
+    "expires": "Expires:",
+    "viewCredential": "View Credential"
+  },
+  "ChatGptConnection": {
+    "chatgptConnectedPickItIn": "ChatGPT connected. Pick it in Settings > AI Provider.",
+    "chatgptDisconnected": "ChatGPT disconnected.",
+    "chatgptYourPlan": "ChatGPT (your plan)",
+    "connected": "Connected",
+    "signInWithChatgptTo": "Sign in with ChatGPT to use your ChatGPT plan instead of an API key. Requests are not stored by OpenAI.",
+    "reconnect": "Reconnect",
+    "disconnect": "Disconnect",
+    "signInWithChatgpt": "Sign in with ChatGPT",
+    "approveJobsyncInTheChatgpt": "Approve JobSync in the ChatGPT tab that just opened.",
+    "yourBrowserThenLandsOn": "Your browser then lands on a page that does not load, at an address starting with",
+    "thatIsExpected": ". That is expected.",
+    "copyThatWholeAddressAnd": "Copy that whole address and paste it below within 10 minutes.",
+    "callbackAddress": "Callback address",
+    "http127001": "http://127.0.0.1:1455/auth/callback?code=…",
+    "finishSignIn": "Finish sign-in",
+    "cancel": "Cancel",
+    "signedIn": "Signed in"
+  },
+  "ClearAllDataButton": {
+    "clearAllData": "Clear all data",
+    "deleteAllData": "Delete all data?",
+    "thisPermanentlyDeletesAllYour": "This permanently deletes all your jobs, resumes, activities, tasks, contacts, companies, questions, automations and chat history, including uploaded resume files. Your account and settings are kept. This cannot be undone.",
+    "cancel": "Cancel",
+    "deleteEverything": "Delete everything"
+  },
+  "ClearJobsDialog": {
+    "discoveredJobsCleared": "Discovered jobs cleared",
+    "clearDiscoveredJobs": "Clear discovered jobs?",
+    "acceptedJobsAreAlwaysKept": "Accepted jobs are always kept. This permanently deletes all dismissed jobs",
+    "thisActionCannotBeUndone": ". This action cannot be undone.",
+    "alsoDelete": "Also delete",
+    "unreviewedNewJobS": "unreviewed new job(s)",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "CodeLanguageSelect": {
+    "codeLanguage": "Code language",
+    "language": "Language"
+  },
+  "ComboBox": {
+    "create": "Create:",
+    "noSourceFound": "No source found!",
+    "selectName": "Select {name}",
+    "searchName": "Search {name}",
+    "createOrSearchName": "Create or Search {name}"
+  },
+  "CompaniesContainer": {
+    "companies": "Companies",
+    "companies2": "companies",
+    "searchCompanies": "Search companies..."
+  },
+  "CompaniesScopeSelect": {
+    "selectCompanyScope": "Select company scope",
+    "library": "Library",
+    "myCompanies": "My Companies",
+    "watchlist": "Watchlist",
+    "browseBoards": "Browse boards"
+  },
+  "CompaniesTable": {
+    "companyHasBeenDeletedSuccessfully": "Company has been deleted successfully",
+    "companyLogo": "Company Logo",
+    "companyName": "Company Name",
+    "board": "Board",
+    "jobs": "Jobs",
+    "watched": "Watched",
+    "value": "Value",
+    "totalJobs": "Total Jobs",
+    "jobsApplied": "Jobs Applied",
+    "rejected": "Rejected",
+    "contacts": "Contacts",
+    "actions": "Actions",
+    "companyLogo2": "Company logo",
+    "onYourWatchlist": "On your watchlist",
+    "toggleMenu": "Toggle menu",
+    "viewDetails": "View details",
+    "viewJobs": "View Jobs",
+    "editCompany": "Edit Company",
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!",
+    "unwatch": "Unwatch",
+    "watch": "Watch"
+  },
+  "CompanyContactsTab": {
+    "addContact": "Add Contact",
+    "worksHere": "Works here",
+    "workedWithYouHere": "Worked with you here",
+    "noContactsAtThisCompany": "No contacts at this company yet",
+    "addTheRecruitersHiringManagers": "Add the recruiters, hiring managers and colleagues you know here."
+  },
+  "CompanyDetails": {
+    "companyHasBeenDeletedSuccessfully": "Company has been deleted successfully",
+    "jobs": "Jobs",
+    "contacts": "Contacts",
+    "associatedJobsExist": "Associated jobs exist!"
+  },
+  "CompanyDetailsHeader": {
+    "goBack": "Go Back",
+    "backToCompanies": "Back to Companies",
+    "edit": "Edit",
+    "delete": "Delete",
+    "moreLinks": "More links",
+    "links": "Links",
+    "openWebsite": "Open website",
+    "openCareersPage": "Open careers page",
+    "openLinkedin": "Open LinkedIn",
+    "openJobBoard": "Open job board",
+    "unwatch": "Unwatch",
+    "watch": "Watch"
+  },
+  "CompanyJobsTab": {
+    "noJobsAtThisCompany": "No jobs at this company yet",
+    "jobsYouAddOrAccept": "Jobs you add or accept from an automation for this company show up here.",
+    "title": "Title",
+    "status": "Status",
+    "location": "Location",
+    "applied": "Applied",
+    "match": "Match",
+    "source": "Source",
+    "notApplied": "Not applied"
+  },
+  "CompanyLogo": {
+    "companyLogo": "Company logo"
+  },
+  "CompanyPicker": {
+    "companies": "Companies",
+    "available": "{totalCount} available",
+    "searchOrBrowseCompanies": "Search or browse companies...",
+    "watchedOnThisBoard": "{watchedCount} watched on this board",
+    "addAllWatched": "Add all watched",
+    "searching": "Searching...",
+    "noMatchesTryAddBy": "No matches. Try \"Add by URL\" below.",
+    "openJobBoard": "Open job board",
+    "loadingMore": "Loading more...",
+    "selectCompaniesToMonitorTheir": "Select {label} companies to monitor their job boards for new openings."
+  },
+  "CompanySummaryCard": {
+    "watchlist": "Watchlist",
+    "watched": "Watched",
+    "board": "Board",
+    "industry": "Industry",
+    "size": "Size",
+    "website": "Website",
+    "careersPage": "Careers page",
+    "linkedin": "LinkedIn",
+    "jobs": "Jobs",
+    "applied": "Applied",
+    "contacts": "Contacts",
+    "notes": "Notes",
+    "notWatched": "Not watched"
+  },
+  "ContactInfoCard": {
+    "edit": "Edit"
+  },
+  "ContactRoleFilter": {
+    "filterByRole": "Filter by role",
+    "allRoles": "All roles"
+  },
+  "ContactRolesContainer": {
+    "contactRoles": "Contact Roles",
+    "roles": "roles",
+    "searchRoles": "Search roles...",
+    "loading": "Loading...",
+    "loadMore": "Load More"
+  },
+  "ContactRolesTable": {
+    "contactRoleHasBeenDeleted": "Contact role has been deleted successfully",
+    "role": "Role",
+    "value": "Value",
+    "contactsLinked": "Contacts Linked",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "delete": "Delete",
+    "associatedContactsExist": "Associated contacts exist!"
+  },
+  "ContactRow": {
+    "toggleMenu": "Toggle menu",
+    "actions": "Actions",
+    "editContact": "Edit Contact",
+    "delete": "Delete",
+    "linkedin": "LinkedIn",
+    "howYouKnowThem": "How you know them",
+    "at": "{label} at {label2}"
+  },
+  "ContactsContainer": {
+    "contacts": "Contacts",
+    "contacts2": "contacts",
+    "searchContacts": "Search contacts..."
+  },
+  "ContactsTable": {
+    "contactHasBeenDeletedSuccessfully": "Contact has been deleted successfully",
+    "expand": "Expand",
+    "name": "Name",
+    "title": "Title",
+    "company": "Company",
+    "roles": "Roles",
+    "jobs": "Jobs",
+    "lastContacted": "Last contacted",
+    "actions": "Actions",
+    "deleteThisContact": "Delete this contact?"
+  },
+  "CopyResumeDialog": {
+    "createACopy": "Create a copy",
+    "copiesTheSectionsAndContact": "Copies the sections and contact info of \"{title} \". The attachment is not copied.",
+    "resumeTitle": "Resume Title",
+    "cancel": "Cancel",
+    "createCopy": "Create copy"
+  },
+  "CoverLetterExportDialog": {
+    "addSomeContentBeforeExporting": "Add some content before exporting.",
+    "nothingToExport": "Nothing to export",
+    "savedToYourDownloadsFolder": "Saved to your Downloads folder.",
+    "pdfExported": "PDF exported",
+    "failedToGeneratePdfPlease": "Failed to generate PDF. Please try again.",
+    "exportToPdf": "Export to PDF",
+    "adjustTheSettingsAndPreview": "Adjust the settings and preview the file before exporting."
+  },
+  "CoverLetterResult": {
+    "openTheJobYouWant": "Open the job you want a letter for first — I write for the job you're looking at.",
+    "hasNoRealDescriptionYet": "has no real description yet. Add the posting and I can write a letter from it.",
+    "couldnTRead": "Couldn't read",
+    "couldnTWriteALetter": "Couldn't write a letter for",
+    "savedAs": "Saved as “",
+    "editItInProfileDocuments": "edit it in Profile → Documents",
+    "letterNotSaved": "Letter not saved — {saveError}"
+  },
+  "CoverLetterSettingsPanel": {
+    "letterhead": "Letterhead",
+    "headline": "Headline",
+    "leaveBlankToOmit": "Leave blank to omit",
+    "typography": "Typography",
+    "font": "Font",
+    "layout": "Layout",
+    "noLetterheadSetADefault": "No letterhead — set a default resume with contact info to add your name and contact line.",
+    "resetToDefaults": "Reset to defaults"
+  },
+  "CoverLetterTab": {
+    "noCoverLetterYet": "No cover letter yet",
+    "generateOneFromYourResume": "Generate one from your resume and this posting. You can edit and export it afterwards from Profile.",
+    "regenerate": "Regenerate"
+  },
+  "CreateCoverLetter": {
+    "coverLetterTitle": "Cover Letter Title",
+    "exSoftwareEngineerGoogle": "Ex: Software Engineer - Google",
+    "content": "Content",
+    "exportToPdf": "Export to PDF",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editCoverLetter": "Edit Cover Letter",
+    "createCoverLetter": "Create Cover Letter",
+    "updateThisCoverLetter": "Update this cover letter.",
+    "createANewCoverLetter": "Create a new cover letter for your profile."
+  },
+  "CreateResume": {
+    "resumeTitle": "Resume Title",
+    "exFullStackDeveloperAngular": "Ex: Full Stack Developer Angular, Java",
+    "uploadResumeOptional": "Upload Resume (Optional)",
+    "autoFillWithAi": "Auto-fill with AI",
+    "aiUnavailable": "AI unavailable —",
+    "configureAiUnderSettings": "Configure AI under Settings",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editResumeTitle": "Edit Resume Title",
+    "createResume": "Create Resume",
+    "updateTheTitleOfThis": "Update the title of this resume.",
+    "createANewResumeFor": "Create a new resume for your profile."
+  },
+  "DailyTokensChart": {
+    "dailyTokensByProvider": "Daily tokens by provider"
+  },
+  "DashboardAdminPage": {
+    "library": "Library"
+  },
+  "DashboardDeveloperPage": {
+    "developerOptions": "Developer Options",
+    "toolsForDevelopmentAndTesting": "Tools for development and testing. Only available in development mode."
+  },
+  "DashboardPage": {
+    "jobs": "Jobs",
+    "activities": "Activities"
+  },
+  "DashboardSettingsPage": {
+    "settings": "Settings"
+  },
+  "DataSettings": {
+    "nothing": "Nothing.",
+    "rollbackFailed": "Rollback failed",
+    "yourDataHasBeenRolled": "Your data has been rolled back. Reload the page to see it.",
+    "rollbackComplete": "Rollback complete",
+    "couldNotReachTheServer": "Could not reach the server.",
+    "couldNotReadThatBackup": "Could not read that backup",
+    "importFailed": "Import failed",
+    "importComplete": "Import complete",
+    "exportYourData": "Export your data",
+    "downloadsOneZipWithEvery": "Downloads one zip with every job, resume, task, activity and question on this account, plus your uploaded resume files.",
+    "theFileContains": "The file contains",
+    "noApiKeys": "no API keys",
+    "noMcpTokensAndNo": ", no MCP tokens and no password, so it is safe to store anywhere. It does contain the",
+    "fullText": "full text",
+    "ofEveryJobDescriptionNote": "of every job description, note and resume.",
+    "downloadBackup": "Download backup",
+    "importABackup": "Import a backup",
+    "replacesEverythingOnThisAccount": "Replaces everything on this account with the contents of the backup. Your API keys and MCP tokens are left alone; the agent chat history is cleared.",
+    "backupFile": "Backup file",
+    "readingBackup": "Reading backup…",
+    "exported": "Exported",
+    "fromJobsync": "from JobSync",
+    "sourceAccount": "Source account: {sourceEmail}",
+    "thisBackupCameFromA": "This backup came from a different account ({sourceEmail}). Importing it will still wipe the account you are signed in to.",
+    "backupContains": "Backup contains",
+    "replaceMyDataWithThis": "Replace my data with this backup",
+    "undoAnImport": "Undo an import",
+    "everyImportSavesYourPrevious": "Every import saves your previous data first. If you imported the wrong file, restore the snapshot from just before it.",
+    "jobs": "jobs,",
+    "resumes": "resumes ·",
+    "mb": "MB",
+    "restore": "Restore",
+    "rollBackToThisSnapshot": "Roll back to this snapshot?",
+    "everythingOnThisAccountWill": "Everything on this account will be replaced with the data from",
+    "aSnapshotOfTheCurrent": ". A snapshot of the current state is saved first, so this is itself undoable.",
+    "cancel": "Cancel",
+    "rollBack": "Roll back",
+    "deleteThisAccountSData": "Delete this account's data?",
+    "thisCannotBeUndoneThe": "This cannot be undone. The following will be permanently deleted and replaced with the backup's contents:",
+    "nothingThisAccountIsEmpty": "nothing — this account is empty",
+    "theBackupIsFromA": "The backup is from a different account.",
+    "deleteEverythingAndImport": "Delete everything and import"
+  },
+  "DatePicker": {
+    "pickADate": "Pick a date",
+    "selectPreset": "Select Preset",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "in3Days": "In 3 days",
+    "inAWeek": "In a week"
+  },
+  "DeleteAlertDialog": {
+    "cancel": "Cancel"
+  },
+  "DeveloperContainer": {
+    "mockDataManagement": "Mock Data Management",
+    "generateOrClearMockActivities": "Generate or clear mock activities for testing",
+    "generateMockActivities": "Generate Mock Activities",
+    "creates25MockActivitiesFor": "Creates 25+ mock activities for the last 10 days with types: Learning, Side Project 1, Side Project 2, Job Search, and Interview Preparation. Duration is between 20-120 minutes.",
+    "clearMockActivities": "Clear Mock Activities",
+    "deletesOnlyMockActivitiesMarked": "Deletes only mock activities (marked with [MOCK_DATA] identifier). Regular activities are not affected.",
+    "mockProfileData": "Mock Profile Data",
+    "generateOrClearMockCompanies": "Generate or clear mock companies, locations, job titles, and resumes for testing",
+    "generateMockProfileData": "Generate Mock Profile Data",
+    "creates12FaangCompanies12": "Creates 12 FAANG companies, 12 IT-hub locations (US & Canada), 15 IT job titles (junior → principal), and 8 resumes covering junior, intermediate, and senior career levels — each with a detailed summary, multi-role work history, and education section. Uses",
+    "prefixToTagRecords": "prefix to tag records.",
+    "clearMockProfileData": "Clear Mock Profile Data",
+    "deletesAllMockResumesTitled": "Deletes all mock resumes (titled with",
+    "andTheirAssociatedSectionsThen": ") and their associated sections, then removes mock companies, locations, and job titles. Real data is not affected.",
+    "mockJobsData": "Mock Jobs Data",
+    "generateOrClearMockJobs": "Generate or clear mock jobs for testing",
+    "generateMockJobs": "Generate Mock Jobs",
+    "creates3040MockJobs": "Creates 30-40 mock jobs spread across the last 30 days using mock profile data (companies, locations, job titles, resumes). Status distribution is realistic: mostly Applied/Rejected, some Interviews, few Offers. Requires mock profile data to be generated first.",
+    "clearMockJobs": "Clear Mock Jobs",
+    "deletesOnlyMockJobsMarked": "Deletes only mock jobs (marked with [MOCK_DATA] identifier). Regular jobs are not affected."
+  },
+  "DiscoveredJobDetail": {
+    "aiMatchScoreIsReady": "AI match score is ready.",
+    "matchAnalyzed": "Match analyzed",
+    "failedToAnalyzeJob": "Failed to analyze job",
+    "theJobHasBeenAdded": "The job has been added to your tracked jobs.",
+    "jobAccepted": "Job accepted",
+    "failedToAcceptJob": "Failed to accept job",
+    "jobDismissed": "Job dismissed",
+    "failedToDismissJob": "Failed to dismiss job",
+    "aiMatch": "AI Match",
+    "analyzeMatch": "Analyze match",
+    "jobUrl": "Job URL:",
+    "from": "from {name}",
+    "description": "Description",
+    "dismiss": "Dismiss",
+    "accept": "Accept"
+  },
+  "DiscoveredJobRow": {
+    "internalLexicalRelevanceScoreNot": "Internal lexical relevance score (not an AI match)",
+    "analyze": "Analyze",
+    "aRunIsInProgress": "A run is in progress. Wait until it completes."
+  },
+  "DiscoveredJobsHeader": {
+    "discoveredJobs": "Discovered Jobs",
+    "jobs": "jobs",
+    "clear": "Clear",
+    "status": "Status",
+    "filterByStatus": "Filter by status"
+  },
+  "DiscoveredJobsList": {
+    "noDiscoveredJobs": "No discovered jobs",
+    "jobsDiscoveredByAutomationsWill": "Jobs discovered by automations will appear here.",
+    "noJobsMatchThisFilter": "No jobs match this filter",
+    "trySelectingADifferentStatus": "Try selecting a different status above.",
+    "job": "Job",
+    "company": "Company",
+    "location": "Location",
+    "preRank": "Pre-rank",
+    "match": "Match",
+    "status": "Status",
+    "discovered": "Discovered",
+    "actions": "Actions"
+  },
+  "DisplaySettings": {
+    "yourSelectedThemeHasBeen": "Your selected theme has been saved.",
+    "failedToSaveDisplaySettings": "Failed to save display settings.",
+    "appearance": "Appearance",
+    "customizeTheLookAndFeel": "Customize the look and feel of the application.",
+    "loadingSettings": "Loading settings...",
+    "theme": "Theme",
+    "selectTheThemeForThe": "Select the theme for the app.",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "save": "Save"
+  },
+  "EducationCard": {
+    "edit": "Edit",
+    "present": "Present"
+  },
+  "EntityStringChipInput": {
+    "loading": "Loading...",
+    "noSFoundTypeTo": "No {noun}s found. Type to create one.",
+    "alreadyAdded": "Already added.",
+    "create": "Create \"",
+    "text": "\""
+  },
+  "ExperienceCard": {
+    "edit": "Edit",
+    "present": "Present"
+  },
+  "ExportPdfDialog": {
+    "exportToPdf": "Export to PDF",
+    "adjustTheSettingsAndPreview": "Adjust the settings and preview the file before exporting."
+  },
+  "ExportSettingsPanel": {
+    "template": "Template",
+    "typography": "Typography",
+    "font": "Font",
+    "layout": "Layout",
+    "footer": "Footer",
+    "showPageNumbers": "Show page numbers",
+    "resetToDefaults": "Reset to defaults"
+  },
+  "FailuresCard": {
+    "failures": "Failures",
+    "stoppedByYouNotCounted": "Stopped by you — not counted as failures"
+  },
+  "FeatureBreakdown": {
+    "byFeature": "By feature",
+    "tokensCallsMedian": "Tokens · Calls · Median"
+  },
+  "FormDialogFooter": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "GenerateMockDataButton": {
+    "generateMockData": "Generate mock data",
+    "generateMockData2": "Generate mock data?",
+    "thisRunsThreeGeneratorsIn": "This runs three generators in order: mock profile data (companies, titles, locations and resumes), mock activities, and mock jobs. It stops if a step fails.",
+    "cancel": "Cancel",
+    "generate": "Generate"
+  },
+  "GetResumeResult": {
+    "couldnTRead": "Couldn't read",
+    "read": "Read",
+    "characters": "characters"
+  },
+  "GoalRow": {
+    "wasNow": "Was {previous} · now {value}",
+    "to": "{min} to {max}"
+  },
+  "Header": {
+    "toggleMenu": "Toggle Menu",
+    "navigationMenu": "Navigation Menu",
+    "jobsync": "JobSync",
+    "jobSearchAssistant": "- Job Search Assistant"
+  },
+  "HeldQuestionChoices": {
+    "questionsWaitingOnYourReply": "Questions waiting on your reply",
+    "notSavedYetReplyWith": "Not saved yet. Reply with what you'd like to do:",
+    "saveChoices": "Save choices"
+  },
+  "ImportReviewBanner": {
+    "structuringYourDocumentYouCan": "Structuring your document… you can review and accept items once it finishes.",
+    "wePreFilledThisFrom": "We pre-filled this from your document. Review each item and accept the ones you want.",
+    "someSectionsCouldnTBe": "Some sections couldn't be imported (",
+    "theResumeModelDoesnT": ") — the resume model doesn't support these yet.",
+    "discardImport": "Discard import"
+  },
+  "InterviewFilters": {
+    "filterByRound": "Filter by round",
+    "allRounds": "All rounds",
+    "filterByCompany": "Filter by company",
+    "allCompanies": "All companies"
+  },
+  "InterviewRow": {
+    "toggleMenu": "Toggle menu",
+    "actions": "Actions",
+    "setOutcome": "Set outcome",
+    "clearOutcome": "Clear outcome",
+    "editRound": "Edit round",
+    "openJobTimeline": "Open job timeline",
+    "interviewers": "Interviewers ({itemsCount})",
+    "nobodyLinkedYetLinkInterviewers": "Nobody linked yet — link interviewers on the job's Timeline tab.",
+    "notes": "Notes",
+    "prepQuestions": "Prep questions (",
+    "viewAnswers": "View answers",
+    "noPrepListYetBuild": "No prep list yet — build one on the job's Timeline tab."
+  },
+  "InterviewsContainer": {
+    "interviews": "Interviews",
+    "interviews2": "interviews",
+    "searchInterviews": "Search interviews...",
+    "noInterviewsMatchTheseFilters": "No interviews match these filters.",
+    "noInterviewsYetAddAn": "No interviews yet. Add an interview stage on a job's Timeline tab and it appears here."
+  },
+  "InterviewsTable": {
+    "expand": "Expand",
+    "when": "When",
+    "job": "Job",
+    "round": "Round",
+    "format": "Format",
+    "interviewers": "Interviewers",
+    "prep": "Prep",
+    "outcome": "Outcome",
+    "actions": "Actions"
+  },
+  "JobActionsMenu": {
+    "toggleMenu": "Toggle menu",
+    "actions": "Actions",
+    "viewDetails": "View Details",
+    "addANote": "Add a Note",
+    "changeStatus": "Change status"
+  },
+  "JobCard": {
+    "editJob": "Edit Job",
+    "deleteJob": "Delete Job",
+    "applied": "Applied",
+    "notApplied": "Not applied"
+  },
+  "JobContactsTab": {
+    "addContact": "Add Contact",
+    "noContactsOnThisJob": "No contacts on this job",
+    "linkTheRecruiterThePanel": "Link the recruiter, the panel, or a reference you named for this application.",
+    "linkedin": "LinkedIn",
+    "lastContacted": "Last contacted"
+  },
+  "JobDetails": {
+    "jobHasBeenUpdatedSuccessfully": "Job has been updated successfully",
+    "jobHasBeenDeletedSuccessfully": "Job has been deleted successfully",
+    "description": "Description",
+    "timeline": "Timeline",
+    "aiMatch": "AI Match",
+    "coverLetter": "Cover Letter",
+    "contacts": "Contacts",
+    "notes": "Notes",
+    "noMatchAnalysisYet": "No match analysis yet",
+    "runAnAiMatchTo": "Run an AI match to see how your resume lines up with this posting, and where the gaps are.",
+    "clearTheAssistantConversation": "Clear the assistant conversation?",
+    "aJobIsWaitingFor": "A job is waiting for your approval in the assistant. Starting this clears the conversation, and that job will not be saved.",
+    "cancel": "Cancel",
+    "clearAndContinue": "Clear and continue"
+  },
+  "JobDetailsHeader": {
+    "goBack": "Go Back",
+    "aiMatch": "AI Match",
+    "edit": "Edit",
+    "delete": "Delete",
+    "toggleMenu": "Toggle menu",
+    "actions": "Actions",
+    "editJob": "Edit Job",
+    "addANote": "Add a Note",
+    "theAssistantIsBusy": "The assistant is busy",
+    "regenerateLetter": "Regenerate Letter",
+    "coverLetter": "Cover Letter"
+  },
+  "JobLocationsContainer": {
+    "jobLocations": "Job Locations",
+    "jobLocations2": "job locations"
+  },
+  "JobLocationsTable": {
+    "jobLocationHasBeenDeleted": "Job location has been deleted successfully",
+    "location": "Location",
+    "value": "Value",
+    "totalJobs": "Total Jobs",
+    "jobsApplied": "Jobs Applied",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "viewJobs": "View Jobs",
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
+  },
+  "JobSourcesContainer": {
+    "jobSources": "Job Sources",
+    "jobSources2": "job sources",
+    "loading": "Loading...",
+    "loadMore": "Load More"
+  },
+  "JobSourcesTable": {
+    "jobSourceHasBeenDeleted": "Job source has been deleted successfully",
+    "source": "Source",
+    "value": "Value",
+    "totalJobs": "Total Jobs",
+    "jobsApplied": "Jobs Applied",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "viewJobs": "View Jobs",
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
+  },
+  "JobStagesContainer": {
+    "jobStages": "Job Stages",
+    "stages": "stages",
+    "searchStages": "Search stages...",
+    "newStage": "New Stage",
+    "loading": "Loading...",
+    "loadMore": "Load More"
+  },
+  "JobStagesTable": {
+    "stageTypeHasBeenDeleted": "Stage type has been deleted successfully",
+    "stage": "Stage",
+    "parentStatus": "Parent Status",
+    "order": "Order",
+    "stages": "Stages",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "edit": "Edit",
+    "moveUp": "Move Up",
+    "moveDown": "Move Down",
+    "delete": "Delete",
+    "stageTypeIsInUse": "Stage type is in use!"
+  },
+  "JobStatusBadge": {
+    "dismissed": "Dismissed",
+    "expired": "Expired"
+  },
+  "JobStatusBadgeMenu": {
+    "clickToChangeStatus": "Click to change status"
+  },
+  "JobSummaryCard": {
+    "status": "Status",
+    "expired": "Expired",
+    "jobType": "Job Type",
+    "salaryRange": "Salary Range",
+    "source": "Source",
+    "applied": "Applied",
+    "aiMatch": "AI Match",
+    "notMatched": "Not matched",
+    "resume": "Resume",
+    "added": "Added",
+    "via": "via",
+    "yesNoDate": "Yes, no date",
+    "notApplied": "Not applied"
+  },
+  "JobTimelineTab": {
+    "noStagesRecordedYet": "No stages recorded yet",
+    "addTheFirstStageTo": "Add the first stage to start this job's timeline. Its status stays as it is until a stage sets it."
+  },
+  "JobTitlesContainer": {
+    "jobTitles": "Job Titles",
+    "jobTitles2": "job titles",
+    "searchJobTitles": "Search job titles..."
+  },
+  "JobTitlesTable": {
+    "jobTitleHasBeenDeleted": "Job title has been deleted successfully",
+    "jobTitle": "Job Title",
+    "value": "Value",
+    "totalJobs": "Total Jobs",
+    "jobsApplied": "Jobs Applied",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "viewJobs": "View Jobs",
+    "delete": "Delete",
+    "associatedJobsExist": "Associated jobs exist!"
+  },
+  "JobsActivityCard": {
+    "jobsActivity": "Jobs & Activity",
+    "noActivitiesRecorded": "No activities recorded",
+    "jobsCount": "{count, plural, one {# job} other {# jobs}}"
+  },
+  "JobsAppliedCard": {
+    "dashboard": "Dashboard",
+    "createNewJobsAutomationsTasks": "Create new jobs, automations, tasks, activities, questions, and contacts.",
+    "addJob": "Add Job",
+    "addAutomation": "Add Automation",
+    "addTask": "Add Task",
+    "addQuestion": "Add Question",
+    "addActivity": "Add Activity"
+  },
+  "JobsContainer": {
+    "jobHasBeenDeletedSuccessfully": "Job has been deleted successfully",
+    "jobHasBeenUpdatedSuccessfully": "Job has been updated successfully",
+    "noJobsMatchTheseFilters": "No jobs match these filters.",
+    "clearAll": "Clear all"
+  },
+  "JobsFilterChips": {
+    "filteredBy": "Filtered by",
+    "clearAll": "Clear all"
+  },
+  "JobsFilterPopover": {
+    "filterJobs": "Filter jobs",
+    "status": "Status",
+    "jobType": "Job type",
+    "workplace": "Workplace",
+    "region": "Region",
+    "usesTheHomeCountrySet": "Uses the home country set in Settings > Region.",
+    "includeDismissedDiscoveredJobs": "Include dismissed discovered jobs",
+    "clearAll": "Clear all",
+    "showJobs": "Show jobs",
+    "clear": "Clear",
+    "selectAll": "Select all"
+  },
+  "JobsToolbar": {
+    "jobs": "Jobs",
+    "jobs2": "jobs",
+    "reloadJobs": "Reload jobs",
+    "searchJobs": "Search jobs...",
+    "exportJobs": "Export jobs"
+  },
+  "JobsViewToggle": {
+    "tableView": "Table view",
+    "cardView": "Card view"
+  },
+  "Labels": {
+    "Dashboard": "Dashboard",
+    "Jobs": "Jobs",
+    "Interviews": "Interviews",
+    "Automations": "Automations",
+    "Tasks": "Tasks",
+    "Activities": "Activities",
+    "Questions": "Questions",
+    "Profile": "Profile",
+    "Library": "Library",
+    "Developer Options": "Developer Options",
+    "New": "New",
+    "Draft": "Draft",
+    "Applied": "Applied",
+    "Interview": "Interview",
+    "Offer": "Offer",
+    "Offer Accepted": "Offer Accepted",
+    "Offer Declined": "Offer Declined",
+    "Rejected": "Rejected",
+    "Expired": "Expired",
+    "Archived": "Archived",
+    "Withdrawn": "Withdrawn",
+    "Dismissed": "Dismissed",
+    "Accepted": "Accepted",
+    "1st Screening Interview": "1st Screening Interview",
+    "2nd Technical Interview": "2nd Technical Interview",
+    "Final / Onsite Interview": "Final / Onsite Interview",
+    "Scheduled": "Scheduled",
+    "Passed": "Passed",
+    "Failed": "Failed",
+    "No-show": "No-show",
+    "Cancelled": "Cancelled",
+    "Completed": "Completed",
+    "Full-time": "Full-time",
+    "Part-time": "Part-time",
+    "Contract": "Contract",
+    "Remote": "Remote",
+    "Hybrid": "Hybrid",
+    "Onsite": "Onsite",
+    "Company Career page": "Company Career page",
+    "Other": "Other",
+    "Recruiter": "Recruiter",
+    "Hiring Manager": "Hiring Manager",
+    "Interviewer": "Interviewer",
+    "Referrer": "Referrer",
+    "Reference": "Reference",
+    "In Progress": "In Progress",
+    "Complete": "Complete",
+    "Needs Attention": "Needs Attention",
+    "Home country": "Home country",
+    "International": "International",
+    "title": "title",
+    "company": "company",
+    "location": "location",
+    "source": "source",
+    "Job Title": "Job Title",
+    "Company": "Company",
+    "Job Location": "Job Location",
+    "Job Source": "Job Source",
+    "tags": "tags",
+    "contact": "contact",
+    "role": "role",
+    "status": "status",
+    "resume": "resume"
+  },
+  "LanguageSettings": {
+    "title": "Language",
+    "description": "Language of the interface. By default it follows your browser."
+  },
+  "LinkInterviewersDialog": {
+    "addAndLinkInterviewers": "Add and Link Interviewers",
+    "searchContactsByNameOr": "Search contacts by name or company…",
+    "noContactsMatchThatSearch": "No contacts match that search.",
+    "add": "Add {label}",
+    "add2": "Add",
+    "addANewContact": "Add a new contact",
+    "fullName": "Full name",
+    "roleTitle": "Role / title",
+    "email": "Email",
+    "addContact": "Add Contact",
+    "cancel": "Cancel",
+    "done": "Done"
+  },
+  "LogsTab": {
+    "automationLogs": "Automation Logs",
+    "all": "All",
+    "info": "Info",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "started": "Started:",
+    "completed": "• Completed:",
+    "clearLogs": "Clear logs?",
+    "thisWillPermanentlyRemoveAll": "This will permanently remove all current logs. This action cannot be undone.",
+    "cancel": "Cancel",
+    "clearLogs2": "Clear logs",
+    "noLogsYetRunThe": "No logs yet. Run the automation to see logs.",
+    "noLogsMatchTheSelected": "No logs match the selected filter."
+  },
+  "MatchDetails": {
+    "scoredFromAnIncompleteJob": "Scored from an incomplete job description — re-run the match after adding the full posting.",
+    "provisionalScore": "Provisional score",
+    "thisMatchWasSavedBefore": "This match was saved before the latest update. Re-run the match for the full breakdown.",
+    "matchedWithResume": "Matched with resume:",
+    "model": "Model:"
+  },
+  "MatchJobButton": {
+    "theAssistantIsBusy": "The assistant is busy",
+    "match": "Match"
+  },
+  "MatchJobResult": {
+    "openTheJobYouWant": "Open the job you want to match first — I score the job you're looking at.",
+    "couldnTRead": "Couldn't read",
+    "couldnTMatch": "Couldn't match",
+    "matchNotSaved": "Match not saved — {saveError}"
+  },
+  "McpAccessSettings": {
+    "couldnTCopyToClipboard": "Couldn't copy to clipboard. Please copy the text manually.",
+    "copyFailed": "Copy failed",
+    "tokenCreatedSaveItNow": "Token Created — Save It Now",
+    "thisIsTheOnlyTime": "This is the only time you can see the full token. Copy it before closing.",
+    "yourToken": "Your token",
+    "clientConfigSnippets": "Client config snippets",
+    "openclawHermesStreamableHttp": "OpenClaw / Hermes (streamable-http)",
+    "claudeDesktopViaMcpRemote": "Claude Desktop (via mcp-remote)",
+    "iSavedMyToken": "I saved my token",
+    "tokenRevoked": "Token revoked",
+    "mcpEndpoint": "MCP Endpoint",
+    "connectAiAgentsToJobsync": "Connect AI agents to JobSync via the Model Context Protocol.",
+    "endpointUrl": "Endpoint URL",
+    "personalAccessTokens": "Personal Access Tokens",
+    "tokensConnectMcpClientsThe": "Tokens connect MCP clients, the browser extension and other integrations to JobSync.",
+    "generate": "Generate",
+    "loadingTokens": "Loading tokens...",
+    "noAccessTokensYetGenerate": "No access tokens yet. Generate one to get started.",
+    "created": "Created",
+    "expires": "Expires",
+    "lastUsed": "Last used",
+    "revokeToken": "Revoke token",
+    "revoke": "Revoke “{name}”?",
+    "anyAgentUsingThisToken": "Any agent using this token will immediately lose access. This cannot be undone.",
+    "cancel": "Cancel",
+    "revoke2": "Revoke",
+    "generateAccessToken": "Generate Access Token",
+    "nameThisTokenAfterWhat": "Name this token after what will use it (e.g. Claude Desktop, Browser extension) — jobs it adds show this name unless the integration sends its own.",
+    "tokenName": "Token name",
+    "eGClaudeDesktop": "e.g. Claude Desktop",
+    "expiresIn": "Expires in",
+    "days": "{d} days"
+  },
+  "MyJobsTable": {
+    "companyLogo": "Company Logo",
+    "applied": "Applied",
+    "title": "Title",
+    "company": "Company",
+    "location": "Location",
+    "status": "Status",
+    "match": "Match",
+    "source": "Source",
+    "actions": "Actions",
+    "added": "Added",
+    "editJob": "Edit Job",
+    "deleteJob": "Delete Job",
+    "notApplied": "Not Applied"
+  },
+  "NoResumesNotice": {
+    "youDonTHaveAny": "You don't have any resumes yet — create one on the Profile page."
+  },
+  "NotFound": {
+    "notFound": "Not found",
+    "thisPageDoesnTExist": "This page doesn't exist, or the record was deleted.",
+    "backToDashboard": "Back to dashboard"
+  },
+  "NoteCard": {
+    "edited": "(edited)",
+    "editNote": "Edit note",
+    "deleteNote": "Delete note"
+  },
+  "NoteDialog": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "editNote": "Edit Note",
+    "addNote": "Add Note",
+    "updateThisNoteOnThe": "Update this note on the job application.",
+    "addANoteToThis": "Add a note to this job application."
+  },
+  "NotesCollapsibleSection": {
+    "noteDeletedSuccessfully": "Note deleted successfully",
+    "cancel": "Cancel",
+    "save": "Save",
+    "notes": "Notes",
+    "newNote": "New Note",
+    "noNotesYet": "No notes yet.",
+    "areYouSureYouWant": "Are you sure you want to delete this note?",
+    "thisActionCannotBeUndone": "This action cannot be undone.",
+    "delete": "Delete",
+    "editNote": "Edit Note",
+    "addNote": "Add Note"
+  },
+  "NotesSection": {
+    "newNote": "New Note",
+    "noNotesYet": "No notes yet.",
+    "notes": "Notes"
+  },
+  "NotificationBell": {
+    "notifications": "Notifications",
+    "markAllRead": "Mark all read",
+    "clearAll": "Clear all",
+    "youReAllCaughtUp": "You’re all caught up.",
+    "viewAllNotifications": "View all notifications",
+    "kept30Days": "Kept 30 days"
+  },
+  "NotificationRow": {
+    "unread": "Unread",
+    "deleteNotification": "Delete notification",
+    "dismissNotification": "Dismiss notification",
+    "delete": "Delete",
+    "dismiss": "Dismiss"
+  },
+  "NotificationsContainer": {
+    "notifications": "Notifications",
+    "automationResultsAndJobBoard": "Automation results and job board errors from the last 30 days.",
+    "markAllRead": "Mark all read",
+    "clearRead": "Clear read",
+    "automation": "Automation",
+    "allAutomations": "All automations",
+    "noNotifications": "No notifications",
+    "automationResultsWillAppearHere": "Automation results will appear here after the next run.",
+    "loadMore": "Load more",
+    "notificationsOlderThan30Days": "Notifications older than 30 days are removed automatically."
+  },
+  "PageTitles": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "interviews": "Interviews",
+    "myJobs": "My Jobs",
+    "dashboard": "Dashboard"
+  },
+  "PdfExportDialog": {
+    "cancel": "Cancel",
+    "export": "Export"
+  },
+  "PdfPreviewPane": {
+    "preview": "Preview",
+    "fitWholePage": "Fit whole page",
+    "fitPage": "Fit page",
+    "fitPageWidth": "Fit page width",
+    "fitWidth": "Fit width"
+  },
+  "PendingCardRow": {
+    "name": "Name",
+    "headline": "Headline",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "title": "Title",
+    "company": "Company",
+    "location": "Location",
+    "dates": "Dates",
+    "institution": "Institution",
+    "degree": "Degree",
+    "field": "Field",
+    "issuer": "Issuer",
+    "issued": "Issued",
+    "expires": "Expires",
+    "url": "URL",
+    "accept": "Accept"
+  },
+  "PrerankBreakdown": {
+    "lexicalPreRank": "Lexical pre-rank",
+    "internalRelevanceScoreUsedTo": "Internal relevance score used to pick which jobs get AI-analyzed. Each hit is weighted by how rare the term is across the board. Not an AI match — compare it against the % above to gauge pre-rank accuracy.",
+    "location": "Location:",
+    "title": "Title",
+    "keywords": "Keywords"
+  },
+  "ProfileContainer": {
+    "profile": "Profile",
+    "documents": "documents",
+    "new": "New",
+    "addNewResume": "Add New Resume",
+    "addNewCoverLetter": "Add New Cover Letter",
+    "loading": "Loading...",
+    "loadMore": "Load More"
+  },
+  "ProfileDropdown": {
+    "userMenu": "User menu,",
+    "unreadNotifications": "Unread notifications",
+    "updateAvailable": "Update available",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "aiUsage": "AI Usage",
+    "support": "Support",
+    "wiki": "Wiki",
+    "logout": "Logout",
+    "myAccount": "My Account"
+  },
+  "PromptInput": {
+    "uploadFiles": "Upload files",
+    "noFilesMatchTheAccepted": "No files match the accepted types.",
+    "allFilesExceedTheMaximum": "All files exceed the maximum size.",
+    "tooManyFilesSomeWere": "Too many files. Some were not added.",
+    "stop": "Stop",
+    "submit": "Submit"
+  },
+  "ProviderModelTable": {
+    "byProviderAndModel": "By provider and model",
+    "perCallChatExcludesThe": "Per call · chat excludes the review, match or letter it started",
+    "providerModel": "Provider / model",
+    "shareOfTokens": "Share of tokens",
+    "tokens": "Tokens",
+    "calls": "Calls",
+    "median": "Median",
+    "firstToken": "First token"
+  },
+  "QuestionCard": {
+    "editQuestion": "Edit question",
+    "deleteQuestion": "Delete question",
+    "via": "via {createdVia}",
+    "asked": "Asked",
+    "deleteQuestion2": "Delete Question",
+    "areYouSureYouWant": "Are you sure you want to delete this question? This action cannot be undone.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "showLess": "Show less",
+    "showMore": "Show more"
+  },
+  "QuestionForm": {
+    "question": "Question *",
+    "enterInterviewQuestion": "Enter interview question",
+    "skillTags": "Skill Tags",
+    "answer": "Answer *",
+    "cancel": "Cancel",
+    "save": "Save",
+    "editQuestion": "Edit Question",
+    "addQuestion": "Add Question",
+    "updateThisQuestionInYour": "Update this question in your question bank.",
+    "addAQuestionToYour": "Add a question to your question bank."
+  },
+  "QuestionList": {
+    "noQuestionsFoundCreateYour": "No questions found. Create your first question to get started."
+  },
+  "QuestionsContainer": {
+    "questions": "Questions",
+    "questions2": "questions",
+    "searchQuestions": "Search questions...",
+    "newQuestion": "New Question",
+    "prepQuestionsFor": "Prep questions for",
+    "showAllQuestions": "Show all questions",
+    "loadMore": "Load More"
+  },
+  "QuestionsSidebar": {
+    "skillTags": "Skill Tags",
+    "all": "{totalQuestions} All",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "RadialChartSvg": {
+    "score": "Score"
+  },
+  "RecentCallsTable": {
+    "recentCalls": "Recent calls",
+    "time": "Time",
+    "feature": "Feature",
+    "model": "Model",
+    "input": "Input",
+    "output": "Output",
+    "duration": "Duration",
+    "firstToken": "First token",
+    "status": "Status"
+  },
+  "RecentCardToggle": {
+    "recent": "Recent {value}",
+    "avatar": "Avatar",
+    "js": "JS",
+    "startActivity": "Start Activity",
+    "unknown": "Unknown"
+  },
+  "RecordsCount": {
+    "showing": "Showing",
+    "n1To": "1 to {count}",
+    "of": "of"
+  },
+  "RegionSettings": {
+    "region": "Region",
+    "yourHomeCountrySplitsThe": "Your home country splits the jobs list into home and international jobs (Filter > Region). A job counts as international when its location names another country, for example \"Montréal, Canada\". A city on its own counts as home.",
+    "loadingSettings": "Loading settings...",
+    "homeCountry": "Home country",
+    "notSet": "Not set",
+    "save": "Save"
+  },
+  "ResumeContainer": {
+    "thisResumeIsNowYour": "This resume is now your default.",
+    "aiReview": "AI Review"
+  },
+  "ResumeDialogs": {
+    "replaceExistingAttachment": "Replace existing attachment?",
+    "thisResumeAlreadyHasA": "This resume already has a file attached. Would you like to replace it with the exported PDF?",
+    "cancel": "Cancel",
+    "downloadOnly": "Download only",
+    "replaceAttachment": "Replace attachment",
+    "clearTheAssistantConversation": "Clear the assistant conversation?",
+    "aJobIsWaitingFor": "A job is waiting for your approval in the assistant. Starting a review clears the conversation, and that job will not be saved.",
+    "clearAndReview": "Clear and review",
+    "discardImport": "Discard import?",
+    "thisWillDeleteThisResume": "This will delete this resume and its attached file. Unsaved suggestions will be lost.",
+    "discardImport2": "Discard import"
+  },
+  "ResumeHeader": {
+    "goBack": "Go Back",
+    "default": "Default",
+    "review": "Review",
+    "exportToPdf": "Export to PDF",
+    "setAsDefault": "Set as default"
+  },
+  "ResumeTable": {
+    "title": "Title",
+    "type": "Type",
+    "created": "Created",
+    "updated": "Updated",
+    "jobs": "Jobs",
+    "actions": "Actions",
+    "default": "Default",
+    "toggleMenu": "Toggle menu",
+    "editResumeTitle": "Edit Resume Title",
+    "viewEditResume": "View/Edit Resume",
+    "createACopy": "Create a copy",
+    "setAsDefault": "Set as default",
+    "editCoverLetter": "Edit Cover Letter",
+    "exportToPdf": "Export to PDF",
+    "delete": "Delete",
+    "resume": "Resume",
+    "coverLetter": "Cover letter",
+    "coverLetter2": "Cover Letter"
+  },
+  "ReviewDetails": {
+    "reviewedOn": "Reviewed on",
+    "via": "via",
+    "hideFullReview": "Hide full review",
+    "showFullReview": "Show full review"
+  },
+  "ReviewResumeResult": {
+    "couldnTReview": "Couldn't review",
+    "reviewNotSaved": "Review not saved — {saveError}"
+  },
+  "RunHistoryList": {
+    "runDeleted": "Run deleted",
+    "noRunsYet": "No runs yet",
+    "runHistoryWillAppearHere": "Run history will appear here once the automation runs.",
+    "runHistory": "Run History",
+    "runs": "runs",
+    "status": "Status",
+    "started": "Started",
+    "duration": "Duration",
+    "searched": "Searched",
+    "new": "New",
+    "processed": "Processed",
+    "matched": "Matched",
+    "saved": "Saved",
+    "error": "Error",
+    "deleteRun": "Delete run"
+  },
+  "RunOptionsFields": {
+    "jobsAnalyzedPerRun": "Jobs analyzed per run:",
+    "theNumberOfListingsThat": "The number of listings that get full AI match analysis each run. Higher means more coverage but slower, costlier runs.",
+    "saveAdditionalRelevantListings": "Save additional relevant listings",
+    "whenOnListingsThatAre": "When on, listings that are relevant but didn't make the top-K are also saved, lexically-ranked but not yet AI-scored. They can be analyzed on-demand later from the discovered jobs list."
+  },
+  "SetGoalsDialog": {
+    "dailyGoals": "Daily goals",
+    "appliesFromAndCarriesForward": "Applies from {monthName} and carries forward until you change it. Earlier months keep their own targets.",
+    "cancel": "Cancel",
+    "saveGoals": "Save goals"
+  },
+  "Sidebar": {
+    "jobsync": "JobSync"
+  },
+  "SidebarToggle": {
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
+  "SigninForm": {
+    "email": "Email",
+    "idExampleCom": "id@example.com",
+    "password": "Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "login": "Login"
+  },
+  "SignupForm": {
+    "fullName": "Full Name",
+    "yourName": "Your Name",
+    "email": "Email",
+    "idExampleCom": "id@example.com",
+    "password": "Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "createAnAccount": "Create an account"
+  },
+  "SkillsSectionCard": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteSkillsSection": "Delete skills section?",
+    "thisWillRemoveTheEntire": "This will remove the entire skills section and all skills in it. The skill tags themselves are not deleted.",
+    "cancel": "Cancel"
+  },
+  "SlowResponseWarning": {
+    "theModelIsTakingLonger": "The model is taking longer than usual. Either wait or try a different, faster model in",
+    "settings": "Settings",
+    "forQuickerResponses": "for quicker responses."
+  },
+  "StageDetailPanel": {
+    "thisIsTheCurrentStage": "This is the current stage. Deleting it makes the furthest-along dated stage current, and the job's status follows that stage.",
+    "deletingItAlsoRemoves": "Deleting it also removes:",
+    "linked": "linked",
+    "onThisStage": "on this stage",
+    "prep": "prep",
+    "onThisStageAndWhich": "on this stage, and which of them were asked",
+    "currentStage": "CURRENT STAGE",
+    "overview": "Overview",
+    "interviewer": "Interviewer",
+    "prepList": "Prep List",
+    "of": "{asked} of {total}",
+    "nothingIsRemovedFromThe": "Nothing is removed from the job's Contacts tab or your question bank.",
+    "nothingIsRemovedFromThe2": "Nothing is removed from the job's Contacts tab.",
+    "nothingIsRemovedFromYour": "Nothing is removed from your question bank."
+  },
+  "StageHistoryList": {
+    "stageHistory": "STAGE HISTORY",
+    "currentStage": "Current stage",
+    "addStage": "Add stage"
+  },
+  "StageInterviewersTab": {
+    "interviewers": "INTERVIEWERS",
+    "addInterviewers": "Add Interviewers",
+    "noInterviewersLinkedYet": "No interviewers linked yet."
+  },
+  "StageNotes": {
+    "notes": "NOTES",
+    "whatHappenedWhatToPrepare": "What happened, what to prepare next time…",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes"
+  },
+  "StageOverviewTab": {
+    "notSet": "Not set",
+    "outcome": "OUTCOME",
+    "notRecorded": "Not recorded",
+    "location": "LOCATION",
+    "format": "FORMAT",
+    "duration": "DURATION"
+  },
+  "StagePrepList": {
+    "checkOffAQuestionOnce": "Check off a question once your interviewer actually asks it.",
+    "addQuestions": "Add Questions",
+    "noQuestionsOnThisPrep": "No questions on this prep list yet.",
+    "noAnswerYet": "No answer yet",
+    "asked": "Asked",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all"
+  },
+  "StaleSessionSignOut": {
+    "yourSessionIsNoLonger": "Your session is no longer valid. Signing you out…"
+  },
+  "StatusSegment": {
+    "status": "Status",
+    "selected": ", selected",
+    "more": "More"
+  },
+  "StepBasics": {
+    "automationName": "Automation Name",
+    "eGFullStackJobs": "e.g., Full Stack Jobs Calgary",
+    "aDescriptiveNameToIdentify": "A descriptive name to identify this automation",
+    "jobBoard": "Job Board",
+    "selectAJobBoard": "Select a job board",
+    "greenhouseCompanyBoards": "Greenhouse (company boards)",
+    "leverCompanyBoards": "Lever (company boards)",
+    "ashbyCompanyBoards": "Ashby (company boards)",
+    "trackSpecificCompaniesJobBoards": "Track specific companies' job boards"
+  },
+  "StepMatching": {
+    "matchThreshold": "Match Threshold: {value}%",
+    "onlySaveListingsWhoseAi": "Only save listings whose AI match score reaches this threshold. Analyzed listings that score below it are discarded — set it lower to keep more."
+  },
+  "StepResume": {
+    "resumeForMatching": "Resume for Matching",
+    "selectAResume": "Select a resume",
+    "jobsWillBeMatchedAgainst": "Jobs will be matched against this resume",
+    "noResumesFoundPleaseCreate": "No resumes found. Please create a resume with enough content in your profile first.",
+    "aResumeNeedsAtLeast": "A resume needs at least",
+    "sectionsAnAttachedFileDoes": "sections — an attached file does not count. Fill it in under",
+    "profile": "Profile",
+    "noneOfYourResumesCan": "None of your resumes can be used yet."
+  },
+  "StepReview": {
+    "name": "Name",
+    "jobBoard": "Job Board",
+    "companies": "Companies",
+    "targetTitles": "Target titles",
+    "locations": "Locations",
+    "jobsAnalyzedPerRun": "Jobs analyzed per run",
+    "saveAdditionalListings": "Save additional listings",
+    "resume": "Resume",
+    "matchThreshold": "Match Threshold",
+    "schedule": "Schedule",
+    "dailyAt": "Daily at",
+    "any": "Any",
+    "anyLocation": "Any location",
+    "yes": "Yes",
+    "no": "No",
+    "notSelected": "Not selected"
+  },
+  "StepSchedule": {
+    "dailyRunTime": "Daily Run Time",
+    "selectTime": "Select time",
+    "inUse": "In use",
+    "theAutomationWillRunDaily": "The automation will run daily at this time (server timezone)"
+  },
+  "StructureWithAiCard": {
+    "aFileIsAttachedStructure": "A file is attached. Structure it into sections using AI.",
+    "structureWithAi": "Structure with AI"
+  },
+  "SummarySectionCard": {
+    "edit": "Edit"
+  },
+  "SupportDialog": {
+    "support": "Support",
+    "httpsGithubComGsyncJobsync": "https://github.com/Gsync/jobsync/issues",
+    "httpsGithubComGsyncJobsync2": "https://github.com/Gsync/jobsync/discussions",
+    "isJobsyncHelpingYourSearch": "Is JobSync helping your search? Give it a star",
+    "itTakesOneClickAnd": "It takes one click and helps other job seekers find it.",
+    "version": "Version",
+    "isAvailable": "{latest} is available",
+    "copyright": "Copyright",
+    "jobsyncAllRightsReserved": "© {currentYear} JobSync. All rights reserved.",
+    "httpsJobsyncCa": "https://jobsync.ca/"
+  },
+  "TagInput": {
+    "typeASkill": "Type a skill...",
+    "noSkillsFound": "No skills found.",
+    "create": "Create \"",
+    "text": "\""
+  },
+  "TagsContainer": {
+    "skillsTags": "Skills/Tags",
+    "skills": "skills",
+    "searchSkills": "Search skills..."
+  },
+  "TagsTable": {
+    "skillTagHasBeenDeleted": "Skill tag has been deleted successfully",
+    "skillLabel": "Skill Label",
+    "value": "Value",
+    "jobs": "# Jobs",
+    "questions": "# Questions",
+    "actions": "Actions",
+    "toggleMenu": "Toggle menu",
+    "delete": "Delete",
+    "skillIsInUse": "Skill is in use!"
+  },
+  "TargetingFields": {
+    "targetJobTitles": "Target job titles",
+    "eGFrontendEngineer": "e.g., Frontend Engineer",
+    "optionalListingsWhoseTitleMatches": "Optional. Listings whose title matches rank higher.",
+    "keywordsSkills": "Keywords / skills",
+    "eGReact": "e.g., React",
+    "optionalMatchedAgainstTitleAnd": "Optional. Matched against title and description.",
+    "addAtLeastOneTarget": "Add at least one target title or keyword. Without them there is nothing to rank jobs against, so this automation will save no listings.",
+    "locations": "Locations",
+    "eGCalgarySeattle": "e.g., Calgary, Seattle",
+    "optionalUsedOnlyToFilter": "Optional. Used only to filter results when the toggle below is on (not part of ranking).",
+    "onlyShowJobsInThese": "Only show jobs in these locations",
+    "whenOnJobsMatchingNone": "When on, jobs matching none of your locations are dropped before ranking. Remote roles always pass."
+  },
+  "TaskForm": {
+    "title": "Title *",
+    "enterTaskTitle": "Enter task title",
+    "activityType": "Activity Type",
+    "status": "Status",
+    "taskStatus": "Task Status",
+    "priority": "Priority: {priorityValue}",
+    "low0": "Low (0)",
+    "high10": "High (10)",
+    "complete": "% Complete: {percentCompleteValue}%",
+    "dueDate": "Due Date",
+    "created": "Created",
+    "updated": "Updated",
+    "description": "Description",
+    "cancel": "Cancel",
+    "saveStart": "Save & Start",
+    "save": "Save",
+    "editTask": "Edit Task",
+    "addTask": "Add Task",
+    "updateTheDetailsOfThis": "Update the details of this task.",
+    "addANewTaskTo": "Add a new task to track."
+  },
+  "TasksContainer": {
+    "noTasksFoundCreateYour": "No tasks found. Create your first task to get started."
+  },
+  "TasksSidebar": {
+    "activityTypes": "Activity Types",
+    "all": "All",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "TasksTable": {
+    "hasDescription": "Has description",
+    "toggleMenu": "Toggle menu",
+    "actions": "Actions",
+    "editTask": "Edit Task",
+    "changeStatus": "Change Status",
+    "startActivity": "Start Activity",
+    "delete": "Delete",
+    "complete": "Complete",
+    "title": "Title",
+    "typeProject": "Type (Project)",
+    "status": "Status",
+    "priority": "Priority",
+    "progress": "Progress",
+    "noTasksFoundCreateYour": "No tasks found. Create your first task to get started.",
+    "markAsInProgress": "Mark as in progress",
+    "markAsComplete": "Mark as complete"
+  },
+  "TasksToolbar": {
+    "tasks": "Tasks",
+    "tasks2": "tasks",
+    "searchTasks": "Search tasks...",
+    "filterTasks": "Filter tasks",
+    "filterByStatus": "Filter by Status",
+    "groupBy": "Group by",
+    "newTask": "New Task"
+  },
+  "TimePicker": {
+    "pickATime": "Pick a time",
+    "hour": "Hour",
+    "minute": "Minute",
+    "amPm": "AM/PM"
+  },
+  "TiptapEditor": {
+    "codeBlock": "Code block",
+    "enterHere": "enter here..."
+  },
+  "UpdateStatusMenu": {
+    "updateStatus": "Update Status",
+    "changeStatus": "Change status",
+    "addStage": "Add Stage",
+    "addInterviewers": "Add Interviewers",
+    "addToPrepList": "Add to Prep List"
+  },
+  "UsageSummaryCards": {
+    "totalTokens": "Total tokens",
+    "apiCalls": "API calls",
+    "aChatTurnCountsAs": "A chat turn counts as one call",
+    "medianResponseTime": "Median response time",
+    "failedCalls": "Failed calls"
+  },
+  "WatchMergeDialog": {
+    "linkThisBoard": "Link this board?",
+    "youAlreadyTrack": "You already track",
+    "linkIts": ". Link its",
+    "board": "board",
+    "toThatCompany": "to that company?",
+    "cancel": "Cancel",
+    "linkBoard": "Link board"
+  },
+  "WeeklyBarChartToggle": {
+    "weekly": "Weekly {label}",
+    "hrs": "hrs"
+  }
+}

@@ -22,6 +22,8 @@ import {
   donutLayout,
   DonutSlice,
 } from "./jobsActivityChart";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 interface JobsActivityCardProps {
   data: {
@@ -75,6 +77,7 @@ function ArcLinkLabel({ datum, style }: ArcLinkLabelProps) {
 }
 
 export default function JobsActivityCard({ data }: JobsActivityCardProps) {
+  const t = useTranslations("JobsActivityCard");
   const [activeIndex, selectTab] = usePersistedTabIndex(
     APP_CONSTANTS.DASHBOARD_JOBS_ACTIVITY_STORAGE_KEY,
     data.map((item) => item.label),
@@ -105,7 +108,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-lg text-green-700 dark:text-green-600 min-w-0 truncate">
-            Jobs &amp; Activity
+            {t("jobsActivity")}
           </CardTitle>
           <div
             className="flex shrink-0 rounded-md border text-xs"
@@ -124,7 +127,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
                     : "hover:bg-muted",
                 )}
               >
-                {item.label}
+                <TL>{item.label}</TL>
               </button>
             ))}
           </div>
@@ -136,7 +139,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
             <div className="flex h-full w-full items-center justify-center">
               <div className="h-[132px] w-[132px] rounded-full border-[18px] border-muted" />
               <p className="absolute inset-x-0 bottom-0 text-center text-sm text-muted-foreground">
-                No activities recorded
+                {t("noActivitiesRecorded")}
               </p>
             </div>
           ) : (
@@ -192,7 +195,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      <strong>{datum.data.label}</strong> — {datum.value}h
+                      <strong><TL>{datum.data.label}</TL></strong> — {datum.value}h
                       {datum.data.breakdown?.map((activity: TopActivityType) => (
                         <div key={activity.label}>
                           {activity.label} — {activity.hours}h
@@ -222,7 +225,7 @@ export default function JobsActivityCard({ data }: JobsActivityCardProps) {
                 roomyTotal ? "text-sm" : "text-xs",
               )}
             >
-              {jobsApplied} {jobsApplied === 1 ? "job" : "jobs"}
+              {t("jobsCount", { count: jobsApplied })}
             </span>
             {jobsTrend !== 0 && roomyTotal && (
               <span

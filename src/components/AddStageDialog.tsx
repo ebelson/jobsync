@@ -37,6 +37,7 @@ import {
   type JobStageTypeRef,
 } from "@/models/jobStage.model";
 import type { JobStatus } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 type AddStageDialogProps = {
   open: boolean;
@@ -96,6 +97,7 @@ export function AddStageDialog({
   onOpenChange,
   onSaved,
 }: AddStageDialogProps) {
+  const tr = useTranslations("AddStageDialog");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<AddJobStageValues>({
@@ -147,7 +149,7 @@ export function AddStageDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[480px] max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{stage ? "Edit Stage" : "Add Stage"}</DialogTitle>
+          <DialogTitle>{stage ? tr("editStage") : tr("addStage")}</DialogTitle>
           <DialogDescription>{jobLabel}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -157,13 +159,13 @@ export function AddStageDialog({
               name="stageTypeId"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>STAGE</FormLabel>
+                  <FormLabel>{tr("stage")}</FormLabel>
                   <div data-testid="stage-type-select">
                     <Combobox
                       options={stageTypes}
                       field={field}
                       fullWidth
-                      label="stage"
+                      label={tr("stage2")}
                     />
                   </div>
                   <FormMessage />
@@ -176,10 +178,10 @@ export function AddStageDialog({
               name="customLabel"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>OR ENTER A CUSTOM STAGE NAME</FormLabel>
+                  <FormLabel>{tr("orEnterACustomStage")}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="e.g. Panel Interview, Reference Check…"
+                      placeholder={tr("eGPanelInterviewReference")}
                       {...field}
                     />
                   </FormControl>
@@ -194,9 +196,9 @@ export function AddStageDialog({
                 name="customStatusId"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>PARENT STATUS</FormLabel>
+                    <FormLabel>{tr("parentStatus")}</FormLabel>
                     <SelectFormCtrl
-                      label="status"
+                      label={tr("status")}
                       options={jobStatuses}
                       field={field}
                     />
@@ -212,7 +214,7 @@ export function AddStageDialog({
                 name="date"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>DATE</FormLabel>
+                    <FormLabel>{tr("date")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -230,7 +232,7 @@ export function AddStageDialog({
                 name="time"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>TIME</FormLabel>
+                    <FormLabel>{tr("time")}</FormLabel>
                     <TimePicker field={field} fullWidth />
                     <FormMessage />
                   </FormItem>
@@ -245,9 +247,9 @@ export function AddStageDialog({
                   name="format"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>FORMAT</FormLabel>
+                      <FormLabel>{tr("format")}</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Video, Phone" {...field} />
+                        <Input placeholder={tr("eGVideoPhone")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -258,7 +260,7 @@ export function AddStageDialog({
                   name="durationMins"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>DURATION (MIN)</FormLabel>
+                      <FormLabel>{tr("durationMin")}</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -281,10 +283,10 @@ export function AddStageDialog({
                     name="location"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>LOCATION</FormLabel>
+                        <FormLabel>{tr("location")}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g. 200 King St W, or a meeting link"
+                            placeholder={tr("eG200KingSt")}
                             {...field}
                           />
                         </FormControl>
@@ -302,9 +304,9 @@ export function AddStageDialog({
                 name="outcome"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>OUTCOME</FormLabel>
+                    <FormLabel>{tr("outcome")}</FormLabel>
                     <SelectFormCtrl
-                      label="outcome"
+                      label={tr("outcome2")}
                       options={OUTCOME_OPTIONS}
                       field={{ ...field, value: field.value ?? "" }}
                     />
@@ -319,11 +321,11 @@ export function AddStageDialog({
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>NOTES (OPTIONAL)</FormLabel>
+                  <FormLabel>{tr("notesOptional")}</FormLabel>
                   <FormControl>
                     <Textarea
                       className="min-h-20"
-                      placeholder="Add any context for this stage…"
+                      placeholder={tr("addAnyContextForThis")}
                       {...field}
                     />
                   </FormControl>
@@ -345,12 +347,11 @@ export function AddStageDialog({
                       disabled={currentLocked}
                       onChange={(e) => field.onChange(e.target.checked)}
                     />
-                    <span className="text-[13px]">Set as current stage</span>
+                    <span className="text-[13px]">{tr("setAsCurrentStage")}</span>
                   </label>
                   {currentLocked && (
                     <p className="text-xs text-muted-foreground">
-                      This is the current stage — tick the box on another stage
-                      to move it.
+                      {tr("thisIsTheCurrentStage")}
                     </p>
                   )}
                 </FormItem>
@@ -363,10 +364,10 @@ export function AddStageDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {tr("cancel")}
               </Button>
               <Button type="submit" disabled={isPending}>
-                {stage ? "Save Changes" : "Add Stage"}
+                {stage ? tr("saveChanges") : tr("addStage")}
                 {isPending && <Loader className="h-4 w-4 shrink-0 spinner" />}
               </Button>
             </DialogFooter>

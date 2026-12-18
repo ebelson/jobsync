@@ -12,6 +12,7 @@ import type { AutomationWithResume } from "@/models/automation.model";
 import { AutomationList } from "./AutomationList";
 import { AutomationWizard } from "./AutomationWizard";
 import Loading from "@/components/Loading";
+import { useTranslations } from "next-intl";
 
 interface Resume {
   id: string;
@@ -24,6 +25,7 @@ interface AutomationContainerProps {
 }
 
 export function AutomationContainer({ resumes }: AutomationContainerProps) {
+  const t = useTranslations("AutomationContainer");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [automations, setAutomations] = useState<AutomationWithResume[]>([]);
@@ -90,14 +92,14 @@ export function AutomationContainer({ resumes }: AutomationContainerProps) {
     <>
       <Card>
         <ResponsiveCardHeader>
-          <CardTitle>Automations</CardTitle>
+          <CardTitle>{t("automations")}</CardTitle>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="icon" onClick={loadAutomations} aria-label="Refresh">
+            <Button variant="outline" size="icon" onClick={loadAutomations} aria-label={t("refresh")}>
               <RefreshCw className="h-4 w-4" />
             </Button>
             <Button variant="outline" onClick={() => setWizardOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Automation
+              {t("createAutomation")}
             </Button>
           </div>
         </ResponsiveCardHeader>

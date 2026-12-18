@@ -60,6 +60,7 @@ import {
 } from "@/models/task.model";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { getDescriptionExcerpt, hasDescription } from "@/lib/tasks/description";
+import { useTranslations } from "next-intl";
 
 type TasksTableProps = {
   tasks: Task[];
@@ -200,6 +201,7 @@ function TasksTable({
   onStartActivity,
   groupBy = "none",
 }: TasksTableProps) {
+  const t = useTranslations("TasksTable");
   const [alertOpen, setAlertOpen] = useState(false);
   const [taskIdToDelete, setTaskIdToDelete] = useState("");
 
@@ -232,8 +234,8 @@ function TasksTable({
           )}
           aria-label={
             task.status === "complete"
-              ? "Mark as in progress"
-              : "Mark as complete"
+              ? t("markAsInProgress")
+              : t("markAsComplete")
           }
         >
           {task.status === "complete" && <Check className="h-3 w-3" />}
@@ -258,7 +260,7 @@ function TasksTable({
               <TooltipTrigger asChild>
                 <AlignLeft
                   className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
-                  aria-label="Has description"
+                  aria-label={t("hasDescription")}
                   data-testid="task-description-indicator"
                 />
               </TooltipTrigger>
@@ -310,24 +312,24 @@ function TasksTable({
               data-testid="task-actions-menu-btn"
             >
               <MoreVertical className="h-4 w-4" />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">{t("toggleMenu")}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-[200px]">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
             <DropdownMenuGroup>
               <DropdownMenuItem
                 className="cursor-pointer"
                 onClick={() => editTask(task.id)}
               >
                 <Pencil className="mr-2 h-4 w-4" />
-                Edit Task
+                {t("editTask")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <Tags className="mr-2 h-4 w-4" />
-                  Change Status
+                  {t("changeStatus")}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
                   <DropdownMenuSubContent className="p-0">
@@ -352,7 +354,7 @@ function TasksTable({
                 onClick={() => onStartActivity(task.id)}
               >
                 <CirclePlay className="mr-2 h-4 w-4" />
-                Start Activity
+                {t("startActivity")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -360,7 +362,7 @@ function TasksTable({
                 onClick={() => onDeleteTask(task.id)}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t("delete")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
@@ -368,7 +370,7 @@ function TasksTable({
       </TableCell>
       <TableCell className="hidden sm:table-cell py-1 px-1">
         <Button
-          title="Start Activity"
+          title={t("startActivity")}
           aria-haspopup="true"
           size="icon"
           variant="ghost"
@@ -388,22 +390,22 @@ function TasksTable({
     <TableHeader>
       <TableRow>
         <TableHead className="w-[24px] h-9 px-1">
-          <span className="sr-only">Complete</span>
+          <span className="sr-only">{t("complete")}</span>
         </TableHead>
-        <TableHead className="h-9 px-2">Title</TableHead>
-        <TableHead className="h-9 px-2">Type (Project)</TableHead>
-        <TableHead className="hidden md:table-cell h-9 px-2">Status</TableHead>
+        <TableHead className="h-9 px-2">{t("title")}</TableHead>
+        <TableHead className="h-9 px-2">{t("typeProject")}</TableHead>
+        <TableHead className="hidden md:table-cell h-9 px-2">{t("status")}</TableHead>
         <TableHead className="hidden md:table-cell h-9 px-2 text-center">
-          Priority
+          {t("priority")}
         </TableHead>
         <TableHead className="hidden md:table-cell h-9 px-2 text-center">
-          Progress
+          {t("progress")}
         </TableHead>
         <TableHead className="h-9 px-1">
-          <span className="sr-only">Actions</span>
+          <span className="sr-only">{t("actions")}</span>
         </TableHead>
         <TableHead className="hidden sm:table-cell h-9 px-1">
-          <span className="sr-only">Start Activity</span>
+          <span className="sr-only">{t("startActivity")}</span>
         </TableHead>
       </TableRow>
     </TableHeader>
@@ -439,7 +441,7 @@ function TasksTable({
   if (tasks.length === 0) {
     return (
       <div className="text-center py-8 text-muted-foreground">
-        No tasks found. Create your first task to get started.
+        {t("noTasksFoundCreateYour")}
       </div>
     );
   }

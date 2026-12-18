@@ -12,6 +12,7 @@ import {
   type HeldOutcome,
   type HeldSource,
 } from "@/components/agent/agent-chat-messages/heldQuestions";
+import { useTranslations } from "next-intl";
 
 const quoted = (text: string) => `“${text}”`;
 
@@ -42,13 +43,14 @@ function HeldEntry({ held, changed }: { held: HeldItem; changed: ReadonlySet<str
 }
 
 export function HeldQuestionFallback({ outcome }: { outcome: HeldOutcome }) {
+  const t = useTranslations("HeldQuestionChoices");
   return (
     <div
       role="note"
-      aria-label="Questions waiting on your reply"
+      aria-label={t("questionsWaitingOnYourReply")}
       className="rounded-md border bg-muted/20 px-3 py-2 text-xs text-muted-foreground"
     >
-      <p>Not saved yet. Reply with what you&apos;d like to do:</p>
+      <p>{t("notSavedYetReplyWith")}</p>
       <ul className="mt-1 space-y-1">
         {outcome.waiting.map((held) => (
           <HeldEntry key={held.question} held={held} changed={outcome.changed} />
@@ -116,6 +118,7 @@ function ChoiceRow({ held, restricted, selected, batch, disabled, onPick }: {
 }
 
 export function HeldQuestionChoices({ waiting, changed }: { waiting: HeldSource[]; changed: ReadonlySet<string> }) {
+  const t = useTranslations("HeldQuestionChoices");
   const { sendMessage, seedExchange, preflight } = useAgentChat();
   const [selections, setSelections] = useState<Selection[]>([]);
   const sent = useRef(false);
@@ -147,7 +150,7 @@ export function HeldQuestionChoices({ waiting, changed }: { waiting: HeldSource[
   }
 
   return (
-    <div role="note" aria-label="Questions waiting on your reply" className="space-y-3 rounded-md border p-3 text-sm">
+    <div role="note" aria-label={t("questionsWaitingOnYourReply")} className="space-y-3 rounded-md border p-3 text-sm">
       {waiting.map(entry => (
         <ChoiceRow key={entry.held.question} held={entry.held} batch={batch} disabled={!preflight.ok}
           restricted={targetsOwnedByOthers(selections, entry.held.question, changed)}
@@ -155,7 +158,7 @@ export function HeldQuestionChoices({ waiting, changed }: { waiting: HeldSource[
           onPick={pick => select(entry, pick)} />
       ))}
       {batch && <Button type="button" size="sm" disabled={!preflight.ok || selections.length !== waiting.length}
-        onClick={() => submit(selections)}>Save choices</Button>}
+        onClick={() => submit(selections)}>{t("saveChoices")}</Button>}
     </div>
   );
 }

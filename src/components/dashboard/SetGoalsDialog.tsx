@@ -24,6 +24,7 @@ import {
   type GoalTargets,
   type GoalTargetsByMonth,
 } from "@/models/dailyGoals.model";
+import { useTranslations } from "next-intl";
 
 interface SetGoalsDialogProps {
   open: boolean;
@@ -62,6 +63,7 @@ export default function SetGoalsDialog({
   targets,
   onSaved,
 }: SetGoalsDialogProps) {
+  const t = useTranslations("SetGoalsDialog");
   const [isPending, startTransition] = useTransition();
   const form = useForm<GoalTargets>({
     resolver: zodResolver(GoalTargetsSchema),
@@ -97,7 +99,7 @@ export default function SetGoalsDialog({
       <DialogContent className="daily-goals-calendar sm:max-w-[440px]">
         <DialogHeader>
           <div className="flex items-center gap-2.5">
-            <DialogTitle>Daily goals</DialogTitle>
+            <DialogTitle>{t("dailyGoals")}</DialogTitle>
             <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
               {monthName}
             </span>
@@ -120,9 +122,7 @@ export default function SetGoalsDialog({
             <div className="flex items-start gap-2.5 rounded-lg bg-muted p-3">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <DialogDescription className="text-[13px]">
-                Applies from {monthName} and carries forward until you change
-                it. Earlier months keep their own targets.
-              </DialogDescription>
+                {t("appliesFromAndCarriesForward", { monthName: monthName })}</DialogDescription>
             </div>
             <DialogFooter>
               <Button
@@ -130,14 +130,14 @@ export default function SetGoalsDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t("cancel")}
               </Button>
               <Button
                 type="submit"
                 disabled={isPending || !form.formState.isDirty}
               >
                 {isPending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
-                Save goals
+                {t("saveGoals")}
               </Button>
             </DialogFooter>
           </form>

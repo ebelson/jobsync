@@ -33,6 +33,7 @@ import {
 } from "@/actions/activity.actions";
 import { combineDateAndTime } from "@/lib/utils";
 import { toastActionResult, toastError } from "@/lib/toast";
+import { useTranslations } from "next-intl";
 
 interface ActivityFormProps {
   onClose: () => void;
@@ -43,6 +44,7 @@ const ActivityFormComponent = ({
   onClose,
   reloadActivities,
 }: ActivityFormProps) => {
+  const t = useTranslations("ActivityForm");
   const [activityTypes, setActivityTypes] = useState<ActivityType[]>([]);
   const [hasDateTimeChanged, setHasDateTimeChanged] = useState(false);
   const defaultValues = useMemo(() => {
@@ -131,7 +133,7 @@ const ActivityFormComponent = ({
       });
     } catch (error) {
       console.error("Error parsing date and time:", error);
-      toastError("Failed to create activity.");
+      toastError(t("failedToCreateActivity"));
     }
   };
   return (
@@ -147,11 +149,11 @@ const ActivityFormComponent = ({
             name="activityName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Activity Name</FormLabel>
+                <FormLabel>{t("activityName")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="Ex: Job Search, Learning skill, etc"
+                    placeholder={t("exJobSearchLearningSkill")}
                   />
                 </FormControl>
                 <FormMessage>
@@ -173,7 +175,7 @@ const ActivityFormComponent = ({
             name="activityType"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Activity Type</FormLabel>
+                <FormLabel>{t("activityType")}</FormLabel>
                 <FormControl>
                   <Combobox options={activityTypes} field={field} creatable />
                 </FormControl>
@@ -190,7 +192,7 @@ const ActivityFormComponent = ({
             name="startDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Start Date</FormLabel>
+                <FormLabel>{t("startDate")}</FormLabel>
                 <DatePicker
                   field={{
                     ...field,
@@ -212,7 +214,7 @@ const ActivityFormComponent = ({
             name="startTime"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Start Time</FormLabel>
+                <FormLabel>{t("startTime")}</FormLabel>
                 <TimePicker
                   field={{
                     ...field,
@@ -238,7 +240,7 @@ const ActivityFormComponent = ({
             name="endDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>End Date</FormLabel>
+                <FormLabel>{t("endDate")}</FormLabel>
                 <DatePicker
                   field={{
                     ...field,
@@ -261,7 +263,7 @@ const ActivityFormComponent = ({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  End Time
+                  {t("endTime")}
                   <span className="text-sm">
                     {duration && (
                       <span>
@@ -302,7 +304,7 @@ const ActivityFormComponent = ({
             name="description"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel id="job-description-label">Description</FormLabel>
+                <FormLabel id="job-description-label">{t("description")}</FormLabel>
                 <FormControl>
                   <TiptapEditor field={field} />
                 </FormControl>
@@ -321,11 +323,11 @@ const ActivityFormComponent = ({
                 className="mt-2 md:mt-0 w-full"
                 onClick={() => onClose()}
               >
-                Cancel
+                {t("cancel")}
               </Button>
             </div>
             <Button type="submit" data-testid="save-activity-btn">
-              Save
+              {t("save")}
               {/* {isPending && <Loader className="h-4 w-4 shrink-0 spinner" />} */}
             </Button>
           </DialogFooter>

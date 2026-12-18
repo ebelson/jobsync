@@ -22,6 +22,7 @@ import { ControllerRenderProps } from "react-hook-form";
 import { JobForm } from "@/models/job.model";
 import { useState } from "react";
 import { FormControl } from "./ui/form";
+import { useTranslations } from "next-intl";
 
 interface DatePickerProps {
   field: ControllerRenderProps<any, any>;
@@ -47,6 +48,7 @@ export function DatePicker({
   disableFuture,
   futureYears,
 }: DatePickerProps) {
+  const t = useTranslations("DatePicker");
   const [isPopoverOpen, setIsPopoverOpen] = useState<boolean>(false);
 
   return (
@@ -63,7 +65,7 @@ export function DatePicker({
             disabled={!isEnabled}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
-            {field.value ? format(field.value, "PP") : <span>Pick a date</span>}
+            {field.value ? format(field.value, "PP") : <span>{t("pickADate")}</span>}
           </Button>
         </FormControl>
       </PopoverTrigger>
@@ -76,13 +78,13 @@ export function DatePicker({
             }}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Select Preset" />
+              <SelectValue placeholder={t("selectPreset")} />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value="0">Today</SelectItem>
-              <SelectItem value="1">Tomorrow</SelectItem>
-              <SelectItem value="3">In 3 days</SelectItem>
-              <SelectItem value="7">In a week</SelectItem>
+              <SelectItem value="0">{t("today")}</SelectItem>
+              <SelectItem value="1">{t("tomorrow")}</SelectItem>
+              <SelectItem value="3">{t("in3Days")}</SelectItem>
+              <SelectItem value="7">{t("inAWeek")}</SelectItem>
             </SelectContent>
           </Select>
         )}

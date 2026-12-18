@@ -21,6 +21,8 @@ import { deleteActivityTypeById } from "@/actions/activity.actions";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { AlertDialog } from "@/models/alertDialog.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type ActivityTypeRow = {
   id: string;
@@ -39,6 +41,7 @@ function ActivityTypesTable({
   activityTypes,
   reloadActivityTypes,
 }: ActivityTypesTableProps) {
+  const t = useTranslations("ActivityTypesTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -58,7 +61,7 @@ function ActivityTypesTable({
 
       setAlert({
         openState: true,
-        title: "Activity type is in use!",
+        title: t("activityTypeIsInUse"),
         description: `This activity type is linked to ${links} and cannot be deleted.`,
         deleteAction: false,
       });
@@ -75,7 +78,7 @@ function ActivityTypesTable({
     if (!id) return;
     const { success, message } = await deleteActivityTypeById(id);
     if (success) {
-      toastSuccess("Activity type has been deleted successfully");
+      toastSuccess(t("activityTypeHasBeenDeleted"));
       reloadActivityTypes();
     } else {
       toastError(message);
@@ -92,18 +95,18 @@ function ActivityTypesTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Label</TableHead>
-            <TableHead className="hidden sm:table-cell">Value</TableHead>
-            <TableHead># Activities</TableHead>
-            <TableHead># Tasks</TableHead>
-            <TableHead>Total Hours</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("label")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+            <TableHead>{t("activities")}</TableHead>
+            <TableHead>{t("tasks")}</TableHead>
+            <TableHead>{t("totalHours")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {activityTypes.map((at) => (
             <TableRow key={at.id}>
-              <TableCell className="font-medium">{at.label}</TableCell>
+              <TableCell className="font-medium"><TL>{at.label}</TL></TableCell>
               <TableCell className="font-medium hidden sm:table-cell">
                 {at.value}
               </TableCell>
@@ -114,24 +117,24 @@ function ActivityTypesTable({
                 {at._count?.Tasks ?? 0}
               </TableCell>
               <TableCell className="font-medium">
-                {formatHours(at.totalDuration)} hrs
+                {formatHours(at.totalDuration)} {t("hrs")}
               </TableCell>
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button aria-haspopup="true" size="icon" variant="ghost">
                       <MoreVertical className="h-4 w-4" />
-                      <span className="sr-only">Toggle menu</span>
+                      <span className="sr-only">{t("toggleMenu")}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                     <DropdownMenuItem
                       className="text-red-600 cursor-pointer"
                       onClick={() => onDelete(at)}
                     >
                       <Trash className="mr-2 h-4 w-4" />
-                      Delete
+                      {t("delete")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

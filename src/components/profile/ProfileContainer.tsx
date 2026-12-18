@@ -31,6 +31,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+import { useTranslations } from "next-intl";
 
 // Resumes page through infinite scroll; letters load up to 100 at once.
 const fetchDocuments = (page: number) =>
@@ -46,6 +47,7 @@ const fetchDefaults = () =>
   Promise.allSettled([getDefaultResumeId(), getDefaultContactInfo()]);
 
 const ProfileContainer = () => {
+  const t = useTranslations("ProfileContainer");
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [coverLetters, setCoverLetters] = useState<CoverLetter[]>([]);
   const [resumeDialogOpen, setResumeDialogOpen] = useState(false);
@@ -220,9 +222,9 @@ const ProfileContainer = () => {
     <Card>
       <ResponsiveCardHeader>
         <div className="flex items-baseline gap-2">
-          <CardTitle>Profile</CardTitle>
+          <CardTitle>{t("profile")}</CardTitle>
           {!loading && totalDocuments > 0 && (
-            <RecordsCount count={documents.length} total={totalDocuments} label="documents" />
+            <RecordsCount count={documents.length} total={totalDocuments} label={t("documents")} />
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
@@ -231,7 +233,7 @@ const ProfileContainer = () => {
               <Button size="sm" variant="outline" className="h-8 gap-1">
                 <PlusCircle className="h-3.5 w-3.5" />
                 <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                  New
+                  {t("new")}
                 </span>
                 <ChevronDown className="h-3.5 w-3.5" />
               </Button>
@@ -241,13 +243,13 @@ const ProfileContainer = () => {
                 className="cursor-pointer"
                 onClick={createResume}
               >
-                Add New Resume
+                {t("addNewResume")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="cursor-pointer"
                 onClick={createCoverLetter}
               >
-                Add New Cover Letter
+                {t("addNewCoverLetter")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -303,7 +305,7 @@ const ProfileContainer = () => {
               disabled={loading}
               className="btn btn-primary"
             >
-              {loading ? "Loading..." : "Load More"}
+              {loading ? t("loading") : t("loadMore")}
             </Button>
           </div>
         )}

@@ -252,6 +252,13 @@ const requireUserException = (
 ): SecurityException => ({ file: `src/actions/${file}`, target, check: "require-user", category, reason });
 
 export const ACTION_EXCEPTIONS: SecurityException[] = [
+  {
+    file: "src/actions/locale.actions.ts",
+    target: "setLocale",
+    check: "require-user",
+    category: "public",
+    reason: "Only sets the interface-language cookie, validated against the supported list; usable before sign-in",
+  },
   requireUserException("auth.actions.ts", "signup", "public", "Account creation runs before a session exists"),
   requireUserException("auth.actions.ts", "authenticate", "public", "Sign-in runs before a session exists"),
   requireUserException("apiKey.actions.ts", "getOllamaBaseUrl", "contract-exception", DEGRADE),

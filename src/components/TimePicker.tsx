@@ -13,6 +13,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { FormControl } from "./ui/form";
+import { useTranslations } from "next-intl";
 
 const HOURS = Array.from({ length: 12 }, (_, i) =>
   String(i + 1).padStart(2, "0")
@@ -96,6 +97,7 @@ interface TimePickerProps {
 }
 
 export function TimePicker({ field, fullWidth }: TimePickerProps) {
+  const t = useTranslations("TimePicker");
   const [isPopoverOpen, setIsPopoverOpen] = useState<boolean>(false);
   const { hour, minute, meridiem } = parseTime(field.value);
 
@@ -137,25 +139,25 @@ export function TimePicker({ field, fullWidth }: TimePickerProps) {
               )}
             >
               <Clock className="mr-2 h-4 w-4" />
-              {field.value ? field.value : <span>Pick a time</span>}
+              {field.value ? field.value : <span>{t("pickATime")}</span>}
             </Button>
           </FormControl>
         </PopoverTrigger>
         <PopoverContent className="flex w-auto gap-2 p-2" align="start">
           <TimeColumn
-            label="Hour"
+            label={t("hour")}
             options={HOURS}
             selected={hour}
             onSelect={(value) => update({ hour: value })}
           />
           <TimeColumn
-            label="Minute"
+            label={t("minute")}
             options={MINUTES}
             selected={minute}
             onSelect={(value) => update({ minute: value })}
           />
           <TimeColumn
-            label="AM/PM"
+            label={t("amPm")}
             options={MERIDIEMS}
             selected={meridiem}
             onSelect={(value) => update({ meridiem: value })}

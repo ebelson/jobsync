@@ -21,6 +21,7 @@ import {
   getUserSettings,
   updateDisplaySettings,
 } from "@/actions/userSettings.actions";
+import { useTranslations } from "next-intl";
 
 const appearanceFormSchema = z.object({
   theme: z.enum(["light", "dark", "system"], {
@@ -31,6 +32,7 @@ const appearanceFormSchema = z.object({
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>;
 
 function DisplaySettings() {
+  const t = useTranslations("DisplaySettings");
   const { setTheme, theme, systemTheme } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -73,13 +75,13 @@ function DisplaySettings() {
       const result = await updateDisplaySettings({ theme: data.theme });
       if (result.success) {
         setTheme(data.theme);
-        toastSuccess("Your selected theme has been saved.");
+        toastSuccess(t("yourSelectedThemeHasBeen"));
       } else {
         toastError(result.message || "Failed to save display settings.");
       }
     } catch (error) {
       console.error("Error saving display settings:", error);
-      toastError("Failed to save display settings.");
+      toastError(t("failedToSaveDisplaySettings"));
     } finally {
       setIsSaving(false);
     }
@@ -89,14 +91,14 @@ function DisplaySettings() {
     return (
       <div className="space-y-4">
         <div>
-          <h3 className="text-lg font-medium">Appearance</h3>
+          <h3 className="text-lg font-medium">{t("appearance")}</h3>
           <p className="text-sm text-muted-foreground">
-            Customize the look and feel of the application.
+            {t("customizeTheLookAndFeel")}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span>Loading settings...</span>
+          <span>{t("loadingSettings")}</span>
         </div>
       </div>
     );
@@ -105,9 +107,9 @@ function DisplaySettings() {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-lg font-medium">Appearance</h3>
+        <h3 className="text-lg font-medium">{t("appearance")}</h3>
         <p className="text-sm text-muted-foreground">
-          Customize the look and feel of the application.
+          {t("customizeTheLookAndFeel")}
         </p>
       </div>
       <div className="@container">
@@ -118,9 +120,9 @@ function DisplaySettings() {
               name="theme"
               render={({ field }) => (
                 <FormItem className="space-y-1">
-                  <FormLabel>Theme</FormLabel>
+                  <FormLabel>{t("theme")}</FormLabel>
                   <FormDescription>
-                    Select the theme for the app.
+                    {t("selectTheThemeForThe")}
                   </FormDescription>
                   <FormMessage />
                   <RadioGroup
@@ -135,7 +137,7 @@ function DisplaySettings() {
                         </FormControl>
                         <LightThemeElement />
                         <span className="block w-full p-2 text-center font-normal">
-                          Light
+                          {t("light")}
                         </span>
                       </FormLabel>
                     </FormItem>
@@ -146,7 +148,7 @@ function DisplaySettings() {
                         </FormControl>
                         <DarkThemeElement />
                         <span className="block w-full p-2 text-center font-normal">
-                          Dark
+                          {t("dark")}
                         </span>
                       </FormLabel>
                     </FormItem>
@@ -161,7 +163,7 @@ function DisplaySettings() {
                           <LightThemeElement />
                         )}
                         <span className="block w-full p-2 text-center font-normal">
-                          System
+                          {t("system")}
                         </span>
                       </FormLabel>
                     </FormItem>
@@ -172,7 +174,7 @@ function DisplaySettings() {
 
             <Button type="submit" disabled={isSaving}>
               {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save
+              {t("save")}
             </Button>
           </form>
         </Form>

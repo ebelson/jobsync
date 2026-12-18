@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
+import { useTranslations } from "next-intl";
 
 // Radix Select, not ComboBox: a cmdk list inside a Sheet needs the popover
 // scroll fix, and a handful of resumes does not need search.
@@ -23,6 +24,7 @@ export function AgentResumePicker({
   toolName?: DirectInvokeToolName;
   messageFor?: (title: string) => string;
 }) {
+  const t = useTranslations("AgentResumePicker");
   const { sendMessage } = useAgentChat();
 
   // Sends the TITLE, never the id: the tool resolves names ownership-scoped,
@@ -42,8 +44,8 @@ export function AgentResumePicker({
 
   return (
     <Select onValueChange={pick}>
-      <SelectTrigger aria-label="Select a resume" className="mt-2 w-full">
-        <SelectValue placeholder="Pick a resume" />
+      <SelectTrigger aria-label={t("selectAResume")} className="mt-2 w-full">
+        <SelectValue placeholder={t("pickAResume")} />
       </SelectTrigger>
       <SelectContent>
         {resumes.map((resume) => (

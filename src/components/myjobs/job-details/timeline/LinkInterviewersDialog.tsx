@@ -16,6 +16,8 @@ import { createContact, getAllContacts } from "@/actions/contact.actions";
 import { linkStageInterviewer } from "@/actions/jobStage.actions";
 import type { JobStage } from "@/models/jobStage.model";
 import { stageHeading, stageInitials } from "./stageDisplay";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type ContactRow = {
   id: string;
@@ -60,6 +62,7 @@ export function LinkInterviewersDialog({
   onOpenChange,
   onLinked,
 }: LinkInterviewersDialogProps) {
+  const t = useTranslations("LinkInterviewersDialog");
   const [contacts, setContacts] = useState<ContactRow[]>([]);
   const [search, setSearch] = useState("");
   const [linkedIds, setLinkedIds] = useState<string[]>(() =>
@@ -143,14 +146,14 @@ export function LinkInterviewersDialog({
 
   const doneLabel =
     linkedCount === 0
-      ? "Done"
+      ? t("done")
       : `Done — ${linkedCount} interviewer${linkedCount === 1 ? "" : "s"} linked`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[520px] max-h-[720px] overflow-hidden">
         <DialogHeader>
-          <DialogTitle>Add and Link Interviewers</DialogTitle>
+          <DialogTitle>{t("addAndLinkInterviewers")}</DialogTitle>
           <DialogDescription>{stageHeading(stage)}</DialogDescription>
         </DialogHeader>
 
@@ -159,7 +162,7 @@ export function LinkInterviewersDialog({
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="pl-9"
-              placeholder="Search contacts by name or company…"
+              placeholder={t("searchContactsByNameOr")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -168,7 +171,7 @@ export function LinkInterviewersDialog({
           <ul className="overflow-hidden rounded-lg border">
             {visible.length === 0 && (
               <li className="px-3.5 py-4 text-[13px] text-muted-foreground">
-                No contacts match that search.
+                {t("noContactsMatchThatSearch")}
               </li>
             )}
             {visible.map((contact, index) => {
@@ -188,7 +191,7 @@ export function LinkInterviewersDialog({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-semibold">
-                      {contact.label}
+                      <TL>{contact.label}</TL>
                     </span>
                     {sub && (
                       <span className="block truncate text-xs text-muted-foreground">
@@ -210,8 +213,8 @@ export function LinkInterviewersDialog({
                       disabled={isPending}
                       onClick={() => link(contact.id)}
                     >
-                      <span className="sr-only">Add {contact.label}</span>
-                      <span aria-hidden="true">Add</span>
+                      <span className="sr-only">{t("add", { label: contact.label })}</span>
+                      <span aria-hidden="true">{t("add2")}</span>
                     </Button>
                   )}
                 </li>
@@ -220,19 +223,19 @@ export function LinkInterviewersDialog({
           </ul>
 
           <div className="space-y-3 rounded-lg border border-dashed p-3.5">
-            <p className="text-[13px] font-semibold">Add a new contact</p>
+            <p className="text-[13px] font-semibold">{t("addANewContact")}</p>
             <div className="grid grid-cols-2 gap-3">
               <Input
-                placeholder="Full name"
-                aria-label="Full name"
+                placeholder={t("fullName")}
+                aria-label={t("fullName")}
                 value={newContact.name}
                 onChange={(e) =>
                   setNewContact((v) => ({ ...v, name: e.target.value }))
                 }
               />
               <Input
-                placeholder="Role / title"
-                aria-label="Role / title"
+                placeholder={t("roleTitle")}
+                aria-label={t("roleTitle")}
                 value={newContact.title}
                 onChange={(e) =>
                   setNewContact((v) => ({ ...v, title: e.target.value }))
@@ -241,8 +244,8 @@ export function LinkInterviewersDialog({
               <div className="col-span-2">
                 <Input
                   type="email"
-                  placeholder="Email"
-                  aria-label="Email"
+                  placeholder={t("email")}
+                  aria-label={t("email")}
                   value={newContact.email}
                   onChange={(e) =>
                     setNewContact((v) => ({ ...v, email: e.target.value }))
@@ -256,14 +259,14 @@ export function LinkInterviewersDialog({
               disabled={isPending || !newContact.name.trim()}
               onClick={addAndLink}
             >
-              Add Contact
+              {t("addContact")}
             </Button>
           </div>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t("cancel")}
           </Button>
           <Button onClick={() => onOpenChange(false)}>{doneLabel}</Button>
         </DialogFooter>

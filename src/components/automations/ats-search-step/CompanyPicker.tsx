@@ -26,6 +26,7 @@ import { PROVIDER_META } from "./types";
 import { useAtsCompanySearch } from "./useAtsCompanySearch";
 import { useWatchedBoards } from "./useWatchedBoards";
 import { JobBoardUrlAdd } from "@/components/JobBoardUrlAdd";
+import { useTranslations } from "next-intl";
 
 interface CompanyPickerProps {
   provider: JobBoard;
@@ -42,6 +43,7 @@ export function CompanyPicker({
   onAddMany,
   onRemove,
 }: CompanyPickerProps) {
+  const t = useTranslations("CompanyPicker");
   const meta = PROVIDER_META[provider] ?? PROVIDER_META.greenhouse;
   const {
     query,
@@ -81,15 +83,14 @@ export function CompanyPicker({
     <div className="space-y-2">
       <Label className="flex items-center justify-between">
         <span>
-          {meta.label} Companies{" "}
+          {meta.label} {t("companies")}{" "}
           <span className="font-normal text-muted-foreground">
             ({companies.length}/{APP_CONSTANTS.ATS_MAX_COMPANIES})
           </span>
         </span>
         {totalCount !== null && totalCount > 0 && (
           <span className="text-xs font-normal text-muted-foreground">
-            {totalCount} available
-          </span>
+            {t("available", { totalCount: totalCount })}</span>
         )}
       </Label>
 
@@ -120,7 +121,7 @@ export function CompanyPicker({
         >
           <Command shouldFilter={false}>
             <CommandInput
-              placeholder="Search or browse companies..."
+              placeholder={t("searchOrBrowseCompanies")}
               value={query}
               onValueChange={handleQueryChange}
             />
@@ -129,15 +130,14 @@ export function CompanyPicker({
             {watched.length > 0 && (
               <div className="flex items-center justify-between border-b px-3 py-1.5">
                 <span className="text-xs text-muted-foreground">
-                  {watched.length} watched on this board
-                </span>
+                  {t("watchedOnThisBoard", { watchedCount: watched.length })}</span>
                 <button
                   type="button"
                   disabled={atLimit}
                   onClick={addAllWatched}
                   className="text-xs text-primary hover:underline disabled:opacity-50"
                 >
-                  Add all watched
+                  {t("addAllWatched")}
                 </button>
               </div>
             )}
@@ -145,12 +145,12 @@ export function CompanyPicker({
               {isSearching && results.length === 0 && (
                 <div className="flex items-center gap-2 p-3 text-sm text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Searching...
+                  {t("searching")}
                 </div>
               )}
               {!isSearching && results.length === 0 && (
                 <CommandEmpty>
-                  No matches. Try &quot;Add by URL&quot; below.
+                  {t("noMatchesTryAddBy")}
                 </CommandEmpty>
               )}
               {watched.length > 0 && (
@@ -208,7 +208,7 @@ export function CompanyPicker({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${c.name} job board`}
-                        title="Open job board"
+                        title={t("openJobBoard")}
                         onClick={(e) => e.stopPropagation()}
                         onPointerDown={(e) => e.stopPropagation()}
                         className="ml-auto text-muted-foreground hover:text-foreground"
@@ -222,7 +222,7 @@ export function CompanyPicker({
               {isSearching && results.length > 0 && (
                 <div className="flex items-center justify-center gap-2 p-2 text-sm text-muted-foreground">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Loading more...
+                  {t("loadingMore")}
                 </div>
               )}
             </CommandList>
@@ -250,9 +250,7 @@ export function CompanyPicker({
         onResolved={onAdd}
       />
       <p className="text-sm text-muted-foreground">
-        Select {meta.label} companies to monitor their job boards for new
-        openings.
-      </p>
+        {t("selectCompaniesToMonitorTheir", { label: meta.label })}</p>
     </div>
   );
 }

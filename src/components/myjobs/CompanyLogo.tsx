@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 // Falls back to the app mark both when the company has no logo and when the
 // stored URL 404s; onerror is cleared first so a broken fallback can't loop.
@@ -10,10 +11,11 @@ export function CompanyLogo({
   logoUrl?: string | null;
   className?: string;
 }) {
+  const t = useTranslations("CompanyLogo");
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      alt="Company logo"
+      alt={t("companyLogo")}
       className={cn("rounded-md object-cover", className)}
       src={logoUrl || "/images/jobsync-logo.svg"}
       onError={(e) => {

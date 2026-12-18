@@ -6,6 +6,7 @@ import { toastActionResult } from "@/lib/toast";
 import { unlinkStageInterviewer } from "@/actions/jobStage.actions";
 import type { JobStage } from "@/models/jobStage.model";
 import { stageInitials } from "./stageDisplay";
+import { useTranslations } from "next-intl";
 
 type StageInterviewersTabProps = {
   stage: JobStage;
@@ -18,6 +19,7 @@ export function StageInterviewersTab({
   onLinkInterviewers,
   onChanged,
 }: StageInterviewersTabProps) {
+  const t = useTranslations("StageInterviewersTab");
   const [, startTransition] = useTransition();
 
   const unlink = (linkId: string) => {
@@ -34,7 +36,7 @@ export function StageInterviewersTab({
     <div>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold tracking-wide text-muted-foreground">
-          INTERVIEWERS
+          {t("interviewers")}
         </span>
         <Button
           variant="outline"
@@ -43,13 +45,13 @@ export function StageInterviewersTab({
           onClick={onLinkInterviewers}
         >
           <UserPlus className="h-3 w-3" />
-          Add Interviewers
+          {t("addInterviewers")}
         </Button>
       </div>
 
       {stage.interviewers.length === 0 ? (
         <p className="mt-2.5 rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
-          No interviewers linked yet.
+          {t("noInterviewersLinkedYet")}
         </p>
       ) : (
         <ul className="mt-2.5 space-y-2">

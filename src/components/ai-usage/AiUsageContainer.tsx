@@ -12,10 +12,12 @@ import ProviderModelTable from "./ProviderModelTable";
 import FeatureBreakdown from "./FeatureBreakdown";
 import FailuresCard from "./FailuresCard";
 import RecentCallsTable from "./RecentCallsTable";
+import { useTranslations } from "next-intl";
 
 const RANGES: AiUsageRange[] = [7, 30];
 
 export default function AiUsageContainer() {
+  const t = useTranslations("AiUsageContainer");
   const [range, setRange] = useState<AiUsageRange>(30);
   const [summary, setSummary] = useState<AiUsageSummary | null>(null);
   const [failed, setFailed] = useState(false);
@@ -55,15 +57,14 @@ export default function AiUsageContainer() {
     <div className="@container/ai-usage flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold">AI Usage</h2>
+          <h2 className="text-xl font-semibold">{t("aiUsage")}</h2>
           <p className="text-sm text-muted-foreground">
-            Tokens, response times and failures across your providers and
-            models.
+            {t("tokensResponseTimesAndFailures")}
           </p>
         </div>
         <div
           role="group"
-          aria-label="Date range"
+          aria-label={t("dateRange")}
           className="flex gap-0.5 rounded-md bg-muted p-1"
         >
           {RANGES.map((r) => (
@@ -92,7 +93,7 @@ export default function AiUsageContainer() {
       )}
       {failed && (
         <p className="text-sm text-muted-foreground">
-          Couldn&apos;t load AI usage.
+          {t("couldnTLoadAiUsage")}
         </p>
       )}
 

@@ -16,6 +16,8 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { JobTabEmptyState } from "@/components/myjobs/job-details/JobTabEmptyState";
 import { getJobStatusBadgeColor } from "@/lib/badge-colors";
 import type { CompanyJobRow } from "@/models/companyDetails.model";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type CompanyJobsTabProps = {
   jobs: CompanyJobRow[];
@@ -23,12 +25,13 @@ type CompanyJobsTabProps = {
 
 // Read-only on purpose: every job action already lives on the job's own page
 export function CompanyJobsTab({ jobs }: CompanyJobsTabProps) {
+  const t = useTranslations("CompanyJobsTab");
   if (jobs.length === 0) {
     return (
       <JobTabEmptyState
         icon={Briefcase}
-        title="No jobs at this company yet"
-        description="Jobs you add or accept from an automation for this company show up here."
+        title={t("noJobsAtThisCompany")}
+        description={t("jobsYouAddOrAccept")}
       />
     );
   }
@@ -37,12 +40,12 @@ export function CompanyJobsTab({ jobs }: CompanyJobsTabProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Title</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="hidden md:table-cell">Location</TableHead>
-          <TableHead className="hidden md:table-cell">Applied</TableHead>
-          <TableHead>Match</TableHead>
-          <TableHead className="hidden md:table-cell">Source</TableHead>
+          <TableHead>{t("title")}</TableHead>
+          <TableHead>{t("status")}</TableHead>
+          <TableHead className="hidden md:table-cell">{t("location")}</TableHead>
+          <TableHead className="hidden md:table-cell">{t("applied")}</TableHead>
+          <TableHead>{t("match")}</TableHead>
+          <TableHead className="hidden md:table-cell">{t("source")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -53,7 +56,7 @@ export function CompanyJobsTab({ jobs }: CompanyJobsTabProps) {
                 href={`/dashboard/myjobs/${job.id}`}
                 className="hover:underline underline-offset-4"
               >
-                {job.JobTitle.label}
+                <TL>{job.JobTitle.label}</TL>
               </Link>
             </TableCell>
             <TableCell>
@@ -69,8 +72,8 @@ export function CompanyJobsTab({ jobs }: CompanyJobsTabProps) {
               {job.appliedDate
                 ? format(new Date(job.appliedDate), "PP")
                 : job.applied
-                  ? "Applied"
-                  : "Not applied"}
+                  ? t("applied")
+                  : t("notApplied")}
             </TableCell>
             <TableCell>
               {job.matchScore != null ? (

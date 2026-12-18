@@ -32,6 +32,7 @@ import {
 } from "@/models/addContactForm.schema";
 import type { Contact, ContactRef, ContactRole } from "@/models/contact.model";
 import type { Company, JobLocation } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 type AddContactProps = {
   reloadContacts: () => void;
@@ -95,9 +96,10 @@ function AddContact({
   pickersLoading,
   onSaved,
 }: AddContactProps) {
+  const t = useTranslations("AddContact");
   const [isPending, startTransition] = useTransition();
 
-  const pageTitle = editContact ? "Edit Contact" : "Add Contact";
+  const pageTitle = editContact ? t("editContact") : t("addContact");
 
   const prefilled: ContactFormValues = {
     ...EMPTY_CONTACT,
@@ -210,7 +212,7 @@ function AddContact({
         >
           <PlusCircle className="h-3.5 w-3.5" />
           <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-            New Contact
+            {t("newContact")}
           </span>
         </Button>
       )}
@@ -231,9 +233,9 @@ function AddContact({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>{t("name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Dana Whitfield" {...field} />
+                      <Input placeholder={t("eGDanaWhitfield")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -245,9 +247,9 @@ function AddContact({
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Title</FormLabel>
+                    <FormLabel>{t("title")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Engineering Manager" {...field} />
+                      <Input placeholder={t("eGEngineeringManager")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -259,11 +261,11 @@ function AddContact({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("email")}</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="name@company.com"
+                        placeholder={t("nameCompanyCom")}
                         {...field}
                       />
                     </FormControl>
@@ -277,7 +279,7 @@ function AddContact({
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone</FormLabel>
+                    <FormLabel>{t("phone")}</FormLabel>
                     <FormControl>
                       <Input placeholder="e.g. +1 416 555 0134" {...field} />
                     </FormControl>
@@ -292,10 +294,10 @@ function AddContact({
                   name="linkedinUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>LinkedIn URL</FormLabel>
+                      <FormLabel>{t("linkedinUrl")}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="https://www.linkedin.com/in/..."
+                          placeholder={t("httpsWwwLinkedinComIn")}
                           {...field}
                         />
                       </FormControl>
@@ -305,14 +307,14 @@ function AddContact({
                 />
               </div>
 
-              <SectionHeading>Where they work</SectionHeading>
+              <SectionHeading>{t("whereTheyWork")}</SectionHeading>
 
               <FormField
                 control={form.control}
                 name="company"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Company</FormLabel>
+                    <FormLabel>{t("company")}</FormLabel>
                     <Combobox options={companies} field={field} creatable fullWidth />
                     <FormMessage />
                   </FormItem>
@@ -324,7 +326,7 @@ function AddContact({
                 name="location"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Location</FormLabel>
+                    <FormLabel>{t("location")}</FormLabel>
                     <Combobox options={locations} field={field} creatable fullWidth />
                     <FormMessage />
                   </FormItem>
@@ -336,7 +338,7 @@ function AddContact({
                 name="contactRole"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Role</FormLabel>
+                    <FormLabel>{t("role")}</FormLabel>
                     <Combobox
                       options={roles}
                       field={{
@@ -345,7 +347,7 @@ function AddContact({
                       }}
                       creatable
                       fullWidth
-                      label="role"
+                      label={t("role2")}
                     />
                     <FormMessage />
                   </FormItem>
@@ -354,16 +356,16 @@ function AddContact({
 
               {isReference && (
                 <>
-                  <SectionHeading>How you know them</SectionHeading>
+                  <SectionHeading>{t("howYouKnowThem")}</SectionHeading>
 
                   <FormField
                     control={form.control}
                     name="relationship"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Relationship</FormLabel>
+                        <FormLabel>{t("relationship")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g. my manager, peer" {...field} />
+                          <Input placeholder={t("eGMyManagerPeer")} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -375,13 +377,13 @@ function AddContact({
                     name="workedAtCompany"
                     render={({ field }) => (
                       <FormItem className="flex flex-col">
-                        <FormLabel>Worked together at</FormLabel>
+                        <FormLabel>{t("workedTogetherAt")}</FormLabel>
                         <Combobox
                           options={companies}
                           field={field}
                           creatable
                           fullWidth
-                          label="company"
+                          label={t("company2")}
                         />
                         <FormMessage />
                       </FormItem>
@@ -395,7 +397,7 @@ function AddContact({
                     name="workedFrom"
                     render={({ field }) => (
                       <FormItem className="flex flex-col">
-                        <FormLabel>From</FormLabel>
+                        <FormLabel>{t("from")}</FormLabel>
                         <DatePicker
                           field={field}
                           presets={false}
@@ -413,7 +415,7 @@ function AddContact({
                     name="workedTo"
                     render={({ field }) => (
                       <FormItem className="flex flex-col">
-                        <FormLabel>To</FormLabel>
+                        <FormLabel>{t("to")}</FormLabel>
                         <DatePicker
                           field={field}
                           presets={false}
@@ -428,14 +430,14 @@ function AddContact({
                 </>
               )}
 
-              <SectionHeading>Follow-up</SectionHeading>
+              <SectionHeading>{t("followUp")}</SectionHeading>
 
               <FormField
                 control={form.control}
                 name="lastContactedAt"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Last contacted</FormLabel>
+                    <FormLabel>{t("lastContacted")}</FormLabel>
                     <DatePicker
                       field={field}
                       presets={false}
@@ -455,11 +457,11 @@ function AddContact({
                   name="notes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Notes</FormLabel>
+                      <FormLabel>{t("notes")}</FormLabel>
                       <FormControl>
                         <Textarea
                           className="min-h-24"
-                          placeholder="How you met, what to follow up on..."
+                          placeholder={t("howYouMetWhatTo")}
                           {...field}
                         />
                       </FormControl>

@@ -24,6 +24,8 @@ import Link from "next/link";
 import { AlertDialog } from "@/models/alertDialog.model";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { deleteJobLocationById } from "@/actions/jobLocation.actions";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type JobLocationsTableProps = {
   jobLocations: JobLocation[];
@@ -34,6 +36,7 @@ function JobLocationsTable({
   jobLocations,
   reloadJobLocations,
 }: JobLocationsTableProps) {
+  const t = useTranslations("JobLocationsTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -43,7 +46,7 @@ function JobLocationsTable({
     if (totalJobs > 0) {
       setAlert({
         openState: true,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: `This location has ${totalJobs} associated job${
           totalJobs === 1 ? "" : "s"
         } (applied or not). Remove or reassign them before deleting this location.`,
@@ -61,7 +64,7 @@ function JobLocationsTable({
     if (locationId) {
       const { success, message } = await deleteJobLocationById(locationId);
       if (success) {
-        toastSuccess(`Job location has been deleted successfully`);
+        toastSuccess(t("jobLocationHasBeenDeleted"));
         reloadJobLocations();
       } else {
         toastError(message);
@@ -73,13 +76,13 @@ function JobLocationsTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Location</TableHead>
-            <TableHead className="hidden sm:table-cell">Value</TableHead>
-            <TableHead>Total Jobs</TableHead>
-            <TableHead>Jobs Applied</TableHead>
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("location")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+            <TableHead>{t("totalJobs")}</TableHead>
+            <TableHead>{t("jobsApplied")}</TableHead>
+            <TableHead>{t("actions")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -87,7 +90,7 @@ function JobLocationsTable({
           {jobLocations.map((location: JobLocation) => {
             return (
               <TableRow key={location.id}>
-                <TableCell className="font-medium">{location.label}</TableCell>
+                <TableCell className="font-medium"><TL>{location.label}</TL></TableCell>
                 <TableCell className="font-medium hidden sm:table-cell">
                   {location.value}
                 </TableCell>
@@ -120,18 +123,18 @@ function JobLocationsTable({
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       {location._count?.jobsApplied ? (
                         <DropdownMenuItem className="cursor-pointer" asChild>
                           <Link
                             href={`/dashboard/myjobs?location=${encodeURIComponent(location.value)}&applied=true`}
                           >
                             <Briefcase className="mr-2 h-4 w-4" />
-                            View Jobs
+                            {t("viewJobs")}
                           </Link>
                         </DropdownMenuItem>
                       ) : null}
@@ -140,7 +143,7 @@ function JobLocationsTable({
                         onClick={() => onDeleteJobLocation(location)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

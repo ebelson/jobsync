@@ -12,6 +12,7 @@ import { ExportSettingsPanel } from "./export-pdf-dialog/ExportSettingsPanel";
 import { canExportResume } from "./resume-container/useResumePdfExport";
 import { useResumeExportSettings } from "./resume-container/useResumeExportSettings";
 import { useResumePdfPreview } from "./resume-container/useResumePdfPreview";
+import { useTranslations } from "next-intl";
 
 const EMPTY_MESSAGE =
   "Add your contact info and at least one section to preview.";
@@ -32,6 +33,7 @@ export function ExportPdfDialog({
   resume,
   onExport,
 }: ExportPdfDialogProps) {
+  const t = useTranslations("ExportPdfDialog");
   const { settings, setSettings, ready, reset } = useResumeExportSettings(open);
   const isDefault =
     settingsKey(settings) ===
@@ -51,8 +53,8 @@ export function ExportPdfDialog({
     <PdfExportDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Export to PDF"
-      description="Adjust the settings and preview the file before exporting."
+      title={t("exportToPdf")}
+      description={t("adjustTheSettingsAndPreview")}
       previewLabel="Resume preview"
       emptyMessage={EMPTY_MESSAGE}
       blob={blob}

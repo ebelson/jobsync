@@ -6,10 +6,12 @@ import { getAllCompanies } from "@/actions/company.actions";
 import { getAllJobTitles } from "@/actions/jobtitle.actions";
 import { getAllJobLocations } from "@/actions/jobLocation.actions";
 import { getAllTags } from "@/actions/tag.actions";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "My Jobs | JobSync",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+  return { title: t("myJobs") };
+}
 
 async function MyJobs() {
   const [statuses, companies, titles, locations, sources, tags] =

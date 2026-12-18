@@ -17,6 +17,7 @@ import { toastActionResult } from "@/lib/toast";
 import { addJobContact } from "@/actions/contact.actions";
 import type { ContactRef, ContactRole } from "@/models/contact.model";
 import type { Company, JobLocation } from "@/models/job.model";
+import { useTranslations } from "next-intl";
 
 const LinkContactSchema = z.object({
   contact: z.string().min(1, "Pick a contact."),
@@ -46,6 +47,7 @@ export function AddJobContactForm({
   onLinked,
   onContactCreated,
 }: AddJobContactFormProps) {
+  const t = useTranslations("AddJobContactForm");
   const [isPending, startTransition] = useTransition();
   const [newContactOpen, setNewContactOpen] = useState(false);
   // What the contact picker's search box holds, so "New contact" can carry it
@@ -80,11 +82,11 @@ export function AddJobContactForm({
           name="contact"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Contact</FormLabel>
+              <FormLabel>{t("contact")}</FormLabel>
               <Combobox
                 options={contacts}
                 field={field}
-                label="contact"
+                label={t("contact2")}
                 onSearchChange={setTypedName}
               />
               <FormMessage />
@@ -97,15 +99,15 @@ export function AddJobContactForm({
           name="contactRole"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Role</FormLabel>
-              <Combobox options={roles} field={field} creatable label="role" />
+              <FormLabel>{t("role")}</FormLabel>
+              <Combobox options={roles} field={field} creatable label={t("role2")} />
               <FormMessage />
             </FormItem>
           )}
         />
 
         <Button type="submit" className="cursor-pointer" disabled={isPending}>
-          Save
+          {t("save")}
         </Button>
         <Button
           type="button"
@@ -113,7 +115,7 @@ export function AddJobContactForm({
           className="cursor-pointer"
           onClick={onCancel}
         >
-          Cancel
+          {t("cancel")}
         </Button>
         <Button
           type="button"
@@ -121,7 +123,7 @@ export function AddJobContactForm({
           className="cursor-pointer"
           onClick={() => setNewContactOpen(true)}
         >
-          New contact
+          {t("newContact")}
         </Button>
       </form>
 

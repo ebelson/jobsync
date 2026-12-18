@@ -33,6 +33,8 @@ import { toastSuccess, toastError } from "@/lib/toast";
 import { DeleteAlertDialog } from "../DeleteAlertDialog";
 import { AlertDialog } from "@/models/alertDialog.model";
 import { BoardCell } from "./BoardCell";
+import { useTranslations } from "next-intl";
+import { TL } from "@/components/TL";
 
 type CompaniesTableProps = {
   companies: Company[];
@@ -47,6 +49,7 @@ function CompaniesTable({
   editCompany,
   scope = "mine",
 }: CompaniesTableProps) {
+  const t = useTranslations("CompaniesTable");
   const [alert, setAlert] = useState<AlertDialog>({
     openState: false,
     deleteAction: false,
@@ -57,7 +60,7 @@ function CompaniesTable({
     if (totalJobs > 0) {
       setAlert({
         openState: true,
-        title: "Associated jobs exist!",
+        title: t("associatedJobsExist"),
         description: `This company has ${totalJobs} associated job${
           totalJobs === 1 ? "" : "s"
         } (applied or not). Remove or reassign them before deleting this company.`,
@@ -94,7 +97,7 @@ function CompaniesTable({
     if (companyId) {
       const { res, success, message } = await deleteCompanyById(companyId);
       if (success) {
-        toastSuccess(`Company has been deleted successfully`);
+        toastSuccess(t("companyHasBeenDeletedSuccessfully"));
         reloadCompanies();
       } else {
         toastError(message);
@@ -108,27 +111,27 @@ function CompaniesTable({
         <TableHeader>
           <TableRow>
             <TableHead className="hidden w-[100px] sm:table-cell">
-              <span className="sr-only">Company Logo</span>
+              <span className="sr-only">{t("companyLogo")}</span>
             </TableHead>
-            <TableHead>Company Name</TableHead>
+            <TableHead>{t("companyName")}</TableHead>
             {scope === "watchlist" ? (
               <>
-                <TableHead>Board</TableHead>
-                <TableHead>Jobs</TableHead>
-                <TableHead>Watched</TableHead>
+                <TableHead>{t("board")}</TableHead>
+                <TableHead>{t("jobs")}</TableHead>
+                <TableHead>{t("watched")}</TableHead>
               </>
             ) : (
               <>
-                <TableHead className="hidden sm:table-cell">Value</TableHead>
-                <TableHead>Total Jobs</TableHead>
-                <TableHead>Jobs Applied</TableHead>
-                <TableHead>Rejected</TableHead>
-                <TableHead>Contacts</TableHead>
+                <TableHead className="hidden sm:table-cell">{t("value")}</TableHead>
+                <TableHead>{t("totalJobs")}</TableHead>
+                <TableHead>{t("jobsApplied")}</TableHead>
+                <TableHead>{t("rejected")}</TableHead>
+                <TableHead>{t("contacts")}</TableHead>
               </>
             )}
-            <TableHead>Actions</TableHead>
+            <TableHead>{t("actions")}</TableHead>
             <TableHead>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t("actions")}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -139,7 +142,7 @@ function CompaniesTable({
                 <TableCell className="hidden sm:table-cell">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    alt="Company logo"
+                    alt={t("companyLogo2")}
                     className="w-8 h-8 rounded-md object-cover"
                     src={company.logoUrl || "/images/jobsync-logo.svg"}
                     onError={(e) => {
@@ -154,11 +157,11 @@ function CompaniesTable({
                       href={detailsHref(company.id)}
                       className="hover:underline underline-offset-4"
                     >
-                      {company.label}
+                      <TL>{company.label}</TL>
                     </Link>
                     {company.watched && (
                       <span
-                        title="On your watchlist"
+                        title={t("onYourWatchlist")}
                         className="text-emerald-600 dark:text-emerald-400"
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -227,15 +230,15 @@ function CompaniesTable({
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">{t("toggleMenu")}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
                       <DropdownMenuItem className="cursor-pointer" asChild>
                         <Link href={detailsHref(company.id)}>
                           <Building2 className="mr-2 h-4 w-4" />
-                          View details
+                          {t("viewDetails")}
                         </Link>
                       </DropdownMenuItem>
                       {company._count?.jobsApplied ? (
@@ -244,7 +247,7 @@ function CompaniesTable({
                             href={`/dashboard/myjobs?company=${encodeURIComponent(company.value)}&applied=true`}
                           >
                             <Briefcase className="mr-2 h-4 w-4" />
-                            View Jobs
+                            {t("viewJobs")}
                           </Link>
                         </DropdownMenuItem>
                       ) : null}
@@ -253,7 +256,7 @@ function CompaniesTable({
                         onClick={() => editCompany(company.id)}
                       >
                         <Pencil className="mr-2 h-4 w-4" />
-                        Edit Company
+                        {t("editCompany")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="cursor-pointer"
@@ -264,14 +267,14 @@ function CompaniesTable({
                         ) : (
                           <Eye className="mr-2 h-4 w-4" />
                         )}
-                        {company.watched ? "Unwatch" : "Watch"}
+                        {company.watched ? t("unwatch") : t("watch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-red-600 cursor-pointer"
                         onClick={() => onDeleteCompany(company)}
                       >
                         <Trash className="mr-2 h-4 w-4" />
-                        Delete
+                        {t("delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

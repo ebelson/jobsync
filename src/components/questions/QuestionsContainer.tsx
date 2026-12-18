@@ -26,6 +26,7 @@ import Loading from "../Loading";
 import { QuestionList } from "./QuestionList";
 import { QuestionForm } from "./QuestionForm";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
+import { useTranslations } from "next-intl";
 
 type QuestionsContainerProps = {
   availableTags: Tag[];
@@ -38,6 +39,7 @@ function QuestionsContainer({
   filterKey,
   onQuestionsChanged,
 }: QuestionsContainerProps) {
+  const t = useTranslations("QuestionsContainer");
   const router = useRouter();
   const searchParams = useSearchParams();
   const { questionWrites } = useAgentChat();
@@ -209,12 +211,12 @@ function QuestionsContainer({
       <Card className="h-full">
         <ResponsiveCardHeader>
           <div className="flex items-baseline gap-2">
-            <CardTitle>Questions</CardTitle>
+            <CardTitle>{t("questions")}</CardTitle>
             {!loading && totalQuestions > 0 && (
               <RecordsCount
                 count={questions.length}
                 total={totalQuestions}
-                label="questions"
+                label={t("questions2")}
               />
             )}
           </div>
@@ -222,7 +224,7 @@ function QuestionsContainer({
             <SearchInput
               value={searchTerm}
               onChange={setSearchTerm}
-              placeholder="Search questions..."
+              placeholder={t("searchQuestions")}
             />
             <Button
               size="sm"
@@ -232,7 +234,7 @@ function QuestionsContainer({
             >
               <PlusCircle className="h-3.5 w-3.5" />
               <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                New Question
+                {t("newQuestion")}
               </span>
             </Button>
           </div>
@@ -241,7 +243,7 @@ function QuestionsContainer({
           {stageId && (
             <div className="mb-4 flex items-center justify-between gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm">
               <span>
-                Prep questions for{" "}
+                {t("prepQuestionsFor")}{" "}
                 <span className="font-medium">
                   {stageLabel ?? "an interview round"}
                 </span>
@@ -251,7 +253,7 @@ function QuestionsContainer({
                 size="icon"
                 className="h-6 w-6 shrink-0"
                 onClick={clearStageFilter}
-                aria-label="Show all questions"
+                aria-label={t("showAllQuestions")}
               >
                 <X className="h-3.5 w-3.5" />
               </Button>
@@ -277,7 +279,7 @@ function QuestionsContainer({
                 }
                 disabled={loading}
               >
-                Load More
+                {t("loadMore")}
               </Button>
             </div>
           )}

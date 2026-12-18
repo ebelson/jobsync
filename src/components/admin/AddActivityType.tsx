@@ -24,6 +24,7 @@ import {
 import { Input } from "../ui/input";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { createActivityType } from "@/actions/activity.actions";
+import { useTranslations } from "next-intl";
 
 const AddActivityTypeFormSchema = z.object({
   label: z
@@ -39,6 +40,7 @@ type AddActivityTypeProps = {
 };
 
 function AddActivityType({ reloadActivityTypes }: AddActivityTypeProps) {
+  const t = useTranslations("AddActivityType");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -58,12 +60,12 @@ function AddActivityType({ reloadActivityTypes }: AddActivityTypeProps) {
     startTransition(async () => {
       try {
         await createActivityType(values.label);
-        toastSuccess("Activity type has been added successfully.");
+        toastSuccess(t("activityTypeHasBeenAdded"));
         setDialogOpen(false);
         reset();
         reloadActivityTypes();
       } catch {
-        toastError("Failed to create activity type.");
+        toastError(t("failedToCreateActivityType"));
       }
     });
   };
@@ -78,15 +80,15 @@ function AddActivityType({ reloadActivityTypes }: AddActivityTypeProps) {
       >
         <PlusCircle className="h-3.5 w-3.5" />
         <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-          New Activity Type
+          {t("newActivityType")}
         </span>
       </Button>
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add New Activity Type</DialogTitle>
+            <DialogTitle>{t("addNewActivityType")}</DialogTitle>
             <DialogDescription>
-              Add a new activity type to categorize your activities and tasks.
+              {t("addANewActivityType")}
             </DialogDescription>
           </DialogHeader>
           <Form {...form}>
@@ -96,10 +98,10 @@ function AddActivityType({ reloadActivityTypes }: AddActivityTypeProps) {
                 name="label"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Activity Type Name</FormLabel>
+                    <FormLabel>{t("activityTypeName")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="e.g. Networking, Interview Prep"
+                        placeholder={t("eGNetworkingInterviewPrep")}
                         {...field}
                       />
                     </FormControl>
@@ -113,10 +115,10 @@ function AddActivityType({ reloadActivityTypes }: AddActivityTypeProps) {
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
                 >
-                  Cancel
+                  {t("cancel")}
                 </Button>
                 <Button type="submit" disabled={isPending}>
-                  Save
+                  {t("save")}
                   {isPending && (
                     <Loader className="ml-2 h-4 w-4 shrink-0 spinner" />
                   )}

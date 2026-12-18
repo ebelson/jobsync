@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 // ============================================================================
 // Types
@@ -415,7 +416,9 @@ export const AttachmentEmpty = ({
   className,
   children,
   ...props
-}: AttachmentEmptyProps) => (
+}: AttachmentEmptyProps) => {
+  const t = useTranslations("Attachments");
+  return ((
   <div
     className={cn(
       "flex items-center justify-center p-4 text-muted-foreground text-sm",
@@ -423,6 +426,7 @@ export const AttachmentEmpty = ({
     )}
     {...props}
   >
-    {children ?? "No attachments"}
+    {children ?? t("noAttachments")}
   </div>
-);
+));
+};

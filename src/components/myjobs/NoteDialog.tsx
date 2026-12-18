@@ -25,6 +25,7 @@ import {
   FormMessage,
 } from "../ui/form";
 import TiptapEditor from "../TiptapEditor";
+import { useTranslations } from "next-intl";
 
 type NoteDialogProps = {
   open: boolean;
@@ -41,6 +42,7 @@ export function NoteDialog({
   editNote,
   onSaved,
 }: NoteDialogProps) {
+  const t = useTranslations("NoteDialog");
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof NoteFormSchema>>({
@@ -80,11 +82,11 @@ export function NoteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{editNote ? "Edit Note" : "Add Note"}</DialogTitle>
+          <DialogTitle>{editNote ? t("editNote") : t("addNote")}</DialogTitle>
           <DialogDescription>
             {editNote
-              ? "Update this note on the job application."
-              : "Add a note to this job application."}
+              ? t("updateThisNoteOnThe")
+              : t("addANoteToThis")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -107,10 +109,10 @@ export function NoteDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                {t("cancel")}
               </Button>
               <Button type="submit" disabled={isPending}>
-                Save
+                {t("save")}
                 {isPending && (
                   <Loader className="ml-2 h-4 w-4 shrink-0 spinner" />
                 )}

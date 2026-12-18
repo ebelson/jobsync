@@ -16,6 +16,7 @@ import {
 import { TipTapContentViewer } from "@/components/TipTapContentViewer";
 import { AgentReviewScoreCard } from "@/components/agent/AgentReviewScoreCard";
 import type { ResumeReviewData } from "@/models/ai.schemas";
+import { useTranslations } from "next-intl";
 
 // html:false escapes any raw HTML in the model output; TipTapContentViewer
 // further strips unrecognized tags, so the rendered review is safe.
@@ -26,6 +27,7 @@ interface ReviewDetailsProps {
 }
 
 export function ReviewDetails({ reviewData }: ReviewDetailsProps) {
+  const t = useTranslations("ReviewDetails");
   const [expanded, setExpanded] = useState(false);
   const body = reviewData?.body;
   const html = useMemo(() => (body ? md.render(body) : ""), [body]);
@@ -39,7 +41,7 @@ export function ReviewDetails({ reviewData }: ReviewDetailsProps) {
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           {reviewData.reviewedAt ? (
             <span>
-              Reviewed on{" "}
+              {t("reviewedOn")}{" "}
               {format(
                 new Date(reviewData.reviewedAt),
                 "MMM d, yyyy 'at' h:mm a",
@@ -53,7 +55,7 @@ export function ReviewDetails({ reviewData }: ReviewDetailsProps) {
                   className={cn("gap-1", BADGE_COLORS.violet)}
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  via {reviewData.model}
+                  {t("via")} {reviewData.model}
                 </Badge>
               )
             : reviewData.provider
@@ -64,7 +66,7 @@ export function ReviewDetails({ reviewData }: ReviewDetailsProps) {
 
       <CollapsibleTrigger asChild>
         <Button variant="ghost" size="sm" className="mt-2 h-7 px-2 text-xs">
-          {expanded ? "Hide full review" : "Show full review"}
+          {expanded ? t("hideFullReview") : t("showFullReview")}
           <ChevronDown
             className={`ml-1 h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`}
           />

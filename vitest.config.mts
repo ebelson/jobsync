@@ -4,6 +4,10 @@ import path from "path";
 
 const src = path.resolve(import.meta.dirname, "./src");
 const serverOnlyStub = path.resolve(import.meta.dirname, "./tests/mocks/server-only.ts");
+const intlMock = path.resolve(import.meta.dirname, "./tests/mocks/next-intl.ts");
+const intlAliases = [
+  { find: /^next-intl(\/server)?$/, replacement: intlMock },
+];
 const depsInline = [/@prisma/, /next-auth/, /@auth/, /@next/, /jose/];
 
 const browserAliases = [
@@ -20,6 +24,7 @@ const browserAliases = [
     replacement: path.resolve(import.meta.dirname, "./tests/mocks/next-auth.ts"),
   },
   { find: "server-only", replacement: serverOnlyStub },
+  ...intlAliases,
 ];
 
 // Unit runs in node (DOM specs opt in per file); component runs in jsdom.
@@ -69,6 +74,7 @@ export default defineConfig({
           alias: [
             { find: "@", replacement: src },
             { find: "server-only", replacement: serverOnlyStub },
+            ...intlAliases,
           ],
         },
         test: {

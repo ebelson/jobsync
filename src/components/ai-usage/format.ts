@@ -61,6 +61,7 @@ export const PROVIDER_COLORS: Record<
     gemini: "#C4B5FD",
     openrouter: "#F472B6",
     anthropic: "#FB923C",
+    chatgpt: "#34D399",
   },
   light: {
     ollama: "#2563EB",
@@ -70,6 +71,7 @@ export const PROVIDER_COLORS: Record<
     gemini: "#7C3AED",
     openrouter: "#DB2777",
     anthropic: "#C2410C",
+    chatgpt: "#059669",
   },
 };
 

@@ -56,6 +56,9 @@ export function mapAgentError(
 
   if (error instanceof MissingCredentialError) {
     const entry = PROVIDER_REGISTRY[provider];
+    if (entry?.credentialType === "oauth") {
+      return `${entry.displayName} is not connected. Sign in from Settings → API Keys, or switch provider.`;
+    }
     if (entry?.credentialType === "base-url") {
       return `No base URL is set for ${entry.displayName}. Add one in Settings → API Keys, or switch provider.`;
     }

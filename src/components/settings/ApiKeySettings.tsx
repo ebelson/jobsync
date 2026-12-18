@@ -39,6 +39,7 @@ import type {
 import { getAiProviders, isLocalProvider, PROVIDER_REGISTRY } from "@/lib/ai/provider-registry";
 import { checkLocalProviderConnection, type LocalProviderConnectionResult } from "@/utils/ai.utils";
 import { getUserSettings } from "@/actions/userSettings.actions";
+import ChatGptConnection from "./ChatGptConnection";
 
 interface ProviderConfig {
   id: ApiKeyProvider;
@@ -49,7 +50,10 @@ interface ProviderConfig {
   sensitive: boolean;
 }
 
-const PROVIDERS: ProviderConfig[] = getAiProviders().map((entry) => ({
+// OAuth providers sign in through their own card, not a key field.
+const PROVIDERS: ProviderConfig[] = getAiProviders()
+  .filter((entry) => entry.credentialType !== "oauth")
+  .map((entry) => ({
   id: entry.id as ApiKeyProvider,
   name: entry.displayName,
   placeholder: entry.keyConfig.placeholder,
@@ -221,6 +225,7 @@ function ApiKeySettings() {
       </div>
 
       <div className="grid gap-4">
+        <ChatGptConnection />
         {PROVIDERS.map((provider) => {
           const existingKey = getKeyForProvider(provider.id);
           const isEditing = editingProvider === provider.id;

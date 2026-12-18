@@ -24,6 +24,9 @@ export function getDefaultModelForProvider(provider: AiProvider): string {
       return "";
     case AiProvider.OPENAI:
       return OpenaiModel.GPT4O_MINI;
+    case AiProvider.CHATGPT:
+      // Models depend on the plan; the user picks one from the live list.
+      return "";
     case AiProvider.ANTHROPIC:
       return AnthropicModel.CLAUDE_SONNET_5_5;
     case AiProvider.DEEPSEEK:

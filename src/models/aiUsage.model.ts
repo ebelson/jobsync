@@ -40,6 +40,7 @@ export const AI_PROVIDER_LABELS: Record<string, string> = {
   gemini: "Gemini",
   openrouter: "OpenRouter",
   anthropic: "Anthropic",
+  chatgpt: "ChatGPT",
 };
 
 export type AiUsageRange = 7 | 30;

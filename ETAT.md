@@ -32,9 +32,9 @@ Mis à jour le 2026-12-18.
 4. **Relances et suivi** : rappel ntfy à J+7 sans réponse, brouillon de relance dans Gmail (jamais envoyé automatiquement), lecture des réponses pour proposer le changement de statut.
 5. Interface en français (l'amont n'a pas de traduction).
 
-## Propositions à l'auteur (brouillons, non envoyés)
+## Propositions à l'auteur
 
-À publier seulement après accord d'Emeric sur le texte : PR de `ebelson:feat/filtre-international` et `ebelson:feat/anthropic-provider` vers `Gsync:dev`.
+Publiées le 2026-12-18 avec l'accord d'Emeric : [Gsync/jobsync#198](https://github.com/Gsync/jobsync/pull/198) (filtre Région, depuis `feat/filtre-international`) et [Gsync/jobsync#199](https://github.com/Gsync/jobsync/pull/199) (Anthropic, depuis `feat/anthropic-provider`), vers `dev`. Une demande de modification se traite sur ces branches, puis se reporte sur `emeric`. Textes d'origine :
 
 **PR 1 — feat(jobs): filter the jobs list by home or international region**
 
